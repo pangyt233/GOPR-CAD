@@ -1,6 +1,6 @@
-# Local Testing Guide
+# Testing Guide
 
-Walk through graph compilation, STEP round-trip inspection, and fact-level scoring on a cylindrical spacer, then run the 20-operator catalog and recorded controller replay tests. Steps 1–3 run entirely on CPU and do not require model weights.
+Walk through graph compilation, STEP round-trip inspection, and fact-level scoring on a cylindrical spacer, then run the 20-operator catalog and recorded controller replay tests. Steps 1–3 exercise the deterministic CAD compiler, replay fixtures, and scorer offline without model weights; Step 4 covers end-to-end LLM generation and benchmark evaluation with vLLM.
 
 ## 1. Install the package
 
@@ -67,9 +67,9 @@ find "$replay" -name trace.jsonl -o -name result.json -o -name model.step
 
 Inspect `trace.jsonl` to review rejected writes, structured repair feedback, and subsequent stage transitions alongside [`examples/flange_coupling/actions.json`](examples/flange_coupling/actions.json).
 
-## 4. Optional online LLM generation (Linux + CUDA)
+## 4. End-to-end LLM generation and benchmark evaluation
 
-Live model inference uses Qwen3.5-9B served over a local vLLM Unix domain socket on a CUDA-enabled Linux host. Follow [Generate from text](README.md#generate-from-text) to launch `vllm serve`, then run either a single prompt with `gopr generate` or a full split with `gopr run-benchmark`:
+Full text-to-CAD generation serves Qwen3.5-9B over a vLLM Unix domain socket on CUDA GPUs (benchmark experiments in the paper were conducted on a 6× NVIDIA H100 server; a single GPU suffices to serve Qwen3.5-9B). Follow [Generate from text](README.md#generate-from-text) to launch `vllm serve`, then run either a single prompt with `gopr generate` or a full split with `gopr run-benchmark`:
 
 ```sh
 gopr run-benchmark benchmark/dev.jsonl --socket "$PWD/outputs/model.sock" \

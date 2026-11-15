@@ -13,7 +13,7 @@ GOPR-CAD turns a written mechanical requirement into a graph of CAD operations, 
 
 ## Build your first part
 
-The CPU build runs with Python 3.10 on Apple Silicon Macs and x86-64 Linux. On Ubuntu, install the OpenGL runtime packages `libgl1` and `libxrender1`. For macOS setup with uv, follow the [local testing guide](TESTING.md). From the repository root, install the package in a virtual environment and build the supplied spacer (see [`requirements-lock.txt`](requirements-lock.txt) for exact tested package versions). These commands run on CPU.
+Graph compilation and B-rep evaluation run with Python 3.10 on x86-64 Linux and Apple Silicon macOS. On Ubuntu, install the OpenGL runtime packages `libgl1` and `libxrender1`; for setup with `uv`, follow the [testing guide](TESTING.md) (see [`requirements-lock.txt`](requirements-lock.txt) for exact tested package versions). From the repository root, install the package in a virtual environment and build the supplied spacer:
 
 ```sh
 python3.10 -m venv .venv
@@ -54,7 +54,7 @@ The [profile example](examples/operations/profile.json) joins two circular bosse
 
 ## Generate from text
 
-The supplied model adapter uses Qwen3.5-9B and a local vLLM Unix socket. Install the agent dependencies on a Linux CUDA machine and start vLLM on an available GPU. The example uses the same model ID for serving and tokenization.
+The supplied model adapter serves Qwen3.5-9B over a local vLLM Unix socket on CUDA GPUs (our benchmark experiments were conducted on a 6× NVIDIA H100 server; a single GPU suffices to serve Qwen3.5-9B). Install the agent dependencies and start vLLM; the example uses the same model ID for serving and tokenization:
 
 ```sh
 python -m pip install '.[agent]'
@@ -92,14 +92,14 @@ The eight check families are **size**, **holes and patterns**, **threads**, **gr
 
 ## Verify the installation
 
-For a step-by-step local walkthrough with expected outputs, see the [local testing guide](TESTING.md).
+For a step-by-step walkthrough with expected outputs, see the [testing guide](TESTING.md).
 
 ```sh
 python -m pip install '.[test]'
 python -m pytest -q
 ```
 
-The CPU tests build and reimport the 20 catalog examples, exercise the agent's parameter binding for gears, profiles and springs, and check scoring on valid, missing and corrupt submissions. A recorded [flange-coupling trajectory](examples/flange_coupling/actions.json) exercises stage transitions and repair, then compares the compiled graph digest with the original.
+The test suite builds and reimports the 20 catalog examples, exercises the agent's parameter binding for gears, profiles and springs, and checks scoring on valid, missing and corrupt submissions. A recorded [flange-coupling trajectory](examples/flange_coupling/actions.json) exercises stage transitions and repair, then compares the compiled graph digest with the original.
 
 ## Repository layout
 
@@ -109,7 +109,7 @@ The CPU tests build and reimport the 20 catalog examples, exercise the agent's p
 | `src/gopr/oplib/` | Typed operations, relations and CadQuery/OpenCascade kernels |
 | `src/gopr/benchmark/` | Geometry predicates, structural inspection and fact-level scoring |
 | `examples/` | Catalog graphs, a worked scoring manifest and recorded agent actions |
-| `tests/` | End-to-end CPU checks |
+| `tests/` | End-to-end compilation, replay and scoring tests |
 
 ## Citation
 

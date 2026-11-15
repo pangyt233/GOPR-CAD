@@ -1,12 +1,12 @@
 # Exact pinned versions tested for GOPR-CAD paper & benchmark reproduction.
-# Core geometry, compilation, and scoring dependencies (CPU):
+# Core geometry, compilation, and scoring dependencies:
 cadquery==2.7.0
 cadquery-ocp==7.8.1.1.post1
 numpy==2.2.6
 scipy==1.15.3
 PyYAML==6.0.3
 
-# Optional test and online LLM agent dependencies (Linux + CUDA for vLLM):
+# Optional test and LLM agent dependencies (vLLM on Linux + CUDA):
 # pytest>=7.0.0
 # httpx==0.28.1
 # transformers==5.5.4
