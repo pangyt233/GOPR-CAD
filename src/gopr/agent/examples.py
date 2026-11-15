@@ -18,7 +18,7 @@ def parts():
 
 
 def interaction_writes(part, cards=None):
-    """Render the source chain through the current ACI, preserving its final graph."""
+    """Render the source chain through the agent interface, preserving its final graph."""
     from .interface import canonical, presented
     from .bindings import write_canonical
     from .lower import _binding

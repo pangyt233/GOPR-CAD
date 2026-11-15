@@ -1,4 +1,4 @@
-"""Explicit public tables; no corpus lookup or engineering-size completion."""
+"""ISO 261 coarse metric thread pitch lookup table."""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -19,7 +19,7 @@ def coarse_pitch(nominal):
         return None
     if nominal.get("unit") not in (None, "mm"):
         return None
-    data = json.loads(TABLE_PATH.read_text())
+    data = json.loads(TABLE_PATH.read_text(encoding="utf-8"))
     value = nominal["value"]
     # Exact nominal identity: do not round a nearby arbitrary diameter to a row.
     matches = [key for key in data["pitch_by_nominal_diameter"] if float(key) == value]

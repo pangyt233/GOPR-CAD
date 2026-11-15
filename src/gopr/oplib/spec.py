@@ -1,4 +1,4 @@
-"""Machine-readable specifications. No agent cards or legacy registry imports."""
+"""Machine-readable operator and relation specifications."""
 
 from __future__ import annotations
 import copy
@@ -39,7 +39,7 @@ Loader.add_implicit_resolver(
 
 def load_data(path):
     try:
-        return yaml.load(Path(path).read_text(), Loader=Loader)
+        return yaml.load(Path(path).read_text(encoding="utf-8"), Loader=Loader)
     except LibraryError:
         raise
     except (yaml.YAMLError, UnicodeError) as exc:

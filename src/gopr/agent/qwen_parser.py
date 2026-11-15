@@ -102,5 +102,4 @@ def decode(tokenizer, request, raw):
                 "parser_forms", "strict-json-deferred-container"
             ),
         },
-        "fee": "NOT AVAILABLE",
     }

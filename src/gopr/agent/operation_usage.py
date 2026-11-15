@@ -1,7 +1,4 @@
-"""General engineering vocabulary, separate from spec-generated capabilities.
-
-No task routing, dimension tables, private checks, or inferred model decisions.
-"""
+"""Engineering usage summaries paired with spec-generated operator capabilities."""
 
 USAGE = {
     "block": "USE: plates, rectangular pads and lugs; additive blank or attachment on a planar face.",

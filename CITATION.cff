@@ -2,23 +2,35 @@ cff-version: 1.2.0
 message: "If you use GOPR-CAD, please cite the paper."
 title: "GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation"
 type: software
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/pangyt233/GOPR-CAD
+url: https://pangyt233.github.io/GOPR-CAD/
 authors:
   - family-names: Pang
     given-names: Yitian
+    email: pangyt23@mails.tsinghua.edu.cn
+    affiliation: "Department of Automation, Tsinghua University"
   - family-names: Li
     given-names: Yifan
+    email: lyf21@mails.tsinghua.edu.cn
+    affiliation: "Department of Industrial Engineering, Tsinghua University"
   - family-names: Yue
     given-names: Xiaowei
+    email: yuex@tsinghua.edu.cn
+    affiliation: "Department of Industrial Engineering, Tsinghua University"
   - family-names: Zheng
     given-names: Li
+    email: lzheng@mail.tsinghua.edu.cn
+    affiliation: "Department of Industrial Engineering, Tsinghua University"
 preferred-citation:
-    type: article
-    title: "GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation"
-    authors:
-      - {family-names: Pang, given-names: Yitian}
-      - {family-names: Li, given-names: Yifan}
-      - {family-names: Yue, given-names: Xiaowei}
-      - {family-names: Zheng, given-names: Li}
-    year: 2026
-    doi: 10.48550/arXiv.2611.11470
-    url: https://arxiv.org/abs/2611.11470
+  type: article
+  title: "GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation"
+  authors:
+    - {family-names: Pang, given-names: Yitian, affiliation: "Department of Automation, Tsinghua University"}
+    - {family-names: Li, given-names: Yifan, affiliation: "Department of Industrial Engineering, Tsinghua University"}
+    - {family-names: Yue, given-names: Xiaowei, affiliation: "Department of Industrial Engineering, Tsinghua University"}
+    - {family-names: Zheng, given-names: Li, affiliation: "Department of Industrial Engineering, Tsinghua University"}
+  year: 2026
+  doi: 10.48550/arXiv.2611.11470
+  url: https://arxiv.org/abs/2611.11470

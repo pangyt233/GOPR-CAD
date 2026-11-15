@@ -18,11 +18,11 @@ def build_isolated(graph, library, directory, *, graph_feedback=False):
     try:
         if output.exists():
             raise NativeBuildFailure("native output already exists; no retry")
-        with source.open("x") as stream:
+        with source.open("x", encoding="utf-8") as stream:
             json.dump(graph.data(), stream, ensure_ascii=False, allow_nan=False)
             stream.flush()
             os.fsync(stream.fileno())
-        with output.with_suffix(".worker.log").open("x") as log:
+        with output.with_suffix(".worker.log").open("x", encoding="utf-8") as log:
             command = [
                 sys.executable,
                 "-X",
@@ -40,7 +40,7 @@ def build_isolated(graph, library, directory, *, graph_feedback=False):
             raise NativeBuildFailure(
                 f"native child exit {completed.returncode}; result unconfirmed, no retry; see {log.name}"
             )
-        report = json.loads((output / "report.json").read_text())
+        report = json.loads((output / "report.json").read_text(encoding="utf-8"))
         if (
             not isinstance(report, dict)
             or not isinstance(report.get("ok"), bool)
@@ -53,7 +53,9 @@ def build_isolated(graph, library, directory, *, graph_feedback=False):
         ):
             raise NativeBuildFailure("incomplete native success receipt; no retry")
         if graph_feedback:
-            locus = json.loads((output / "public_execution_locus.json").read_text())
+            locus = json.loads(
+                (output / "public_execution_locus.json").read_text(encoding="utf-8")
+            )
             if not isinstance(locus, dict) or locus.get("node") not in (
                 None,
                 *graph.features,
@@ -96,7 +98,9 @@ def _execution_locus(error, graph):
                     and native is not None
                     and native.features.get(name) is feature
                 ):
-                    source = ast.parse(Path(frame.f_code.co_filename).read_text())
+                    source = ast.parse(
+                        Path(frame.f_code.co_filename).read_text(encoding="utf-8")
+                    )
                     function = next(
                         (
                             n
@@ -139,7 +143,7 @@ def main():
     if flags not in ([], ["--public-node-context"]):
         raise ValueError("unknown native worker flag")
     library = load_library(root)
-    graph = parse(json.loads(Path(source).read_text()), library)
+    graph = parse(json.loads(Path(source).read_text(encoding="utf-8")), library)
     if not flags:
         runtime.build(graph, library, output, geometry_profile="structural")
         return
@@ -156,7 +160,9 @@ def main():
         runtime.build(graph, library, output, geometry_profile="structural")
     finally:
         runtime._diagnostic_trace = original
-    with (Path(output) / "public_execution_locus.json").open("x") as stream:
+    with (Path(output) / "public_execution_locus.json").open(
+        "x", encoding="utf-8"
+    ) as stream:
         json.dump(captured or {"node": None, "basis": "no native failure"}, stream)
         stream.flush()
         os.fsync(stream.fileno())

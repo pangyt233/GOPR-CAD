@@ -326,7 +326,7 @@ class _Lower:
                 "source": "default",
                 "origin": origin + ".default",
             }
-        # ACIR-only standard projection, without changing the native schema.
+        # Agent-layer standard default projection, without changing the native schema.
         if base is None and ".params." in path:
             nid, parameter = path.split(".params.", 1)
             projected = (

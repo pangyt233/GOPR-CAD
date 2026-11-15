@@ -1,14 +1,15 @@
-"""Native oplib execution boundary and conservative, public-spec-only R7 order.
+"""Native oplib execution boundary and conservative host-end modifier ordering (R7).
 
-Importing this module or calling reorder_r7 does not import CAD. R7 proves
-same-feature cylindrical axial end edges from public port geometry. Unsupported
-geometry, copied instances, and explicit thread-produced ports retain their
-native order; they are not rejected merely because this proof is incomplete.
+Importing this module or calling reorder_r7 does not import CAD. Rule R7 orders
+proven same-feature cylindrical axial end chamfers/fillets ahead of threads
+using declared port geometry. Unsupported geometry, copied instances, and
+explicit thread-produced ports retain their native order.
 """
 
 from __future__ import annotations
 
 from copy import deepcopy
+import errno
 from hashlib import sha256
 import json
 import math
@@ -393,9 +394,31 @@ def _diagnostic_trace(error):
 
 
 def _sync_directory(path):
-    descriptor = os.open(path, os.O_RDONLY)
+    if os.name == "nt":
+        return
+    try:
+        descriptor = os.open(path, os.O_RDONLY)
+    except OSError as error:
+        if error.errno in (
+            errno.EINVAL,
+            errno.ENOTSUP,
+            errno.EOPNOTSUPP,
+            errno.EACCES,
+            errno.EPERM,
+        ):
+            return
+        raise
     try:
         os.fsync(descriptor)
+    except OSError as error:
+        if error.errno not in (
+            errno.EINVAL,
+            errno.EBADF,
+            errno.ENOTSUP,
+            errno.EOPNOTSUPP,
+            errno.EROFS,
+        ):
+            raise
     finally:
         os.close(descriptor)
 
@@ -418,12 +441,12 @@ def _save(path, data):
 
 
 def build(graph, library, output_dir, *, geometry_profile="exact"):
-    """Execute/export/read back/compare on the server; never certify prompt intent.
+    """Execute, export, reimport, and compare in the CAD kernel.
 
     The returned result/raw are native objects, excluded from report.json. An
     execute success followed by export/roundtrip failure remains distinguishable.
     No node is inferred from a generic kernel error. The caller must use a fresh
-    directory. Local refusal occurs before CAD imports or filesystem writes.
+    directory. Local validation occurs before CAD imports or filesystem writes.
     """
     from .structural import profile
 

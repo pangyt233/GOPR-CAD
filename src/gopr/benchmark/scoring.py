@@ -75,7 +75,7 @@ def score(manifest: Path, step_root: Path) -> dict:
     root = step_root.resolve()
     if not root.is_dir():
         raise ValueError(f"STEP root is not a directory: {root}")
-    for line in manifest.read_text().splitlines():
+    for line in manifest.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         row = json.loads(line)

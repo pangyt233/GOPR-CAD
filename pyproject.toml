@@ -7,18 +7,29 @@ name = "gopr-cad"
 version = "0.1.0"
 description = "Graph-of-Operations Progressive Reasoning for CAD Generation"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 authors = [
-  {name = "Yitian Pang"}, {name = "Yifan Li"},
-  {name = "Xiaowei Yue"}, {name = "Li Zheng"}
+  {name = "Yitian Pang", email = "pangyt23@mails.tsinghua.edu.cn"},
+  {name = "Yifan Li", email = "lyf21@mails.tsinghua.edu.cn"},
+  {name = "Xiaowei Yue", email = "yuex@tsinghua.edu.cn"},
+  {name = "Li Zheng", email = "lzheng@mail.tsinghua.edu.cn"},
 ]
-dependencies = ["cadquery==2.7.0", "cadquery-ocp==7.8.1.1.post1", "numpy==2.2.6", "scipy==1.15.3", "PyYAML==6.0.3"]
+dependencies = [
+  "cadquery>=2.7.0",
+  "cadquery-ocp>=7.8.1.1.post1",
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "PyYAML>=6.0",
+]
 
 [project.optional-dependencies]
-agent = ["httpx==0.28.1", "transformers==5.5.4", "vllm==0.19.1"]
-test = ["pytest>=7", "httpx==0.28.1"]
+agent = ["httpx>=0.27", "transformers>=4.51", "vllm>=0.8"]
+test = ["pytest>=7", "httpx>=0.27"]
 
 [project.urls]
+Homepage = "https://pangyt233.github.io/GOPR-CAD/"
+Repository = "https://github.com/pangyt233/GOPR-CAD"
 Paper = "https://arxiv.org/abs/2611.11470"
 
 [project.scripts]
@@ -30,3 +41,6 @@ where = ["src"]
 [tool.setuptools.package-data]
 "gopr.agent" = ["public/*.json", "public/*.yaml"]
 "gopr.oplib" = ["ops/*/spec.yaml", "ops/profile/section_body_spec.yaml", "relations/*/spec.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

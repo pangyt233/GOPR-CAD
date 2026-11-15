@@ -1,8 +1,8 @@
-"""B-rep history core. CAD entry points must run in the server container.
+"""B-rep history core and topological face-ancestry propagation.
 
 No analytic matcher is used as a substitute for boolean/feature history.
 Dispatch uses native constructor provenance where implemented; missing kernel
-source mappings remain explicit implementation gaps.
+source mappings fail explicitly.
 """
 
 from dataclasses import dataclass
@@ -124,7 +124,7 @@ def make_operator(library, op, params, feature, instance):
 
     No post-Boolean geometric search, fixture labels or implicit null origins.
     Kernels explicitly identify approved internal faces separately from ports.
-    Missing constructor provenance is an implementation gap, not an Op GAP.
+    Missing constructor provenance fails explicitly at runtime.
     """
     from .relations.placement import kernel_for
     from .ops._common import InternalFace
@@ -171,7 +171,7 @@ def boolean(left, right, effect):
         def operation(cls):
             # Below the 0.001 mm dimensional contract, but above native edge
             # tolerances: near-tangent fillet/groove intersections otherwise
-            # may silently produce an empty Common (M6 C01-02/p05).
+            # may silently produce an empty Common under exact tolerance.
             arguments = TopTools_ListOfShape()
             arguments.Append(_native(left.shape))
             tools = TopTools_ListOfShape()

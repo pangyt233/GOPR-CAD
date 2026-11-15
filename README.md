@@ -13,7 +13,7 @@ GOPR-CAD turns a written mechanical requirement into a graph of CAD operations, 
 
 ## Build your first part
 
-The CPU build runs with Python 3.10 on Apple Silicon Macs and x86-64 Linux. On Ubuntu, install the OpenGL runtime packages `libgl1` and `libxrender1`. For macOS setup with uv, follow the [local testing guide](TESTING.md). From the repository root, install the package in a virtual environment and build the supplied spacer. These commands run on CPU.
+The CPU build runs with Python 3.10 on Apple Silicon Macs and x86-64 Linux. On Ubuntu, install the OpenGL runtime packages `libgl1` and `libxrender1`. For macOS setup with uv, follow the [local testing guide](TESTING.md). From the repository root, install the package in a virtual environment and build the supplied spacer (see [`requirements-lock.txt`](requirements-lock.txt) for exact tested package versions). These commands run on CPU.
 
 ```sh
 python3.10 -m venv .venv
@@ -63,21 +63,23 @@ vllm serve Qwen/Qwen3.5-9B --uds "$PWD/outputs/model.sock" \
   --max-model-len 16384 --dtype bfloat16 --generation-config vllm
 ```
 
-In a second shell with the same environment active, run:
+In a second shell with the same environment active, run one requirement with `gopr generate` or an entire JSONL split with `gopr run-benchmark`:
 
 ```sh
 gopr generate examples/spacer/prompt.txt --socket "$PWD/outputs/model.sock" --output outputs/agent
+gopr run-benchmark benchmark/dev.jsonl --socket "$PWD/outputs/model.sock" \
+  --output outputs/dev_run --manifest benchmark/manifests/dev.jsonl --resume
 ```
 
 Replace the text file to model your own part. For local weights, supply the served name with `--model` and its tokenizer directory with `--tokenizer`. Each stage records the request, response, accepted edits and repair feedback in `trace.jsonl`. Inspect `result.json` for terminal status and, on success, `build_report.step_path` for the selected STEP. A successful export establishes geometric validity; feature compliance is evaluated separately. The structural build represents threads by their verified host surfaces and annotations. Use `gopr build --geometry exact` to request modeled thread geometry for a supplied graph.
 
 ## Evaluate a collection
 
-The [benchmark](benchmark/) includes 60 development prompts, 270 test prompts and 54 alternate wordings. The project page [illustrates the eight families of geometry checks](https://pangyt233.github.io/GOPR-CAD/#checks) used to evaluate reimported STEP solids.
+The released [MHCAD benchmark](benchmark/) expands the paper's 300 *Machinery's Handbook* prompts with 30 newly added parts, comprising 330 primary prompts (60 development and 270 test) plus 54 alternate wordings, paired with 1,747 stricter value-level B-rep checks. The project page [illustrates the eight families of geometry checks and compares the released check set with the paper's 300-prompt evaluation](https://pangyt233.github.io/GOPR-CAD/#checks).
 
 Supply a JSON Lines manifest with one row per case. Each row declares an `id`, a STEP path relative to `--steps`, a list of `scored_facts` and the associated `checks`. A check names its predicate, arguments, role and linked fact IDs. Include a solid check with ID `c0` in each case. The [spacer manifest](examples/spacer/manifest.jsonl) illustrates how a single cylinder measurement can support separate diameter and length requirements. The [benchmark manifests](benchmark/manifests/) provide the scoring data for both splits and the alternative wordings. To score a submission, place its generated STEP files in the layout described in the [benchmark guide](benchmark/README.md).
 
-`gopr inspect` returns the measurements for one STEP. `gopr score` aggregates checks with the `fact` role over the declared scored facts. A fact passes when all its measured checks pass. A failed check fails the fact. Missing measurements and checker exceptions can leave a fact undetermined and earn zero credit. Exact helical tooth geometry is unmeasured under the structural profile. Thread-core checks measure the surviving cylindrical support.
+`gopr inspect` returns the measurements for one STEP (pass `--id <prompt_id>` when inspecting against a multi-case manifest). `gopr score` aggregates checks with the `fact` role over the declared scored facts. A fact passes when all its measured checks pass. A failed check fails the fact. Missing measurements and checker exceptions can leave a fact undetermined and earn zero credit. Exact helical tooth geometry is unmeasured under the structural profile. Thread-core checks measure the surviving cylindrical support.
 
 | Metric | Calculation |
 | --- | --- |
@@ -90,7 +92,7 @@ The eight check families are **size**, **holes and patterns**, **threads**, **gr
 
 ## Verify the installation
 
-For a step-by-step local review with expected outputs, see the [local testing guide](TESTING.md).
+For a step-by-step local walkthrough with expected outputs, see the [local testing guide](TESTING.md).
 
 ```sh
 python -m pip install '.[test]'
@@ -103,7 +105,7 @@ The CPU tests build and reimport the 20 catalog examples, exercise the agent's p
 
 | Path | Contents |
 | --- | --- |
-| `src/gopr/agent/` | Agent stages, tool interface, public cards, repair, model adapter and build worker |
+| `src/gopr/agent/` | Progressive reasoning stages (`DESIGN`, `RECALL_COARSE`, `RECALL_FINE`, `RELATION`, `PARAM`, `BUILD`, implementing *Design → Recall → Relation → Parameter → Execute*), tool interface, cards, repair, model adapter and build worker |
 | `src/gopr/oplib/` | Typed operations, relations and CadQuery/OpenCascade kernels |
 | `src/gopr/benchmark/` | Geometry predicates, structural inspection and fact-level scoring |
 | `examples/` | Catalog graphs, a worked scoring manifest and recorded agent actions |
@@ -119,3 +121,7 @@ The CPU tests build and reimport the 20 catalog examples, exercise the agent's p
   year={2026}
 }
 ```
+
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE). The MHCAD benchmark prompts and scoring manifests in [`benchmark/`](benchmark/) are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

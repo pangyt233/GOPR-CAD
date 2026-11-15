@@ -1,4 +1,4 @@
-"""Public, numeric R6 provenance; no CAD, corpus, or legacy ACI imports.
+"""Numeric provenance verification and unit normalization (mm / degree).
 
 Atoms use ``source`` = stated/derived/default/chosen. Stated atoms require a
 verbatim quote; default atoms require an ``origin`` (a public spec/rule name);

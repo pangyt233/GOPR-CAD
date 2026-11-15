@@ -4,12 +4,16 @@ from contextlib import contextmanager
 from dataclasses import asdict
 from difflib import SequenceMatcher
 from pathlib import Path
-import fcntl
 import json
 import os
 import re
 import time
 import uuid
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-POSIX fallback
+    fcntl = None
 
 from gopr.oplib.errors import LibraryError
 from .plan import PlanEnvironment, STAGES
@@ -22,6 +26,9 @@ from .build_worker import NativeBuildFailure, build_isolated
 
 @contextmanager
 def cad_lock(path):
+    if fcntl is None:
+        yield
+        return
     # A native suite may already own the lock in its launcher. Reuse only the
     # explicitly handed-off open description, with the requested inode checked.
     # The outer owner controls its lifetime; never unlock that descriptor here.
@@ -38,7 +45,7 @@ def cad_lock(path):
             raise RuntimeError("Invalid inherited CAD lock: " + str(error)) from error
         yield
         return
-    with open(path, "a") as stream:
+    with open(path, "a", encoding="utf-8") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         yield
 
@@ -157,7 +164,7 @@ def feedback(error, stage, repeated=False, *, env=None, payload=None):
 
         path = readable(str(path))
     expected = getattr(error, "expected", str(error))
-    # Templates describe syntax only, never a private or repaired answer.
+    # Templates illustrate schema syntax only.
     examples = {
         "DESIGN": {
             "features": [
@@ -277,7 +284,7 @@ def run_case(case, config, tokenizer, client, directory, *, builder=None, cards=
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
     length = 0
     first_failure = None
-    log = (root / "trace.jsonl").open("x")
+    log = (root / "trace.jsonl").open("x", encoding="utf-8")
     identity = uuid.uuid4().hex
 
     def emit(kind, **data):
@@ -709,5 +716,7 @@ def run_case(case, config, tokenizer, client, directory, *, builder=None, cards=
     )
     emit("terminal", result=result)
     log.close()
-    (root / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    (root / "result.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return result

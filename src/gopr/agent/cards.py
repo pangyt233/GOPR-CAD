@@ -101,8 +101,12 @@ def _write_format(schema, *, numbers, branch=False):
 class Cards:
     def __init__(self, library=None):
         self.library = library if library is not None else load_library()
-        self.metadata = json.loads((PUBLIC / "cards.json").read_text())
-        self.field_stages = json.loads((PUBLIC / "field_stages.json").read_text())
+        self.metadata = json.loads(
+            (PUBLIC / "cards.json").read_text(encoding="utf-8")
+        )
+        self.field_stages = json.loads(
+            (PUBLIC / "field_stages.json").read_text(encoding="utf-8")
+        )
         self._raw = {}
         root = self.library.root
         if root is None:
