@@ -1,15 +1,15 @@
 # GOPR-CAD
 
 **Graph-of-Operations Progressive Reasoning for CAD Generation**  
-Yitian Pang, Yifan Li, Xiaowei Yue, and Li Zheng. [Paper on arXiv](https://arxiv.org/abs/2611.11470)
+Yitian Pang, Yifan Li, Xiaowei Yue, and Li Zheng
 
-GOPR-CAD turns a mechanical requirement into an explicit graph of CAD operations. The language model identifies features, selects operations, assigns relations and binds parameters. A deterministic compiler builds the solid, exports STEP and checks the reimported geometry.
+[Paper](https://arxiv.org/abs/2611.11470) · [Project Page](https://pangyt233.github.io/GOPR-CAD/) · [Benchmark](benchmark/) · [Quick Start](#build-your-first-part)
 
-The operation library contains **20 operators**, each with a typed specification, an agent card, a geometry kernel and a runnable example. The benchmark measures mechanical requirements on reimported STEP solids across eight check families.
+GOPR-CAD turns a written mechanical requirement into a graph of CAD operations, compiles it into a STEP solid and checks the reimported geometry.
 
-[Project page](https://pangyt233.github.io/GOPR-CAD/) · [Benchmark data](benchmark/)
+[![A flanged part with a central bore, six mounting holes and an annular groove progresses from a written requirement to an operation graph and a STEP solid.](assets/readme/pipeline.png)](assets/readme/pipeline.png?raw=true)
 
-The benchmark includes 60 development prompts, 270 test prompts and 54 alternate wordings.
+**Design → Recall → Relation → Parameter → Execute** takes the part from feature selection through geometric constraints and dimensions to a compiled solid.
 
 ## Build your first part
 
@@ -27,6 +27,16 @@ gopr score examples/spacer/manifest.jsonl --steps outputs
 The spacer has a 30 mm outer diameter, a 12 mm through bore and a 12 mm length. The example should produce one valid STEP, three passed facts and 100% Structural Yield. The output directory contains the operation graph, STEP file and build report.
 
 ## Operation catalog
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="examples/operations/gear.json"><img src="assets/readme/gear.png" width="192" alt="24-tooth external spur gear"><br><strong>Gear</strong></a></td>
+    <td width="33%" align="center"><a href="examples/operations/profile.json"><img src="assets/readme/profile.png" width="192" alt="Link joining two circular bosses"><br><strong>Profile</strong></a></td>
+    <td width="33%" align="center"><a href="examples/operations/spring.json"><img src="assets/readme/spring.png" width="192" alt="Helical coil spring"><br><strong>Spring</strong></a></td>
+  </tr>
+</table>
+
+Each of the **20 operators** has a typed specification, an agent card, a geometry kernel and a runnable example.
 
 | Function | Operations |
 | --- | --- |
@@ -62,6 +72,8 @@ gopr generate examples/spacer/prompt.txt --socket "$PWD/outputs/model.sock" --ou
 Replace the text file to model your own part. For local weights, supply the served name with `--model` and its tokenizer directory with `--tokenizer`. Each stage records the request, response, accepted edits and repair feedback in `trace.jsonl`. Inspect `result.json` for terminal status and, on success, `build_report.step_path` for the selected STEP. A successful export establishes geometric validity; feature compliance is evaluated separately. The structural build represents threads by their verified host surfaces and annotations. Use `gopr build --geometry exact` to request modeled thread geometry for a supplied graph.
 
 ## Evaluate a collection
+
+The [benchmark](benchmark/) includes 60 development prompts, 270 test prompts and 54 alternate wordings. The project page [illustrates the eight families of geometry checks](https://pangyt233.github.io/GOPR-CAD/#checks) used to evaluate reimported STEP solids.
 
 Supply a JSON Lines manifest with one row per case. Each row declares an `id`, a STEP path relative to `--steps`, a list of `scored_facts` and the associated `checks`. A check names its predicate, arguments, role and linked fact IDs. Include a solid check with ID `c0` in each case. The [spacer manifest](examples/spacer/manifest.jsonl) illustrates how a single cylinder measurement can support separate diameter and length requirements. The [benchmark manifests](benchmark/manifests/) provide the scoring data for both splits and the alternative wordings. To score a submission, place its generated STEP files in the layout described in the [benchmark guide](benchmark/README.md).
 
