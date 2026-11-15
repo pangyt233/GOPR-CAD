@@ -1,0 +1,26 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "rod",
+      "params": {
+        "d": 8,
+        "path": [
+          {
+            "line": 25
+          },
+          {
+            "arc": {
+              "radius": 18,
+              "angle_degrees": 90
+            }
+          },
+          {
+            "line": 25
+          }
+        ]
+      },
+      "relations": []
+    }
+  }
+}

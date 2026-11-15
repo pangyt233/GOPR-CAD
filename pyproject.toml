@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gopr-cad"
+version = "0.1.0"
+description = "Graph-of-Operations Progressive Reasoning for CAD Generation"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Yitian Pang"}, {name = "Yifan Li"},
+  {name = "Xiaowei Yue"}, {name = "Li Zheng"}
+]
+dependencies = ["cadquery==2.7.0", "cadquery-ocp==7.8.1.1.post1", "numpy==2.2.6", "scipy==1.15.3", "PyYAML==6.0.3"]
+
+[project.optional-dependencies]
+agent = ["httpx==0.28.1", "transformers==5.5.4", "vllm==0.19.1"]
+test = ["pytest>=7", "httpx==0.28.1"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.11470"
+
+[project.scripts]
+gopr = "gopr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"gopr.agent" = ["public/*.json", "public/*.yaml"]
+"gopr.oplib" = ["ops/*/spec.yaml", "ops/profile/section_body_spec.yaml", "relations/*/spec.yaml"]

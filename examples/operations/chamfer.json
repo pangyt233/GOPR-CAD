@@ -1,0 +1,32 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "block",
+      "params": {
+        "l": 50,
+        "w": 34,
+        "h": 16
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "chamfer",
+      "params": {
+        "c": 3,
+        "angle": 45
+      },
+      "relations": [
+        {
+          "edges": {
+            "selectors": [
+              {
+                "boundary": "N1.top"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

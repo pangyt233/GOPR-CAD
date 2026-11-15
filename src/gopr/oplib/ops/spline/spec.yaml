@@ -1,0 +1,38 @@
+id: spline
+effect: cut
+semantics: straight-sided rectangular spline teeth or mating slots with planar axial ends
+params:
+  n: {type: integer, min: 2}
+  b: {type: number, unit: mm, exclusive_min: 0}
+  length: {type: number, unit: mm, exclusive_min: 0}
+  d: {type: number, unit: mm, exclusive_min: 0, required: false}
+  D: {type: number, unit: mm, exclusive_min: 0, required: false}
+derived:
+  host_d: {type: number, unit: mm, exclusive_min: 0, from: [on_surface]}
+  side: {type: string, enum: [external, internal], from: [on_surface]}
+frame: 'origin at axial start; +Z along length; +X is first retained tooth center; placement supplies angle'
+ports:
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  root:
+    type: cylface
+    role: surface
+    geometry: {origin: [0, 0, 0], direction: [0, 0, 1], radius: external_d/2_or_internal_D/2, interval: '[0,length]', convex: external}
+  flank<i>_plus:
+    type: plane
+    role: surface
+    geometry: {origin: tooth_or_slot_centerline_plus_b/2, normal: into_removed_material}
+  flank<i>_minus:
+    type: plane
+    role: surface
+    geometry: {origin: tooth_or_slot_centerline_minus_b/2, normal: into_removed_material}
+  start: {type: plane, role: surface, geometry: {origin: [0, 0, 0], normal: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0]}}
+  end: {type: plane, role: surface, geometry: {origin: [0, 0, length], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}}
+placements: [on_surface]
+constraints:
+  - external input d only, D=host_d; internal input D only, d=host_d
+  - d < D and b < d*sin(pi/n)
+  - external b is retained tooth width; internal b is mating slot width
+  - internal cut slot i is centered at (2*i+1)*pi/n, external retained tooth i at 2*i*pi/n
+  - cutter is n disconnected valid solids with no artificial connecting material
+  - axial ends are planar; no tool runout arcs or involute teeth
+extents: {through: length}

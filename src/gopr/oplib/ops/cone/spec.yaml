@@ -1,0 +1,126 @@
+{
+  "id": "cone",
+  "effect": "add",
+  "semantics": "unequal circular end diameters joined by a conical side",
+  "params": {
+    "d1": {
+      "type": "number",
+      "unit": "mm",
+      "min": 0
+    },
+    "d2": {
+      "type": "number",
+      "unit": "mm",
+      "min": 0
+    },
+    "h": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    }
+  },
+  "derived": {},
+  "frame": "bottom center; z is growth; x is angular reference",
+  "ports": {
+    "bottom": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "when": "d1 > 0"
+    },
+    "top": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      },
+      "when": "d2 > 0"
+    },
+    "side": {
+      "type": "coneface",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "r0": "d1/2",
+        "r1": "d2/2",
+        "interval": [
+          0,
+          "h"
+        ],
+        "convex": true
+      }
+    },
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "constraints": [
+    "d1 != d2"
+  ],
+  "extents": {}
+}

@@ -1,0 +1,49 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "cylinder",
+      "params": {
+        "d": 30,
+        "h": 10
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "cylinder",
+      "params": {
+        "d": 16,
+        "h": 30
+      },
+      "relations": [
+        {
+          "on_face": {
+            "face": "N1.top",
+            "angle": 0,
+            "flip": false,
+            "symmetric": false
+          }
+        }
+      ]
+    },
+    "N3": {
+      "op": "thread",
+      "params": {
+        "pitch": 2,
+        "length": 22
+      },
+      "relations": [
+        {
+          "on_surface": {
+            "face": "N2.side",
+            "station": {
+              "from": "N2.axis",
+              "distance": 6
+            },
+            "angle": 0
+          }
+        }
+      ]
+    }
+  }
+}

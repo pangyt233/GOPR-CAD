@@ -1,0 +1,327 @@
+{
+  "id": "block",
+  "effect": "add",
+  "semantics": "constant thickness rectangular body with independent end treatment",
+  "params": {
+    "l": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "w": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "h": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "ends": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "enum": [
+            "square",
+            "round"
+          ],
+          "default": "square"
+        },
+        "end": {
+          "type": "string",
+          "enum": [
+            "square",
+            "round"
+          ],
+          "default": "square"
+        }
+      },
+      "default": {
+        "start": "square",
+        "end": "square"
+      }
+    }
+  },
+  "derived": {},
+  "frame": "bottom bounding-rectangle center; X=l, Y=w, Z=growth",
+  "ports": {
+    "top": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "bottom": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "yneg": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          "(start_center+end_center)/2",
+          "-w/2",
+          "h/2"
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "ypos": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          "(start_center+end_center)/2",
+          "w/2",
+          "h/2"
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "u": [
+          -1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "xneg": {
+      "type": [
+        "plane",
+        "cylface"
+      ],
+      "role": "surface",
+      "geometry": {
+        "square": {
+          "x": "-l/2",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "round": {
+          "axis_origin": [
+            "-l/2+w/2",
+            0,
+            0
+          ],
+          "axis_direction": [
+            0,
+            0,
+            1
+          ],
+          "radius": "w/2",
+          "interval": [
+            0,
+            "h"
+          ],
+          "half": "x <= -l/2+w/2"
+        }
+      }
+    },
+    "xpos": {
+      "type": [
+        "plane",
+        "cylface"
+      ],
+      "role": "surface",
+      "geometry": {
+        "square": {
+          "x": "l/2",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        "round": {
+          "axis_origin": [
+            "l/2-w/2",
+            0,
+            0
+          ],
+          "axis_direction": [
+            0,
+            0,
+            1
+          ],
+          "radius": "w/2",
+          "interval": [
+            0,
+            "h"
+          ],
+          "half": "x >= l/2-w/2"
+        }
+      }
+    },
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "verification": "analytic_extrusion_axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "mid_x": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h/2"
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "u": [
+          0,
+          1,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "mid_y": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h/2"
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "u": [
+          0,
+          0,
+          1
+        ],
+        "v": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "mid_z": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h/2"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "constraints": [
+    "l > w/2 * number_of_round_ends; straight side faces must remain"
+  ],
+  "extents": {}
+}

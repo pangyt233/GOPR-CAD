@@ -1,0 +1,170 @@
+{
+  "id": "gear",
+  "effect": "add",
+  "semantics": "External involute spur gear; explicit module, tooth count and face width. No undercut compensation or manufacturing root fillet.",
+  "params": {
+    "module": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "tooth_count": {
+      "type": "integer",
+      "min": 8
+    },
+    "face_width": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "pressure_angle": {
+      "type": "number",
+      "unit": "degree",
+      "exclusive_min": 0,
+      "exclusive_max": 90,
+      "default": 20
+    }
+  },
+  "derived": {
+    "d": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0,
+      "required": false,
+      "from": ["module", "tooth_count"]
+    },
+    "da": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0,
+      "required": false,
+      "from": ["module", "tooth_count"]
+    },
+    "df": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0,
+      "required": false,
+      "from": ["module", "tooth_count"]
+    }
+  },
+  "frame": "bottom center; z is growth; x is the first tooth angular reference",
+  "ports": {
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "top": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "face_width"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "bottom": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "tip": {
+      "type": "cylface",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "radius": "da/2",
+        "interval": [
+          0,
+          "face_width"
+        ],
+        "convex": true
+      }
+    },
+    "root": {
+      "type": "cylface",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "radius": "df/2",
+        "interval": [
+          0,
+          "face_width"
+        ],
+        "convex": true
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "extents": {}
+}

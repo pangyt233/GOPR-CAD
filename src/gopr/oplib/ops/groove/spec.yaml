@@ -1,0 +1,50 @@
+id: groove
+effect: cut
+semantics: circumferential groove on a cylindrical surface or annular groove on an end face
+params:
+  width: {type: number, unit: mm, exclusive_min: 0}
+  depth: {type: number, unit: mm, exclusive_min: 0}
+  middle_d: {type: number, unit: mm, exclusive_min: 0, required: false}
+  section:
+    default: rect
+    one_of:
+      - {type: string, enum: [rect, round]}
+      - type: object
+        required: [v]
+        properties:
+          v:
+            type: object
+            required: [angle]
+            properties:
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 180}
+derived:
+  mode: {type: string, enum: [external, internal, endface], from: [on_surface, on_face]}
+  radius: {type: number, unit: mm, exclusive_min: 0, required: false, from: [on_surface]}
+frame: 'radial modes: host axis is +Z, station at z=0, width along Z; endface: axis through origin, +Z into material, width radial about middle_d/2'
+ports:
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  floor:
+    type: [cylface, plane, revolvedcircleface]
+    role: surface
+    when: section == round or bottom_width > 0
+    geometry: {radial_rect_v: cylinder_at_resolved_root_radius, endface_rect_v: plane_at_depth, round: continuous_revolved_circular_segment}
+  side_start:
+    type: [plane, cylface, coneface]
+    role: surface
+    when: section != round
+    geometry: {radial: negative_Z_wall, endface: inner_radial_wall, normal: into_removed_material}
+  side_end:
+    type: [plane, cylface, coneface]
+    role: surface
+    when: section != round
+    geometry: {radial: positive_Z_wall, endface: outer_radial_wall, normal: into_removed_material}
+placements: [on_surface, on_face]
+constraints:
+  - external/internal require resolved radius and forbid middle_d
+  - endface requires middle_d and forbids radius
+  - external depth < radius
+  - endface entire profile stays strictly outside the rotation axis
+  - round width is opening chord, depth is sagitta; minor or major circular segments are allowed
+  - V bottom_width=width-2*depth*tan(angle/2) is nonnegative
+  - round floor has two opening rims selectable by boundary; it has no separate side faces
+extents: {}

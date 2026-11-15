@@ -1,0 +1,32 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "profile",
+      "params": {
+        "thickness": 8,
+        "shape": {
+          "link": {
+            "bosses": [
+              {
+                "center": [
+                  0,
+                  0
+                ],
+                "d": 28
+              },
+              {
+                "center": [
+                  56,
+                  0
+                ],
+                "d": 16
+              }
+            ]
+          }
+        }
+      },
+      "relations": []
+    }
+  }
+}

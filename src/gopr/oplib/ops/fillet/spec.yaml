@@ -1,0 +1,10 @@
+id: fillet
+effect: modify
+semantics: constant-radius blend of explicitly selected existing edges
+params:
+  r: {type: number, unit: mm, exclusive_min: 0}
+derived: {}
+frame: uses the current part and selected edges; no standalone local solid
+ports: {}
+placements: [edges]
+extents: {}

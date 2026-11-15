@@ -1,0 +1,57 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "block",
+      "params": {
+        "l": 60,
+        "w": 40,
+        "h": 8
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "block",
+      "params": {
+        "l": 60,
+        "w": 8,
+        "h": 36
+      },
+      "relations": [
+        {
+          "on_face": {
+            "face": "N1.top",
+            "angle": 0,
+            "flip": false,
+            "symmetric": false,
+            "at": [
+              0,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    "N3": {
+      "op": "rib",
+      "params": {
+        "a": 20,
+        "b": 20,
+        "t": 6
+      },
+      "relations": [
+        {
+          "on_edge": {
+            "edge": {
+              "between": [
+                "N1.top",
+                "N2.yneg"
+              ]
+            },
+            "at": "middle"
+          }
+        }
+      ]
+    }
+  }
+}

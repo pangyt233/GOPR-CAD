@@ -1,0 +1,17 @@
+id: flat
+effect: cut
+semantics: planar flat cut to a radial depth on a cylindrical host
+params:
+  depth: {type: number, unit: mm, exclusive_min: 0}
+  length: {type: number, unit: mm, exclusive_min: 0}
+derived:
+  radius: {type: number, unit: mm, exclusive_min: 0, from: [on_surface]}
+frame: origin on host surface at length midpoint; +Y along host axis, +Z radially inward, X tangential
+ports:
+  face:
+    type: plane
+    role: surface
+    geometry: {origin: [0, 0, depth], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+placements: [on_surface]
+constraints: [depth < 2*radius; a nonempty cylindrical host section must remain]
+extents: {through: length}

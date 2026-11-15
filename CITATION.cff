@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use GOPR-CAD, please cite the paper."
+title: "GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation"
+type: software
+authors:
+  - family-names: Pang
+    given-names: Yitian
+  - family-names: Li
+    given-names: Yifan
+  - family-names: Yue
+    given-names: Xiaowei
+  - family-names: Zheng
+    given-names: Li
+preferred-citation:
+    type: article
+    title: "GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation"
+    authors:
+      - {family-names: Pang, given-names: Yitian}
+      - {family-names: Li, given-names: Yifan}
+      - {family-names: Yue, given-names: Xiaowei}
+      - {family-names: Zheng, given-names: Li}
+    year: 2026
+    doi: 10.48550/arXiv.2611.11470
+    url: https://arxiv.org/abs/2611.11470

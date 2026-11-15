@@ -1,0 +1,21 @@
+{
+  "standard": "ISO 261:1998 Table 2, coarse-pitch entries M1 through M68",
+  "sources": [
+    "https://regbar.com/wp-content/uploads/2019/09/ISO-261-1998-%C3%96NEML%C4%B0.pdf#page=10",
+    "https://www.micro-components.com/resources/threads/iso-coarse-thread/"
+  ],
+  "verified_on": "2026-10-30",
+  "unit": "mm",
+  "scope": "Coarse pitch only; no interpolation, tolerance class, tap-drill or minor-diameter substitution. Missing nominal diameters have no loaded default.",
+  "pitch_by_nominal_diameter": {
+    "1": 0.25, "1.1": 0.25, "1.2": 0.25, "1.4": 0.3,
+    "1.6": 0.35, "1.8": 0.35, "2": 0.4, "2.2": 0.45,
+    "2.5": 0.45, "3": 0.5, "3.5": 0.6, "4": 0.7, "4.5": 0.75,
+    "5": 0.8, "6": 1, "7": 1, "8": 1.25, "9": 1.25,
+    "10": 1.5, "11": 1.5, "12": 1.75, "14": 2, "16": 2,
+    "18": 2.5, "20": 2.5, "22": 2.5, "24": 3, "27": 3,
+    "30": 3.5, "33": 3.5, "36": 4, "39": 4, "42": 4.5,
+    "45": 4.5, "48": 5, "52": 5, "56": 5.5, "60": 5.5,
+    "64": 6, "68": 6
+  }
+}

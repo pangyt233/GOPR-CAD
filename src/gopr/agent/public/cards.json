@@ -1,0 +1,1099 @@
+{
+  "format": 1,
+  "basis": {
+    "public_sources": [
+      "gopr/oplib/ops/*/spec.yaml",
+      "gopr/oplib/relations/*/spec.yaml"
+    ]
+  },
+  "ops": {
+    "block": {
+      "design": "Rectangular solid with independently squared or rounded ends.",
+      "index": "Rectangular body; independently square/round ends.",
+      "meaning": "Constant-thickness rectangular body.",
+      "variants": [
+        "independent square or rounded ends"
+      ],
+      "boundary": "Square prismatic bodies belong here, not prism.",
+      "ports": {
+        "top": "Upper end surface.",
+        "bottom": "Lower end surface.",
+        "yneg": "First lateral side surface.",
+        "ypos": "Opposite lateral side surface.",
+        "xneg": "First longitudinal end surface.",
+        "xpos": "Second longitudinal end surface.",
+        "axis": "Declared feature axis.",
+        "mid_x": "Longitudinal mid-plane of the declared envelope.",
+        "mid_y": "Transverse mid-plane of the declared envelope.",
+        "mid_z": "Mid-plane between end levels."
+      }
+    },
+    "cylinder": {
+      "design": "Solid circular body with constant section, such as a shaft segment or disc.",
+      "index": "Constant circular body; straight axis.",
+      "meaning": "Constant circular section solid.",
+      "variants": [
+        "constant circular section"
+      ],
+      "boundary": "Unequal end diameters use cone; a bent centerline uses rod.",
+      "ports": {
+        "top": "Upper end surface.",
+        "bottom": "Lower end surface.",
+        "side": "Lateral surface.",
+        "axis": "Declared feature axis.",
+        "mid_z": "Mid-plane between end levels.",
+        "plane_x": "First declared plane through the axis.",
+        "plane_y": "Second declared plane through the axis."
+      }
+    },
+    "cone": {
+      "design": "Circular tapered solid, including a pointed end or truncated taper.",
+      "index": "Unequal circular ends; never a cylinder.",
+      "meaning": "Conical solid between unequal circular end diameters.",
+      "variants": [
+        "pointed end",
+        "truncated taper"
+      ],
+      "boundary": "Equal end diameters use cylinder.",
+      "ports": {
+        "bottom": "Lower end surface.",
+        "top": "Upper end surface.",
+        "side": "Lateral surface.",
+        "axis": "Declared feature axis."
+      },
+      "port_conditions": {
+        "bottom": "Present only when the starting end is not a point.",
+        "top": "Present only when the finishing end is not a point."
+      }
+    },
+    "sphere": {
+      "design": "Spherical cap or complete spherical solid.",
+      "index": "Spherical cap or complete sphere.",
+      "meaning": "Spherical cap or full spherical solid.",
+      "variants": [
+        "cap",
+        "complete sphere"
+      ],
+      "boundary": "A rounded edge treatment is fillet, not a spherical body.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "base": "Spherical cap base surface.",
+        "side": "Lateral surface.",
+        "top": "Datum at the spherical pole, not a physical face."
+      },
+      "port_conditions": {
+        "base": "Present for a cap; absent for a complete sphere."
+      }
+    },
+    "prism": {
+      "design": "Regular polygonal solid with optional end-corner bevels.",
+      "index": "Polygonal body; square belongs to block.",
+      "meaning": "Regular polygonal solid with optional rotational end-corner bevels.",
+      "variants": [
+        "unbeveled ends",
+        "upper end corners beveled",
+        "both end corners beveled"
+      ],
+      "boundary": "Square bodies use block. Odd polygons are specified by incircle size, not an opposite-face distance.",
+      "ports": {
+        "top": "Upper end surface.",
+        "bottom": "Lower end surface.",
+        "axis": "Declared feature axis.",
+        "side<i>": "Indexed polygonal side face.",
+        "sym<i>": "Indexed polygon symmetry datum.",
+        "corner_top": "Upper end rotational corner-bevel surface.",
+        "corner_bottom": "Lower end rotational corner-bevel surface."
+      },
+      "port_conditions": {
+        "corner_top": "Present for a beveled upper end.",
+        "corner_bottom": "Present when both ends are beveled."
+      }
+    },
+    "rib": {
+      "design": "Right triangular stiffener joining two perpendicular supporting planes.",
+      "index": "Triangular stiffener between two planes.",
+      "meaning": "Right triangular stiffener at a two-plane corner.",
+      "variants": [
+        "right triangular stiffener"
+      ],
+      "boundary": "A stiffener adds material in the corner; step removes material at an edge.",
+      "ports": {
+        "slant": "Sloping stiffener face.",
+        "side_neg": "First stiffener side face.",
+        "side_pos": "Opposite stiffener side face.",
+        "base_x": "First stiffener support face.",
+        "base_z": "Second stiffener support face.",
+        "axis": "Declared feature axis."
+      }
+    },
+    "rod": {
+      "design": "Circular-section bent body following tangent-connected straight and circular segments.",
+      "index": "Bent circular rod; straight-only uses cylinder.",
+      "meaning": "Circular rod following a tangent-connected line-and-arc path.",
+      "variants": [
+        "open bent path",
+        "closed circular path"
+      ],
+      "boundary": "At least one circular segment is required; an entirely straight path uses cylinder.",
+      "ports": {
+        "start": "Starting end surface.",
+        "end": "Finishing end surface.",
+        "axis_start": "Axis at the path entry.",
+        "axis_end": "Axis at the path exit.",
+        "seg<i>": "Indexed straight-segment cylindrical surface.",
+        "arc<i>": "Indexed circular-segment toroidal surface.",
+        "arc_mid<i>": "Datum at a circular segment midpoint."
+      },
+      "port_conditions": {
+        "start": "Present for an open path.",
+        "end": "Present for an open path."
+      }
+    },
+    "hole": {
+      "design": "Circular bore, plain or with a screw-head seat; blind or penetrating, with planar or drill-point termination.",
+      "index": "Circular bore or screw-head seat.",
+      "meaning": "Circular bore with an optional screw-head seat and drill point.",
+      "variants": [
+        "plain bore",
+        "counterbored seat",
+        "conical screw-head seat",
+        "planar bottom",
+        "drill point",
+        "blind or penetrating"
+      ],
+      "boundary": "A screw-head seat is hole; edge dressing specified as a bevel is chamfer even when geometry coincides.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "wall": "Cylindrical bore wall.",
+        "head_wall": "Screw-seat lateral surface.",
+        "head_floor": "Counterbore shoulder surface.",
+        "floor": "Actual bottom surface of the recess.",
+        "tip": "Drill-point conical surface."
+      },
+      "port_conditions": {
+        "head_wall": "Present for a screw-head seat.",
+        "head_floor": "Present for a counterbore.",
+        "floor": "Planar termination only; absent for a drill point or curved up-to termination.",
+        "tip": "Present for a drill-point bottom."
+      }
+    },
+    "pocket": {
+      "design": "Closed rectangular or regular polygonal cavity, optionally with a central drill point.",
+      "index": "Closed cavity; slot keeps two sidewalls.",
+      "meaning": "Closed rectangular or regular polygonal cavity.",
+      "variants": [
+        "rectangular cavity",
+        "rounded rectangular corners",
+        "regular polygon cavity",
+        "planar bottom",
+        "central drill point"
+      ],
+      "boundary": "Do not use for an obround opening: use slot. A cavity must remain closed laterally; open edge removal uses step.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "floor": "Actual bottom surface of the recess.",
+        "wall<i>": "Indexed polygonal sidewall.",
+        "corner<i>": "Indexed rounded-corner surface.",
+        "tip": "Drill-point conical surface."
+      },
+      "port_conditions": {
+        "corner<i>": "Present for rounded rectangular corners.",
+        "tip": "Present for a central drill point."
+      }
+    },
+    "slot": {
+      "design": "Straight constant-width recess with two surviving sidewalls; rounded or open ends and rectangular or V-shaped section.",
+      "index": "Straight slot: two surviving sidewalls.",
+      "meaning": "Straight constant-width recess with two surviving sidewalls.",
+      "variants": [
+        "each end rounded or open",
+        "rectangular section",
+        "V section"
+      ],
+      "boundary": "Closed rectangular cavities use pocket. If either sidewall is absent use step; squared closed ends are not supported.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "side_left": "First surviving longitudinal sidewall.",
+        "side_right": "Opposite surviving longitudinal sidewall.",
+        "floor": "Actual bottom surface of the recess.",
+        "start": "Starting end surface.",
+        "end": "Finishing end surface."
+      },
+      "port_conditions": {
+        "floor": "Absent when a V profile meets at a sharp apex.",
+        "start": "Present only for a rounded starting end.",
+        "end": "Present only for a rounded finishing end."
+      },
+      "conditional_inputs": {
+        "length": "Required only for two rounded ends; forbidden for any open end."
+      },
+      "evidence": "V-section evidence is limited to one qualification family."
+    },
+    "step": {
+      "design": "Open rectangular edge recess following a straight intersection of two planes.",
+      "index": "Open edge recess; unlike a two-wall slot.",
+      "meaning": "Open rectangular step cut along a straight edge.",
+      "variants": [
+        "rectangular edge removal"
+      ],
+      "boundary": "Two surviving sidewalls imply slot; a closed cavity implies pocket.",
+      "ports": {
+        "floor": "Actual bottom surface of the recess.",
+        "wall": "Cylindrical bore wall."
+      }
+    },
+    "groove": {
+      "design": "Circumferential or end-face annular recess with rectangular, circular-segment or V-shaped profile.",
+      "index": "Annular recess; not a straight slot.",
+      "meaning": "Circumferential or end-face annular groove.",
+      "variants": [
+        "external circumferential",
+        "internal circumferential",
+        "end-face annular",
+        "rectangular profile",
+        "circular-segment profile",
+        "V profile"
+      ],
+      "boundary": "A straight centerline recess uses slot. Circular profile has a continuous curved surface, not separate side faces.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "floor": "Actual bottom or continuous circular-profile surface.",
+        "side_start": "First profile-side surface.",
+        "side_end": "Second profile-side surface."
+      },
+      "port_conditions": {
+        "floor": "Present for a circular profile or a nonzero bottom land.",
+        "side_start": "Absent for a circular-segment profile.",
+        "side_end": "Absent for a circular-segment profile."
+      },
+      "conditional_inputs": {
+        "middle_d": "Required only for end-face placement; forbidden for cylindrical placement."
+      },
+      "placement_notes": [
+        "End-face placement also requires an explicit coaxial axis."
+      ]
+    },
+    "flat": {
+      "design": "Planar chord cut on the outside of a circular shaft, such as wrench flats or a D-shaped end.",
+      "index": "External shaft flat; not an edge step.",
+      "meaning": "Planar chord cut into an external cylindrical host.",
+      "variants": [
+        "external cylindrical chord cut"
+      ],
+      "boundary": "Only an external circular host is supported. Open rectangular edge removal uses step.",
+      "ports": {
+        "face": "Resulting planar chord face."
+      },
+      "placement_notes": [
+        "Requires an external cylindrical host, not an internal wall or conical surface."
+      ]
+    },
+    "spline": {
+      "design": "Straight-sided rectangular mating teeth or internal mating recesses, with planar axial ends.",
+      "index": "Rectangular spline; no involute teeth.",
+      "meaning": "Straight-sided rectangular spline teeth or mating slots.",
+      "variants": [
+        "external retained teeth",
+        "internal mating slots"
+      ],
+      "boundary": "No involute profile or curved tool runout; the external form retains teeth while the internal form cuts mating slots.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "root": "Actual cylindrical root surface.",
+        "flank<i>_plus": "One side of an indexed tooth or mating recess.",
+        "flank<i>_minus": "Opposite side of an indexed tooth or mating recess.",
+        "start": "Starting end surface.",
+        "end": "Finishing end surface."
+      },
+      "conditional_inputs": {
+        "d": "Required for external teeth only; internal minor size comes from the host.",
+        "D": "Required for internal mating slots only; external major size comes from the host."
+      },
+      "evidence": "External-form evidence is limited to one qualification family."
+    },
+    "chamfer": {
+      "design": "Beveled edge dressing, with an explicit measurement face for unequal-distance treatment.",
+      "index": "Edge bevel; seat intent uses hole.",
+      "meaning": "Bevel on explicitly selected existing edges.",
+      "variants": [
+        "equal-distance bevel",
+        "unequal-angle bevel with explicit measurement face"
+      ],
+      "boundary": "Screw-head seating intent uses hole. For unequal-angle bevels the measurement face must be explicit.",
+      "ports": {},
+      "evidence": "Unequal-angle evidence is limited to one qualification family."
+    },
+    "fillet": {
+      "design": "Constant-radius rounding of selected existing edges.",
+      "index": "Constant-radius edge blend; not a bevel.",
+      "meaning": "Constant-radius blend of existing selected edges.",
+      "variants": [
+        "constant-radius edge rounding"
+      ],
+      "boundary": "A planar bevel uses chamfer; a spherical solid body uses sphere.",
+      "ports": {}
+    },
+    "thread": {
+      "design": "Single-start right-hand metric helical fastening surface, internal or external.",
+      "index": "Right-hand metric thread; real helical geometry.",
+      "meaning": "Single-start right-hand metric basic thread with truncated crest and root.",
+      "variants": [
+        "external thread",
+        "internal thread"
+      ],
+      "boundary": "Basic profile only; no tolerance class, manufacturing root rounding or cosmetic substitute.",
+      "ports": {
+        "axis": "Declared feature axis.",
+        "root": "Surviving cylindrical valley strips, not helical flanks or a complete cylinder.",
+        "start": "Starting end surface.",
+        "end": "Finishing end surface."
+      },
+      "conditional_inputs": {
+        "pitch": "Use the coarse standard default only with a known DESIGN nominal diameter; otherwise supply explicitly."
+      },
+      "placement_notes": [
+        "Choose an existing cylindrical host and an explicit axial start. Internal hosts supply the minor diameter, not the nominal major diameter.",
+        "Host-end edge dressing is compiled before the helical cut under the documented ordering rule."
+      ]
+    },
+    "gear": {
+      "design": "Externally toothed circular body with straight involute teeth, described by module, tooth count and axial width.",
+      "index": "External involute spur teeth; circular additive body.",
+      "meaning": "External involute spur gear with explicit module, integer tooth count and face width.",
+      "variants": [
+        "external straight involute teeth"
+      ],
+      "boundary": "Straight-sided splines use spline on a pre-existing round host; a plain circular blank uses cylinder. No internal teeth, rack, helix or sprocket. Pressure angle defaults to standard 20 degrees. Low tooth counts receive no undercut compensation.",
+      "ports": {
+        "axis": "Central rotation axis.",
+        "top": "Physical far end plane.",
+        "bottom": "Physical starting end plane.",
+        "tip": "Actual circular tooth-tip surfaces, grouped across teeth.",
+        "root": "Actual circular root surfaces between teeth."
+      },
+      "port_conditions": {
+        "tip": "Disconnected cylindrical patches, not an uninterrupted outer cylinder.",
+        "root": "Disconnected cylindrical root patches; not manufacturing root fillets."
+      },
+      "placement_notes": [
+        "Place additively on an explicit planar host; optional coaxial aligns its axis. Holes, hub and keyseat remain separate features."
+      ]
+    },
+    "profile": {
+      "design": "Extruded plate outline with straight and circular boundaries, connected round pads, or a hollow/open structural section.",
+      "index": "Explicit planar outline, tangent-connected round bosses, or structural section; additive extrusion.",
+      "meaning": "A straight/circular planar perimeter extruded through explicit thickness; link is the convex outer-common-tangent envelope of the submitted circular bosses.",
+      "variants": [
+        "outline",
+        "link",
+        "section: box/angle/channel/i/tee"
+      ],
+      "boundary": "Use block for a rectangle or a rounded-end strip, prism for a regular polygon, cylinder for one circle. These are modeling choices, not rejection rules. A concave connection between bosses requires outline, not link. For rounded outline corners, FINE may use {point:[null,null],radius:null}; fill numbers in PARAM. No arbitrary spline or curved free-form boundary.",
+      "ports": {
+        "top": "Far cap at the extrusion thickness.",
+        "bottom": "Starting cap.",
+        "side<i>": "Straight perimeter surfaces in deterministic counterclockwise outer / clockwise inner traversal.",
+        "arc<i>": "Circular perimeter surfaces in the same traversal.",
+        "boss<i>": "Axis through the explicitly specified boss center."
+      },
+      "port_conditions": {
+        "side<i>": "Only for surviving straight boundary segments.",
+        "arc<i>": "Only for circular boundary segments.",
+        "boss<i>": "Only for link; index is the submitted boss-list index."
+      },
+      "placement_notes": [
+        "Outline/link points are local u/v coordinates on the placement face. Thickness grows along local +Z.",
+        "Section width and height are centered on the local origin; channel opens towards +Y; angle occupies negative-X/negative-Y legs; tee flange is at negative Y; I is symmetric.",
+        "No dimensions, section type or boss positions are selected by the system."
+      ]
+    },
+    "spring": {
+      "design": "Cylindrical compression coil made from round wire, with explicit free length, coil count and end finishing.",
+      "index": "Round-wire compression coil, explicit end form; additive body.",
+      "meaning": "True active helix with explicitly selected open ends or simplified circular inactive end rings.",
+      "variants": [
+        "closed_ground",
+        "closed",
+        "open"
+      ],
+      "boundary": "A general helical surface treatment uses thread; a bent round member uses rod. No extension hooks or torsion legs. In FINE, diameter selects {mean_d:null} or {outer_d:null}; PARAM fills only that selected slot. No implicit diameter form or end choice.",
+      "ports": {
+        "axis": "Central spring axis.",
+        "top": "Upper support datum plane at free length.",
+        "bottom": "Lower support datum plane."
+      },
+      "port_conditions": {
+        "top": "With closed_ground this coincides with the grinding plane; other ends have no flat physical cap. Support datum does not certify a physical attachment face.",
+        "bottom": "With closed_ground this coincides with the grinding plane; other ends have no flat physical cap. Support datum does not certify a physical attachment face."
+      },
+      "placement_notes": [
+        "Place on a planar host; optional coaxial aligns the central axis.",
+        "End support planes are datum evidence; wire faces retain native provenance without inventing planar physical supports.",
+        "Closed inactive end turns are circular-ring approximations, not an exact manufacturing transition. Active coil count and free length remain explicit."
+      ]
+    }
+  },
+  "relations": {
+    "on_face": {
+      "meaning": "Place on a physical plane or a declared datum.",
+      "rules": [
+        "Choose a host explicitly. Coaxial or polar placement replaces in-plane coordinates.",
+        "Symmetric growth is only for an additive feature on a datum."
+      ]
+    },
+    "on_surface": {
+      "meaning": "Place at an explicit station on a cylindrical or conical host.",
+      "rules": [
+        "Choose a middle station or a distance from a declared endpoint.",
+        "Only radial bores and straight recesses support conical hosts; circumferential features require a cylinder."
+      ]
+    },
+    "on_edge": {
+      "meaning": "Place at the intersection of two perpendicular physical planes.",
+      "rules": [
+        "The ordered pair determines which support carries each leg.",
+        "Choose the actual shared straight edge; ambiguous intersections are rejected."
+      ]
+    },
+    "coaxial": {
+      "meaning": "Align with an explicit axis when using planar placement.",
+      "rules": [
+        "Do not also specify in-plane coordinates."
+      ]
+    },
+    "edges": {
+      "meaning": "Select existing edges for an edge treatment.",
+      "rules": [
+        "Use a named edge set, a face boundary, or the intersection of two faces.",
+        "An unequal-angle bevel needs an adjacent reference_face; face-list order does not choose it."
+      ]
+    },
+    "pattern_linear": {
+      "meaning": "Repeat along a direction or a planar rectangular grid.",
+      "rules": [
+        "One pattern is allowed; a mirror may additionally be used.",
+        "Choose direction when it is not determined by the host and grid form."
+      ]
+    },
+    "pattern_polar": {
+      "meaning": "Repeat around an explicit axis.",
+      "rules": [
+        "Planar placement requires a pitch circle and omits in-plane/coaxial positioning.",
+        "A cylindrical placement derives radial position from its host; omit pitch circle."
+      ]
+    },
+    "mirror": {
+      "meaning": "Add a reflected copy across a declared plane.",
+      "rules": [
+        "Preserve the selected host instance and its handedness."
+      ]
+    },
+    "through": {
+      "meaning": "Extend the intrinsic cutting dimension through current material.",
+      "rules": [
+        "Omit the explicit dimension replaced by this extent."
+      ]
+    },
+    "up_to": {
+      "meaning": "Terminate the full bore section at the selected target surface.",
+      "rules": [
+        "Do not also provide explicit depth or a drill-point bottom.",
+        "A curved target remains the termination surface; do not invent a planar floor."
+      ]
+    }
+  },
+  "neighbor_pairs": [
+    [
+      "block",
+      "prism"
+    ],
+    [
+      "cone",
+      "cylinder"
+    ],
+    [
+      "cylinder",
+      "rod"
+    ],
+    [
+      "pocket",
+      "slot"
+    ],
+    [
+      "pocket",
+      "step"
+    ],
+    [
+      "slot",
+      "step"
+    ],
+    [
+      "hole",
+      "chamfer"
+    ],
+    [
+      "groove",
+      "slot"
+    ],
+    [
+      "flat",
+      "step"
+    ],
+    [
+      "chamfer",
+      "fillet"
+    ],
+    [
+      "gear",
+      "spline"
+    ],
+    [
+      "gear",
+      "cylinder"
+    ],
+    [
+      "profile",
+      "block"
+    ],
+    [
+      "profile",
+      "prism"
+    ],
+    [
+      "spring",
+      "thread"
+    ],
+    [
+      "spring",
+      "rod"
+    ]
+  ],
+  "design_connections": [
+    "Attach to a plane, a circular side, or a corner between two planes.",
+    "Align axes, center on a support, penetrate material, or stop at a selected surface.",
+    "Repeat in a line, grid, or circular arrangement; add a reflected copy.",
+    "Dress explicitly identified existing edges."
+  ],
+  "excluded": [
+    "Free-form lofts and arbitrary curved profiles.",
+    "Cosmetic helical markings.",
+    "Unspecified automatic support or dimension choices."
+  ],
+  "dimension_names": [
+    "across_flats",
+    "active_coils",
+    "angle",
+    "corner_radius",
+    "count",
+    "depth",
+    "diameter",
+    "distance",
+    "face_width",
+    "free_length",
+    "height",
+    "incircle_diameter",
+    "length",
+    "major_diameter",
+    "minor_diameter",
+    "module",
+    "nominal_diameter",
+    "offset",
+    "pitch",
+    "pitch_circle_diameter",
+    "pressure_angle",
+    "radius",
+    "side_count",
+    "spacing",
+    "thickness",
+    "tooth_count",
+    "width",
+    "wire_d"
+  ],
+  "dimension_bindings": {
+    "block": {
+      "native": [
+        {
+          "name": "length",
+          "scope": "body",
+          "path": "l"
+        },
+        {
+          "name": "width",
+          "scope": "body",
+          "path": "w"
+        },
+        {
+          "name": "height",
+          "scope": "body",
+          "path": "h"
+        }
+      ],
+      "design_only": []
+    },
+    "cylinder": {
+      "native": [
+        {
+          "name": "diameter",
+          "scope": "body",
+          "path": "d"
+        },
+        {
+          "name": "height",
+          "scope": "body",
+          "path": "h"
+        },
+        {
+          "name": "length",
+          "scope": "body",
+          "path": "h"
+        }
+      ],
+      "design_only": []
+    },
+    "cone": {
+      "native": [
+        {
+          "name": "diameter",
+          "scope": "start",
+          "path": "d1"
+        },
+        {
+          "name": "diameter",
+          "scope": "end",
+          "path": "d2"
+        },
+        {
+          "name": "height",
+          "scope": "body",
+          "path": "h"
+        },
+        {
+          "name": "length",
+          "scope": "body",
+          "path": "h"
+        }
+      ],
+      "design_only": []
+    },
+    "sphere": {
+      "native": [
+        {
+          "name": "radius",
+          "scope": "body",
+          "path": "r"
+        },
+        {
+          "name": "height",
+          "scope": "cap",
+          "path": "h"
+        }
+      ],
+      "design_only": []
+    },
+    "prism": {
+      "native": [
+        {
+          "name": "side_count",
+          "scope": "body",
+          "path": "n"
+        },
+        {
+          "name": "incircle_diameter",
+          "scope": "body",
+          "path": "s"
+        },
+        {
+          "name": "height",
+          "scope": "body",
+          "path": "h"
+        },
+        {
+          "name": "length",
+          "scope": "body",
+          "path": "h"
+        }
+      ],
+      "design_only": []
+    },
+    "rib": {
+      "native": [
+        {
+          "name": "length",
+          "scope": "first_leg",
+          "path": "a"
+        },
+        {
+          "name": "length",
+          "scope": "second_leg",
+          "path": "b"
+        },
+        {
+          "name": "thickness",
+          "scope": "body",
+          "path": "t"
+        }
+      ],
+      "design_only": []
+    },
+    "rod": {
+      "native": [
+        {
+          "name": "diameter",
+          "scope": "body",
+          "path": "d"
+        }
+      ],
+      "design_only": []
+    },
+    "hole": {
+      "native": [
+        {
+          "name": "diameter",
+          "scope": "bore",
+          "path": "d"
+        },
+        {
+          "name": "depth",
+          "scope": "bore",
+          "path": "depth"
+        },
+        {
+          "name": "diameter",
+          "scope": "counterbore",
+          "path": "head.counterbore.d"
+        },
+        {
+          "name": "depth",
+          "scope": "counterbore",
+          "path": "head.counterbore.depth"
+        },
+        {
+          "name": "diameter",
+          "scope": "countersink",
+          "path": "head.countersink.d"
+        },
+        {
+          "name": "angle",
+          "scope": "countersink",
+          "path": "head.countersink.angle"
+        },
+        {
+          "name": "angle",
+          "scope": "drill_point",
+          "path": "bottom.drill.angle"
+        }
+      ],
+      "design_only": []
+    },
+    "pocket": {
+      "native": [
+        {
+          "name": "depth",
+          "scope": "cavity",
+          "path": "depth"
+        },
+        {
+          "name": "length",
+          "scope": "rectangle",
+          "path": "shape.rect.l"
+        },
+        {
+          "name": "width",
+          "scope": "rectangle",
+          "path": "shape.rect.w"
+        },
+        {
+          "name": "corner_radius",
+          "scope": "rectangle",
+          "path": "shape.rect.r_corner"
+        },
+        {
+          "name": "side_count",
+          "scope": "polygon",
+          "path": "shape.polygon.n"
+        },
+        {
+          "name": "incircle_diameter",
+          "scope": "polygon",
+          "path": "shape.polygon.s"
+        },
+        {
+          "name": "angle",
+          "scope": "drill_point",
+          "path": "bottom.drill.angle"
+        }
+      ],
+      "design_only": []
+    },
+    "slot": {
+      "native": [
+        {
+          "name": "width",
+          "scope": "recess",
+          "path": "width"
+        },
+        {
+          "name": "depth",
+          "scope": "recess",
+          "path": "depth"
+        },
+        {
+          "name": "length",
+          "scope": "closed_recess",
+          "path": "length"
+        },
+        {
+          "name": "angle",
+          "scope": "v_section",
+          "path": "section.v.angle"
+        }
+      ],
+      "design_only": []
+    },
+    "step": {
+      "native": [
+        {
+          "name": "width",
+          "scope": "recess",
+          "path": "width"
+        },
+        {
+          "name": "depth",
+          "scope": "recess",
+          "path": "depth"
+        },
+        {
+          "name": "length",
+          "scope": "edge",
+          "path": "length"
+        }
+      ],
+      "design_only": []
+    },
+    "groove": {
+      "native": [
+        {
+          "name": "width",
+          "scope": "profile",
+          "path": "width"
+        },
+        {
+          "name": "depth",
+          "scope": "profile",
+          "path": "depth"
+        },
+        {
+          "name": "diameter",
+          "scope": "middle",
+          "path": "middle_d"
+        },
+        {
+          "name": "angle",
+          "scope": "v_section",
+          "path": "section.v.angle"
+        }
+      ],
+      "design_only": []
+    },
+    "flat": {
+      "native": [
+        {
+          "name": "depth",
+          "scope": "chord_cut",
+          "path": "depth"
+        },
+        {
+          "name": "length",
+          "scope": "chord_cut",
+          "path": "length"
+        }
+      ],
+      "design_only": []
+    },
+    "thread": {
+      "native": [
+        {
+          "name": "pitch",
+          "scope": "thread",
+          "path": "pitch"
+        },
+        {
+          "name": "length",
+          "scope": "thread",
+          "path": "length"
+        }
+      ],
+      "design_only": [
+        {
+          "name": "nominal_diameter",
+          "scope": "thread",
+          "purpose": "coarse_pitch_nominal"
+        }
+      ]
+    },
+    "spline": {
+      "native": [
+        {
+          "name": "tooth_count",
+          "scope": "spline",
+          "path": "n"
+        },
+        {
+          "name": "width",
+          "scope": "external_tooth",
+          "path": "b"
+        },
+        {
+          "name": "width",
+          "scope": "internal_mating_slot",
+          "path": "b"
+        },
+        {
+          "name": "length",
+          "scope": "spline",
+          "path": "length"
+        },
+        {
+          "name": "minor_diameter",
+          "scope": "external",
+          "path": "d"
+        },
+        {
+          "name": "major_diameter",
+          "scope": "internal",
+          "path": "D"
+        }
+      ],
+      "design_only": []
+    },
+    "chamfer": {
+      "native": [
+        {
+          "name": "distance",
+          "scope": "bevel",
+          "path": "c"
+        },
+        {
+          "name": "angle",
+          "scope": "bevel",
+          "path": "angle"
+        }
+      ],
+      "design_only": []
+    },
+    "fillet": {
+      "native": [
+        {
+          "name": "radius",
+          "scope": "edge_rounding",
+          "path": "r"
+        }
+      ],
+      "design_only": []
+    },
+    "gear": {
+      "native": [
+        {
+          "name": "module",
+          "scope": "tooth_module",
+          "path": "module"
+        },
+        {
+          "name": "count",
+          "scope": "teeth",
+          "path": "tooth_count"
+        },
+        {
+          "name": "face_width",
+          "scope": "axial_width",
+          "path": "face_width"
+        },
+        {
+          "name": "pressure_angle",
+          "scope": "tooth_pressure_angle",
+          "path": "pressure_angle"
+        }
+      ],
+      "design_only": []
+    },
+    "profile": {
+      "native": [
+        {
+          "name": "thickness",
+          "scope": "extrusion",
+          "path": "thickness"
+        }
+      ],
+      "design_only": [
+        {
+          "name": "width",
+          "scope": "outline"
+        },
+        {
+          "name": "height",
+          "scope": "outline"
+        },
+        {
+          "name": "diameter",
+          "scope": "boss"
+        },
+        {
+          "name": "radius",
+          "scope": "corner"
+        }
+      ]
+    },
+    "spring": {
+      "native": [
+        {
+          "name": "wire_d",
+          "scope": "wire",
+          "path": "wire_d"
+        },
+        {
+          "name": "diameter",
+          "scope": "mean_diameter",
+          "path": "diameter.mean_d"
+        },
+        {
+          "name": "diameter",
+          "scope": "outer_diameter",
+          "path": "diameter.outer_d"
+        },
+        {
+          "name": "free_length",
+          "scope": "free_length",
+          "path": "free_length"
+        },
+        {
+          "name": "active_coils",
+          "scope": "effective_coils",
+          "path": "active_coils"
+        }
+      ],
+      "design_only": []
+    }
+  },
+  "standard_defaults": {
+    "hole": {
+      "head.countersink.angle": {
+        "default": 90,
+        "source": "ACI R4 standard default"
+      }
+    },
+    "thread": {
+      "pitch": {
+        "default_rule": "ISO 261 coarse pitch",
+        "requires": "DESIGN nominal_diameter",
+        "otherwise": "required",
+        "note": "An internal host supplies minor diameter; never use it as the nominal major diameter."
+      }
+    },
+    "gear": {
+      "pressure_angle": {
+        "default": 20,
+        "note": "Standard pressure angle; model may choose an explicit different value."
+      }
+    }
+  }
+}

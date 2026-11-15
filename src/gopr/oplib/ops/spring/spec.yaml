@@ -1,0 +1,164 @@
+{
+  "id": "spring",
+  "effect": "add",
+  "semantics": "Round-wire compression spring with a true active helix and explicit end form. Closed inactive turns are approximated by circular end rings; closed_ground cuts their support planes. No manufacturing end-transition, extension hooks or torsion legs.",
+  "params": {
+    "wire_d": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "diameter": {
+      "one_of": [
+        {
+          "type": "object",
+          "required": [
+            "mean_d"
+          ],
+          "properties": {
+            "mean_d": {
+              "type": "number",
+              "unit": "mm",
+              "exclusive_min": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "outer_d"
+          ],
+          "properties": {
+            "outer_d": {
+              "type": "number",
+              "unit": "mm",
+              "exclusive_min": 0
+            }
+          }
+        }
+      ]
+    },
+    "free_length": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "active_coils": {
+      "type": "number",
+      "exclusive_min": 0
+    },
+    "ends": {
+      "type": "string",
+      "enum": [
+        "closed_ground",
+        "closed",
+        "open"
+      ]
+    }
+  },
+  "derived": {
+    "total_coils": {
+      "type": "number",
+      "exclusive_min": 0,
+      "required": false,
+      "from": [
+        "active_coils",
+        "ends"
+      ]
+    },
+    "pitch": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0,
+      "required": false,
+      "from": [
+        "wire_d",
+        "diameter",
+        "free_length",
+        "active_coils",
+        "ends"
+      ]
+    }
+  },
+  "frame": "spring axis +Z; support planes z=0 and z=free_length; first wire center on +X",
+  "ports": {
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "bottom": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "top": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "free_length"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "extents": {},
+  "constraints": [
+    "diameter selects exactly one explicit mean_d or outer_d branch",
+    "mean diameter > wire diameter",
+    "effective-coil pitch > wire diameter; closed circular inactive rings contribute no active axial rise",
+    "top/bottom are support datum planes, not a claim that unground end wire has planar physical faces"
+  ]
+}

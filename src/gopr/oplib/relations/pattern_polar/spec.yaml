@@ -1,0 +1,26 @@
+id: pattern_polar
+category: replication
+replication_mode: pattern
+host_types:
+- axis
+derives: []
+params:
+  axis:
+    type: reference
+    port_types:
+    - axis
+  count:
+    type: integer
+    min: 1
+  pcd:
+    type: number
+    min: 0
+    required: false
+  start_angle:
+    type: number
+    default: 0
+  span:
+    type: number
+    exclusive_min: 0
+    max: 360
+    default: 360

@@ -1,0 +1,169 @@
+{
+  "id": "rib",
+  "effect": "add",
+  "semantics": "right triangular stiffener between two planes",
+  "params": {
+    "a": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "b": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "t": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    }
+  },
+  "derived": {},
+  "frame": "corner at origin; a along +X, b along +Z; thickness centered on Y=0",
+  "ports": {
+    "slant": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          "a/2",
+          0,
+          "b/2"
+        ],
+        "normal": "unit(b,0,a)",
+        "u": "unit(a,0,-b)",
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "side_neg": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          "a/3",
+          "-t/2",
+          "b/3"
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "side_pos": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          "a/3",
+          "t/2",
+          "b/3"
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "u": [
+          -1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "base_x": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "b/2"
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "u": [
+          0,
+          -1,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "base_z": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          "a/2",
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "verification": "analytic_local_z",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "placements": [
+    "on_edge"
+  ],
+  "extents": {}
+}

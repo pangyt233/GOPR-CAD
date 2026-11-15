@@ -1,0 +1,33 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "block",
+      "params": {
+        "l": 60,
+        "w": 40,
+        "h": 20
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "hole",
+      "params": {
+        "d": 10,
+        "depth": 12,
+        "head": "none",
+        "bottom": "flat"
+      },
+      "relations": [
+        {
+          "on_face": {
+            "face": "N1.top",
+            "angle": 0,
+            "flip": false,
+            "symmetric": false
+          }
+        }
+      ]
+    }
+  }
+}

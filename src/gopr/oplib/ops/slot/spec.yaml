@@ -1,0 +1,63 @@
+id: slot
+effect: cut
+semantics: straight constant-width slot with two surviving sidewalls and round or open ends
+params:
+  width: {type: number, unit: mm, exclusive_min: 0}
+  depth: {type: number, unit: mm, exclusive_min: 0}
+  length: {type: number, unit: mm, exclusive_min: 0, required: false}
+  ends:
+    type: object
+    required: [start, end]
+    properties:
+      start: {type: string, enum: [round, open]}
+      end: {type: string, enum: [round, open]}
+  section:
+    default: rect
+    one_of:
+      - {type: string, enum: [rect]}
+      - type: object
+        required: [v]
+        properties:
+          v:
+            type: object
+            required: [angle]
+            properties:
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 180}
+derived:
+  span_start: {type: number, unit: mm, required: false, from: current_part_extent}
+  span_end: {type: number, unit: mm, required: false, from: current_part_extent}
+frame: '+X along centerline from start to end, +Z into material; two round ends use center origin; one round end uses its farthest entry point; two open ends use placement origin'
+ports:
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [1, 0, 0]}}
+  side_left:
+    type: plane
+    role: surface
+    geometry: {origin: negative_Y_wall_midpoint, normal: 'unit(0,1,-tan(angle/2))', u: [1, 0, 0], v: normal_cross_u}
+  side_right:
+    type: plane
+    role: surface
+    geometry: {origin: positive_Y_wall_midpoint, normal: 'unit(0,-1,-tan(angle/2))', u: [-1, 0, 0], v: normal_cross_u}
+  floor:
+    type: plane
+    role: surface
+    when: bottom_width > 0
+    geometry: {origin: [0, 0, depth], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+  start:
+    type: [cylface, coneface]
+    role: surface
+    when: ends.start == round
+    geometry: {origin: start_cap_center, direction: [0, 0, 1], radius_start: width/2, radius_end: bottom_width/2, interval: '[0,depth]', convex: false}
+  end:
+    type: [cylface, coneface]
+    role: surface
+    when: ends.end == round
+    geometry: {origin: end_cap_center, direction: [0, 0, 1], radius_start: width/2, radius_end: bottom_width/2, interval: '[0,depth]', convex: false}
+placements: [on_face, on_surface]
+constraints:
+  - two round ends require total length > width; no resolved open spans
+  - open ends forbid length and require the corresponding resolved span only
+  - spans must leave positive straight sidewall length
+  - V bottom_width=width-2*depth*tan(angle/2) must be nonnegative; zero has no floor
+  - round-end V sections are half-cones with fixed center and the same wall slope
+  - both sidewalls must survive the actual cut by this feature and instance; otherwise use step
+extents: {through: depth}

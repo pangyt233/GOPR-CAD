@@ -1,0 +1,32 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "cylinder",
+      "params": {
+        "d": 24,
+        "h": 50
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "flat",
+      "params": {
+        "depth": 3,
+        "length": 20
+      },
+      "relations": [
+        {
+          "on_surface": {
+            "face": "N1.side",
+            "station": {
+              "from": "N1.top",
+              "distance": 12
+            },
+            "angle": 0
+          }
+        }
+      ]
+    }
+  }
+}

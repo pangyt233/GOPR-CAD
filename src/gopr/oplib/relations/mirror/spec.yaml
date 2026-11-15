@@ -1,0 +1,11 @@
+id: mirror
+category: replication
+replication_mode: mirror
+host_types:
+- plane
+derives: []
+params:
+  plane:
+    type: reference
+    port_types:
+    - plane

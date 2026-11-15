@@ -1,0 +1,86 @@
+id: edges
+category: target
+host_types:
+- plane
+- cylface
+- coneface
+- sphereface
+- torusface
+- revolvedcircleface
+- edges
+derives: []
+shorthand: selectors
+params:
+  selectors:
+    type: array
+    items:
+      one_of:
+      - &id002
+        type: reference
+        port_types:
+        - edges
+      - type: object
+        required:
+        - boundary
+        properties:
+          boundary: &id001
+            type: reference
+            port_types:
+            - plane
+            - cylface
+            - coneface
+            - sphereface
+            - torusface
+            - revolvedcircleface
+            port_roles:
+            - surface
+          reference_face:
+            type: reference
+            port_types:
+            - plane
+            - cylface
+            - coneface
+            - sphereface
+            - torusface
+            - revolvedcircleface
+            port_roles:
+            - surface
+            required: false
+      - type: object
+        required:
+        - between
+        properties:
+          between:
+            type: array
+            items: *id001
+            length: 2
+          reference_face:
+            type: reference
+            port_types:
+            - plane
+            - cylface
+            - coneface
+            - sphereface
+            - torusface
+            - revolvedcircleface
+            port_roles:
+            - surface
+            required: false
+      - type: object
+        required:
+        - named
+        properties:
+          named: *id002
+          reference_face:
+            type: reference
+            port_types:
+            - plane
+            - cylface
+            - coneface
+            - sphereface
+            - torusface
+            - revolvedcircleface
+            port_roles:
+            - surface
+            required: false
+    min_items: 1

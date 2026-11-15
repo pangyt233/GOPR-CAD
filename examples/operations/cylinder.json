@@ -1,0 +1,13 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "cylinder",
+      "params": {
+        "d": 30,
+        "h": 40
+      },
+      "relations": []
+    }
+  }
+}

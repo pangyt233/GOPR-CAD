@@ -1,0 +1,58 @@
+id: rod
+effect: add
+semantics: constant circular rod on a tangent-connected line-and-circular-arc path
+params:
+  d: {type: number, unit: mm, exclusive_min: 0}
+  path:
+    type: array
+    min_items: 1
+    items:
+      one_of:
+        - type: object
+          required: [line]
+          properties:
+            line: {type: number, unit: mm, exclusive_min: 0}
+        - type: object
+          required: [arc]
+          properties:
+            arc:
+              type: object
+              required: [radius, angle_degrees]
+              properties:
+                radius: {type: number, unit: mm, exclusive_min: 0}
+                angle_degrees: {type: number, unit: degree}
+derived: {}
+frame: path starts at origin along +Z in XZ plane; positive arc turns toward +X by rotation about +Y; negative angle turns the other way
+ports:
+  start:
+    type: plane
+    role: surface
+    when: open path
+    geometry: {origin: [0, 0, 0], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+  end:
+    type: plane
+    role: surface
+    when: open path
+    geometry: {origin: path_end, normal: end_tangent, u: 'Y cross end_tangent', v: [0, 1, 0]}
+  axis_start: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  axis_end: {type: axis, role: axis, geometry: {origin: path_end, direction: end_tangent}}
+  seg<i>:
+    type: cylface
+    role: surface
+    geometry: {i: path segment index for a line, origin: segment_start, direction: segment_tangent, radius: d/2, interval: '[0,line_length]', convex: true}
+  arc<i>:
+    type: torusface
+    role: surface
+    geometry: {i: zero-based arc ordinal, origin: arc_center, direction: [0, 1, 0], major_radius: arc.radius, minor_radius: d/2, convex: true}
+  arc_mid<i>:
+    type: plane
+    role: datum
+    geometry: {i: zero-based arc ordinal, origin: angular_midpoint_on_centerline, normal: radial_outward, u: path_tangent_at_midpoint, v: 'normal cross u'}
+placements: [on_face]
+constraints:
+  - at least one arc; all-straight paths use cylinder
+  - each arc radius > d/2
+  - 0 < abs(angle_degrees) <= 360
+  - a 360 degree arc is the entire path
+  - tangent-connected tube sections must form one non-self-overlapping solid
+extents: {}

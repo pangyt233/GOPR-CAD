@@ -1,0 +1,28 @@
+id: on_edge
+category: placement
+host_types:
+- plane
+derives:
+- length
+params:
+  edge:
+    type: object
+    required:
+    - between
+    properties:
+      between:
+        type: array
+        items:
+          type: reference
+          port_types:
+          - plane
+          port_roles:
+          - surface
+        length: 2
+  at:
+    one_of:
+    - type: string
+      enum:
+      - middle
+    - type: number
+    default: middle

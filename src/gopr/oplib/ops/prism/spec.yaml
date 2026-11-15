@@ -1,0 +1,61 @@
+id: prism
+effect: add
+semantics: regular polygonal prism with optional rotational end corner bevels
+params:
+  n: {type: integer, min: 3}
+  s: {type: number, unit: mm, exclusive_min: 0}
+  h: {type: number, unit: mm, exclusive_min: 0}
+  corner_chamfer:
+    default: none
+    one_of:
+      - {type: string, enum: [none]}
+      - type: object
+        required: [top]
+        properties:
+          top:
+            type: object
+            required: [d, angle]
+            properties:
+              d: {type: number, unit: mm, exclusive_min: 0}
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 90}
+      - type: object
+        required: [both]
+        properties:
+          both:
+            type: object
+            required: [d, angle]
+            properties:
+              d: {type: number, unit: mm, exclusive_min: 0}
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 90}
+derived: {}
+frame: bottom polygon center; +Z growth; first vertex on +X; s is incircle diameter for all n
+ports:
+  top: {type: plane, role: surface, geometry: {origin: [0, 0, h], normal: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0]}}
+  bottom: {type: plane, role: surface, geometry: {origin: [0, 0, 0], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}}
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  side<i>:
+    type: plane
+    role: surface
+    geometry: {i: '0..n-1', phi: '(2*i+1)*pi/n', origin: ['s/2*cos(phi)', 's/2*sin(phi)', h/2], normal: ['cos(phi)', 'sin(phi)', 0], u: ['-sin(phi)', 'cos(phi)', 0], v: [0, 0, 1]}
+  sym<i>:
+    type: plane
+    role: datum
+    geometry: {i: '0..n-1', phi: 'i*pi/n', origin: [0, 0, h/2], normal: ['-sin(phi)', 'cos(phi)', 0], u: [0, 0, 1], v: ['cos(phi)', 'sin(phi)', 0]}
+  corner_top:
+    type: coneface
+    role: surface
+    when: corner_chamfer.top or corner_chamfer.both
+    geometry: {axis: Z, radius: 'circumradius to d/2', interval: '[h-chamfer_height,h]', convex: true}
+  corner_bottom:
+    type: coneface
+    role: surface
+    when: corner_chamfer.both
+    geometry: {axis: Z, radius: 'd/2 to circumradius', interval: '[0,chamfer_height]', convex: true}
+placements: [on_face]
+constraints:
+  - n != 4; use block for a square
+  - d is the limiting-circle diameter on the end plane; angle is relative to that plane
+  - 0 < d < s/cos(pi/n); d greater than s clips only the corners of the end polygon
+  - chamfer_height=(s/(2*cos(pi/n))-d/2)*tan(angle)
+  - top requires chamfer_height < h; both requires 2*chamfer_height < h
+extents: {}

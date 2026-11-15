@@ -1,0 +1,193 @@
+{
+  "id": "cylinder",
+  "effect": "add",
+  "semantics": "constant circular section solid",
+  "params": {
+    "d": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "h": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    }
+  },
+  "derived": {},
+  "frame": "bottom center; z is growth; x is angular reference",
+  "ports": {
+    "top": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "bottom": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "side": {
+      "type": "cylface",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "radius": "d/2",
+        "interval": [
+          0,
+          "h"
+        ],
+        "convex": true
+      }
+    },
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "mid_z": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h/2"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "plane_x": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "u": [
+          0,
+          1,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "plane_y": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "u": [
+          0,
+          0,
+          1
+        ],
+        "v": [
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "extents": {}
+}

@@ -1,0 +1,10 @@
+id: coaxial
+category: constraint
+host_types:
+- axis
+derives: []
+params:
+  axis:
+    type: reference
+    port_types:
+    - axis

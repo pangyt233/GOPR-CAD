@@ -1,0 +1,15 @@
+id: up_to
+category: extent
+host_types: &id001
+- plane
+- cylface
+- coneface
+- sphereface
+- torusface
+- revolvedcircleface
+derives:
+- depth
+params:
+  face:
+    type: reference
+    port_types: *id001

@@ -1,0 +1,14 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "gear",
+      "params": {
+        "module": 2,
+        "tooth_count": 24,
+        "face_width": 12
+      },
+      "relations": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "sphere",
+      "params": {
+        "r": 20,
+        "h": 14
+      },
+      "relations": []
+    }
+  }
+}

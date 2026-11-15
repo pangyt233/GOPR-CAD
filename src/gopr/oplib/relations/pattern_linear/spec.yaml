@@ -1,0 +1,42 @@
+id: pattern_linear
+category: replication
+replication_mode: pattern
+host_types: []
+derives: []
+params:
+  count:
+    one_of:
+    - type: integer
+      min: 1
+    - type: array
+      items:
+        type: integer
+        min: 1
+      length: 2
+  spacing:
+    one_of:
+    - type: number
+      exclusive_min: 0
+    - type: array
+      items:
+        type: number
+        exclusive_min: 0
+      length: 2
+  direction:
+    one_of:
+    - type: string
+      enum:
+      - u
+      - v
+      - axis
+    - type: array
+      items:
+        type: number
+      length: 2
+    required: false
+  anchor:
+    type: string
+    enum:
+    - center
+    - first
+    default: center

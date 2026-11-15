@@ -1,0 +1,20 @@
+id: step
+effect: cut
+semantics: open rectangular step removed along a straight host edge
+params:
+  width: {type: number, unit: mm, exclusive_min: 0}
+  depth: {type: number, unit: mm, exclusive_min: 0}
+  length: {type: number, unit: mm, exclusive_min: 0, required: false, default_from: on_edge}
+derived: {}
+frame: origin at selected edge midpoint; +X and +Z enter the two host faces; Y follows the edge
+ports:
+  floor:
+    type: plane
+    role: surface
+    geometry: {origin: [width/2, 0, depth], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+  wall:
+    type: plane
+    role: surface
+    geometry: {origin: [width, 0, depth/2], normal: [-1, 0, 0], u: [0, -1, 0], v: [0, 0, 1]}
+placements: [on_edge]
+extents: {}

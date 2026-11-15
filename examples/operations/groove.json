@@ -1,0 +1,30 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "cylinder",
+      "params": {
+        "d": 30,
+        "h": 40
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "groove",
+      "params": {
+        "width": 4,
+        "depth": 2,
+        "section": "rect"
+      },
+      "relations": [
+        {
+          "on_surface": {
+            "face": "N1.side",
+            "station": "middle",
+            "angle": 0
+          }
+        }
+      ]
+    }
+  }
+}

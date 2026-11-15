@@ -1,0 +1,63 @@
+id: on_face
+category: placement
+host_types:
+- plane
+derives: []
+params:
+  face:
+    type: reference
+    port_types:
+    - plane
+  at:
+    one_of:
+    - type: array
+      items:
+        type: number
+      length: 2
+    - type: object
+      required:
+      - from
+      - offset
+      properties:
+        from:
+          type: array
+          items:
+            one_of:
+            - type: reference
+              port_types:
+              - plane
+              - edges
+            - type: object
+              required:
+              - between
+              properties:
+                between:
+                  type: array
+                  items:
+                    type: reference
+                    port_types:
+                    - plane
+                    - cylface
+                    - coneface
+                    - sphereface
+                    - torusface
+                    - revolvedcircleface
+                    port_roles:
+                    - surface
+                  length: 2
+          length: 2
+        offset:
+          type: array
+          items:
+            type: number
+          length: 2
+    required: false
+  angle:
+    type: number
+    default: 0
+  flip:
+    type: boolean
+    default: false
+  symmetric:
+    type: boolean
+    default: false

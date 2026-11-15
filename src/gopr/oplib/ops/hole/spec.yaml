@@ -1,0 +1,75 @@
+id: hole
+effect: cut
+semantics: circular bore with optional screw-head seat and drill bottom
+params:
+  d: {type: number, unit: mm, exclusive_min: 0}
+  depth: {type: number, unit: mm, exclusive_min: 0}
+  head:
+    default: none
+    one_of:
+      - {type: string, enum: [none]}
+      - type: object
+        required: [counterbore]
+        properties:
+          counterbore:
+            type: object
+            required: [d, depth]
+            properties:
+              d: {type: number, unit: mm, exclusive_min: 0}
+              depth: {type: number, unit: mm, exclusive_min: 0}
+      - type: object
+        required: [countersink]
+        properties:
+          countersink:
+            type: object
+            required: [d, angle]
+            properties:
+              d: {type: number, unit: mm, exclusive_min: 0}
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 180}
+  bottom:
+    default: flat
+    one_of:
+      - {type: string, enum: [flat]}
+      - type: object
+        required: [drill]
+        properties:
+          drill:
+            type: object
+            required: [angle]
+            properties:
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 180}
+derived: {}
+frame: entry center; +Z into material; depth measures full-diameter bore excluding drill tip
+ports:
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  wall:
+    type: cylface
+    role: surface
+    geometry: {origin: [0, 0, 0], direction: [0, 0, 1], radius: d/2, interval: [head_height, depth], convex: false}
+  head_wall:
+    type: [cylface, coneface]
+    role: surface
+    when: head != none
+    geometry: {counterbore: cylinder from entry to head.depth, countersink: cone from head.d to d at included head.angle, convex: false}
+  head_floor:
+    type: plane
+    role: surface
+    when: head.counterbore
+    geometry: {origin: [0, 0, head.depth], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+  floor:
+    type: plane
+    role: surface
+    when: bottom == flat
+    geometry: {origin: [0, 0, depth], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+  tip:
+    type: coneface
+    role: surface
+    when: bottom.drill
+    geometry: {origin: [0, 0, 0], direction: [0, 0, 1], radius_start: d/2, radius_end: 0, interval: [depth, depth+d/(2*tan(bottom.drill.angle/2))], convex: false}
+placements: [on_face, on_surface]
+constraints:
+  - head diameter > d
+  - head height < depth
+  - countersink head height is (head.d-d)/(2*tan(head.angle/2))
+  - drill height is d/(2*tan(bottom.drill.angle/2)), additional to depth
+extents: {through: depth, up_to: depth}

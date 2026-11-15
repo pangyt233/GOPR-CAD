@@ -1,0 +1,34 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "block",
+      "params": {
+        "l": 60,
+        "w": 40,
+        "h": 20
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "step",
+      "params": {
+        "width": 12,
+        "depth": 8
+      },
+      "relations": [
+        {
+          "on_edge": {
+            "edge": {
+              "between": [
+                "N1.top",
+                "N1.yneg"
+              ]
+            },
+            "at": "middle"
+          }
+        }
+      ]
+    }
+  }
+}

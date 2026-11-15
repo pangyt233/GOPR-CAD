@@ -1,0 +1,29 @@
+id: thread
+effect: cut
+semantics: right-hand single-start metric basic thread with flat crest and root truncations
+params:
+  pitch: {type: number, unit: mm, exclusive_min: 0}
+  length: {type: number, unit: mm, exclusive_min: 0}
+derived:
+  radius: {type: number, unit: mm, exclusive_min: 0, from: [on_surface]}
+  side: {type: string, enum: [external, internal], from: [on_surface]}
+frame: 'origin at thread start on host axis; +Z along length; groove center follows z=pitch*theta/(2*pi), right hand'
+ports:
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  root:
+    type: cylface
+    role: surface
+    geometry: {origin: [0,0,0], direction: [0,0,1], radius: 'radius +/- 5*sqrt(3)*pitch/16', interval: '[0,length]', convex: external}
+  start: {type: plane, role: surface, geometry: {origin: [0,0,0], normal: [0,0,1], u: [1,0,0], v: [0,1,0]}}
+  end: {type: plane, role: surface, geometry: {origin: '[0,0,length]', normal: [0,0,-1], u: [1,0,0], v: [0,-1,0]}}
+placements: [on_surface]
+constraints:
+  - radial height is 5*sqrt(3)*pitch/16
+  - external radius exceeds radial height; nominal major diameter is 2*radius
+  - internal nominal minor diameter is 2*radius, major diameter adds 5*sqrt(3)*pitch/8
+  - external retained crest width=pitch/8, cut root width=pitch/4
+  - internal retained crest width=pitch/4, cut root width=pitch/8
+  - actual helical tool is trimmed to the axial interval [0,length]
+  - root is only the surviving cylindrical valley strips, not a complete cylinder or the helical flanks
+  - basic profile only; no tolerance class, manufacturing root radius or cosmetic thread
+extents: {}

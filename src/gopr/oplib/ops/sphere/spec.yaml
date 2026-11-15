@@ -1,0 +1,110 @@
+{
+  "id": "sphere",
+  "effect": "add",
+  "semantics": "spherical cap or complete sphere",
+  "params": {
+    "r": {
+      "type": "number",
+      "exclusive_min": 0,
+      "unit": "mm"
+    },
+    "h": {
+      "type": "number",
+      "exclusive_min": 0,
+      "unit": "mm"
+    }
+  },
+  "derived": {},
+  "frame": "bottom center; z is growth; x is angular reference",
+  "ports": {
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "base": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "when": "h < 2*r"
+    },
+    "side": {
+      "type": "sphereface",
+      "role": "surface",
+      "geometry": {
+        "center": [
+          0,
+          0,
+          "h-r"
+        ],
+        "radius": "r",
+        "convex": true
+      }
+    },
+    "top": {
+      "type": "plane",
+      "role": "datum",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "h"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "constraints": [
+    "h <= 2*r"
+  ],
+  "extents": {}
+}

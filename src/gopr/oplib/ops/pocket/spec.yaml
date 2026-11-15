@@ -1,0 +1,63 @@
+id: pocket
+effect: cut
+semantics: closed rectangular or regular-polygon cavity with optional central drill point
+params:
+  shape:
+    one_of:
+      - type: object
+        required: [rect]
+        properties:
+          rect:
+            type: object
+            required: [l, w]
+            properties:
+              l: {type: number, unit: mm, exclusive_min: 0}
+              w: {type: number, unit: mm, exclusive_min: 0}
+              r_corner: {type: number, unit: mm, min: 0, default: 0}
+      - type: object
+        required: [polygon]
+        properties:
+          polygon:
+            type: object
+            required: [n, s]
+            properties:
+              n: {type: integer, min: 3}
+              s: {type: number, unit: mm, exclusive_min: 0}
+  depth: {type: number, unit: mm, exclusive_min: 0}
+  bottom:
+    default: flat
+    one_of:
+      - {type: string, enum: [flat]}
+      - type: object
+        required: [drill]
+        properties:
+          drill:
+            type: object
+            required: [angle]
+            properties:
+              angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 180}
+derived: {}
+frame: entry profile center; +Z into material; rectangle l on X and w on Y; polygon first vertex on +X, s=incircle diameter
+ports:
+  axis: {type: axis, role: axis, geometry: {origin: [0, 0, 0], direction: [0, 0, 1]}}
+  floor: {type: plane, role: surface, geometry: {origin: [0, 0, depth], normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}}
+  wall<i>:
+    type: plane
+    role: surface
+    geometry: {i: 'rect south/east/north/west or polygon edge i', normal: inward_profile_normal, origin: edge_midpoint_at_half_depth, u: CCW_profile_edge, v: [0, 0, -1]}
+  corner<i>:
+    type: cylface
+    role: surface
+    when: rect.r_corner > 0
+    geometry: {i: 'rect SE/NE/NW/SW', origin: corner_arc_center_at_entry, direction: [0, 0, 1], radius: r_corner, interval: '[0,depth]', convex: false}
+  tip:
+    type: coneface
+    role: surface
+    when: bottom.drill
+    geometry: {origin: [0, 0, 0], direction: [0, 0, 1], radius_start: inscribed_radius, radius_end: 0, interval: '[depth, depth+inscribed_radius/tan(angle/2)]', convex: false}
+placements: [on_face]
+constraints:
+  - rect has 0 <= r_corner < min(l,w)/2
+  - depth is complete-profile depth, excluding the extra central drill tip
+  - drill radius=min(l,w)/2 for rect, s/2 for polygon; flat corner lands remain around the cone
+extents: {through: depth}

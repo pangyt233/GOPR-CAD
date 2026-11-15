@@ -1,0 +1,355 @@
+{
+  "id": "section_body",
+  "effect": "add",
+  "semantics": "constant structural section with explicit engineering dimensions; no standard lookup or inferred section choice",
+  "params": {
+    "length": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "section": {
+      "one_of": [
+        {
+          "type": "object",
+          "required": [
+            "box"
+          ],
+          "properties": {
+            "box": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "wall"
+              ],
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "height": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "wall": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "outside_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "channel"
+          ],
+          "properties": {
+            "channel": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "web",
+                "flange"
+              ],
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "height": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "web": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "flange": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "inside_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                },
+                "toe_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "angle"
+          ],
+          "properties": {
+            "angle": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "wall"
+              ],
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "height": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "wall": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "inside_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                },
+                "toe_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "tee"
+          ],
+          "properties": {
+            "tee": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "web",
+                "flange"
+              ],
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "height": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "web": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "flange": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "inside_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "i"
+          ],
+          "properties": {
+            "i": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "web",
+                "flange"
+              ],
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "height": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "web": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "flange": {
+                  "type": "number",
+                  "unit": "mm",
+                  "exclusive_min": 0
+                },
+                "inside_r": {
+                  "type": "number",
+                  "unit": "mm",
+                  "min": 0,
+                  "default": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "derived": {},
+  "frame": "centred section bounding rectangle in XY; width along X, height along Y; bottom at Z=0 and length along +Z",
+  "ports": {
+    "bottom": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "top": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "length"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "axis": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "side<i>": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "i": "straight perimeter edge ordinal, outer CCW then inner CW",
+        "origin": "edge midpoint at half length",
+        "normal": "outward section normal",
+        "u": "perimeter tangent",
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "round<i>": {
+      "type": "cylface",
+      "role": "surface",
+      "geometry": {
+        "i": "rounded perimeter arc ordinal",
+        "origin": "section arc centre",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "radius": "selected local corner radius",
+        "interval": "[0,length]",
+        "convex": "outer corner or inner root according to section"
+      }
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "constraints": [
+    "all wall/web/flange dimensions leave a nonempty intended section",
+    "corner radii fit between adjacent selected straight boundaries",
+    "box inside radius=max(0,outside_r-wall), concentric with outside radius",
+    "tee and I web centred across width; I flanges symmetric",
+    "channel opens towards +Y; angle occupies bottom and left section boundaries"
+  ],
+  "extents": {}
+}

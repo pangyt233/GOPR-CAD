@@ -1,0 +1,14 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "block",
+      "params": {
+        "l": 60,
+        "w": 36,
+        "h": 14
+      },
+      "relations": []
+    }
+  }
+}

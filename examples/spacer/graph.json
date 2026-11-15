@@ -1,0 +1,34 @@
+{
+  "part": "spacer",
+  "features": {
+    "body": {
+      "op": "cylinder",
+      "params": {
+        "d": 30,
+        "h": 12
+      },
+      "relations": []
+    },
+    "bore": {
+      "op": "hole",
+      "params": {
+        "d": 12,
+        "head": "none",
+        "bottom": "flat"
+      },
+      "relations": [
+        {
+          "on_face": {
+            "face": "body.top",
+            "angle": 0,
+            "flip": false,
+            "symmetric": false
+          }
+        },
+        {
+          "through": {}
+        }
+      ]
+    }
+  }
+}

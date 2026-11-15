@@ -1,0 +1,38 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "block",
+      "params": {
+        "l": 70,
+        "w": 50,
+        "h": 16
+      },
+      "relations": []
+    },
+    "N2": {
+      "op": "pocket",
+      "params": {
+        "shape": {
+          "rect": {
+            "l": 32,
+            "w": 20,
+            "r_corner": 4
+          }
+        },
+        "depth": 8,
+        "bottom": "flat"
+      },
+      "relations": [
+        {
+          "on_face": {
+            "face": "N1.top",
+            "angle": 0,
+            "flip": false,
+            "symmetric": false
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2366 @@
+# Worked examples for the stage prompts.
+version: 1
+parts:
+- id: E1
+  family: prismatic plate
+  prompt: 'Mounting plate for a sensor: 90 × 60, 12 thick. It is held down by four M6 cap screws on a 70 × 40 rectangle
+    centred on the plate; counterbore the holes so the heads sit below the top face. Cut a 30 × 20 pocket in the
+    middle of the top face for the sensor foot, as deep as you can while leaving at least 5 mm of material under
+    it. 1 × 45° chamfers on the four vertical corners. Engrave the part number on one side.'
+  covers:
+  - multi-feature
+  - on_face
+  - pattern_linear
+  - through
+  - edges selection
+  - counterbore head
+  - derived limit
+  - standard screw
+  - unsupported feature
+  features:
+  - id: F1
+    term: plate
+    shape: rectangular plate
+  - id: F2
+    term: screw holes
+    shape: four counterbored through holes in a rectangle
+  - id: F3
+    term: sensor pocket
+    shape: rectangular blind pocket
+  - id: F4
+    term: corner chamfers
+    shape: chamfers on vertical corner edges
+  - id: F5
+    term: part number engraving
+    shape: engraved text
+  ledger:
+    F1: &id001
+    - id: L1
+      quote: 90 × 60
+      kind: dimension
+      value: 90
+      unit: mm
+    - id: L2
+      quote: 90 × 60
+      kind: dimension
+      value: 60
+      unit: mm
+    - id: L3
+      quote: 12 thick
+      kind: dimension
+      value: 12
+      unit: mm
+    F2: &id002
+    - id: L4
+      quote: four M6
+      kind: count
+      value: 4
+      unit: null
+    - id: L5
+      quote: M6 cap screws
+      kind: standard
+      value: M6 socket head cap screw
+      unit: null
+    - id: L6
+      quote: 70 × 40 rectangle
+      kind: dimension
+      value: 70
+      unit: mm
+    - id: L7
+      quote: 70 × 40 rectangle
+      kind: dimension
+      value: 40
+      unit: mm
+    - id: L8
+      quote: centred on the plate
+      kind: relation
+      value: pattern centre = plate centre
+      unit: null
+    - id: L9
+      quote: heads sit below the top face
+      kind: functional
+      value: counterbore depth > screw head height
+      unit: null
+    F3: &id003
+    - id: L10
+      quote: 30 × 20 pocket
+      kind: dimension
+      value: 30
+      unit: mm
+    - id: L11
+      quote: 30 × 20 pocket
+      kind: dimension
+      value: 20
+      unit: mm
+    - id: L12
+      quote: in the middle of the top face
+      kind: relation
+      value: pocket centre = top face centre
+      unit: null
+    - id: L13
+      quote: as deep as you can while leaving at least 5 mm of material under it
+      kind: functional
+      value: depth = L3 - 5
+      unit: mm
+    - id: L17
+      quote: at least 5 mm of material
+      kind: dimension
+      value: 5
+      unit: mm
+    F4: &id004
+    - id: L14
+      quote: 1 × 45° chamfers
+      kind: dimension
+      value: 1
+      unit: mm
+    - id: L15
+      quote: four vertical corners
+      kind: count
+      value: 4
+      unit: null
+    F5: &id005
+    - id: L16
+      quote: Engrave the part number on one side
+      kind: null
+      value: null
+      unit: null
+  recall_coarse:
+    F1: &id006
+    - block
+    F2: &id007
+    - hole
+    F3: &id008
+    - pocket
+    F4: &id009
+    - chamfer
+    F5: unsupported
+  nodes: &id010
+  - id: N1
+    op: block
+    implements:
+    - F1
+  - id: N2
+    op: hole
+    implements:
+    - F2
+    variant:
+      head:
+        counterbore: {}
+      bottom: flat
+  - id: N3
+    op: pocket
+    implements:
+    - F3
+    variant:
+      shape:
+        rect: {}
+  - id: N4
+    op: chamfer
+    implements:
+    - F4
+  relations:
+  - node: N1
+    relation: base
+  - node: N2
+    relation: on_face
+    face: N1.top
+    at:
+    - 0
+    - 0
+  - node: N2
+    relation: pattern_linear
+    count:
+    - 2
+    - 2
+    spacing:
+    - 70
+    - 40
+    anchor: center
+  - node: N2
+    relation: through
+  - node: N3
+    relation: on_face
+    face: N1.top
+    at:
+    - 0
+    - 0
+  - node: N4
+    relation: edges
+    selectors:
+    - between N1.xneg N1.yneg
+    - between N1.xneg N1.ypos
+    - between N1.xpos N1.yneg
+    - between N1.xpos N1.ypos
+  params:
+    N1:
+      l:
+        value: 90
+        source: stated
+        ref: L1
+      w:
+        value: 60
+        source: stated
+        ref: L2
+      h:
+        value: 12
+        source: stated
+        ref: L3
+    N2:
+      d:
+        value: 6.6
+        source: standard
+        reason: ISO 273 medium clearance hole for M6
+      head.counterbore.d:
+        value: 11
+        source: standard
+        reason: counterbore for ISO 4762 M6 head Ø10
+      head.counterbore.depth:
+        value: 6.5
+        source: derived
+        expr: ISO 4762 M6 head height 6 + 0.5
+        reason: satisfies L9
+    N3:
+      shape:
+        value: rectangle 30 × 20
+        source: stated
+        ref:
+        - L10
+        - L11
+      depth:
+        value: 7
+        source: derived
+        expr: L3 - 5
+    N4:
+      c:
+        value: 1
+        source: stated
+        ref: L14
+  canonical:
+    DESIGN:
+      features:
+      - id: F1
+        term: plate
+        shape: rectangular plate
+        ledger: *id001
+      - id: F2
+        term: screw holes
+        shape: four counterbored through holes in a rectangle
+        ledger: *id002
+      - id: F3
+        term: sensor pocket
+        shape: rectangular blind pocket
+        ledger: *id003
+      - id: F4
+        term: corner chamfers
+        shape: chamfers on vertical corner edges
+        ledger: *id004
+      - id: F5
+        term: part number engraving
+        shape: engraved text
+        ledger: *id005
+    RECALL_COARSE:
+      choices:
+        F1:
+          candidates: *id006
+        F2:
+          candidates: *id007
+        F3:
+          candidates: *id008
+        F4:
+          candidates: *id009
+        F5:
+          unsupported: true
+          reason: No text engraving op in the operation library
+    RECALL_FINE:
+      nodes: *id010
+      unsupported:
+      - feature: F5
+        reason: No text engraving op in the operation library
+    RELATION:
+      nodes:
+        N1:
+          relations: []
+        N2:
+          relations:
+          - on_face:
+              face: N1.top
+          - pattern_linear:
+              count:
+              - null
+              - null
+              spacing:
+              - null
+              - null
+              anchor: center
+          - through: {}
+        N3:
+          relations:
+          - on_face:
+              face: N1.top
+        N4:
+          relations:
+          - edges:
+              selectors:
+              - between:
+                - N1.xneg
+                - N1.yneg
+              - between:
+                - N1.xneg
+                - N1.ypos
+              - between:
+                - N1.xpos
+                - N1.yneg
+              - between:
+                - N1.xpos
+                - N1.ypos
+    PARAM:
+      values:
+        N1.params.l:
+          ref: F1.L1
+        N1.params.w:
+          ref: F1.L2
+        N1.params.h:
+          ref: F1.L3
+        N2.params.d:
+          value: 6.6
+          source: chosen
+          reason: ISO273 medium clearance for M6
+          unit: mm
+        N2.params.head.counterbore.d:
+          value: 11
+          source: chosen
+          reason: Clearance for ISO4762 M6 head diameter10
+          unit: mm
+        N2.params.head.counterbore.depth:
+          value: 6.5
+          source: chosen
+          reason: ISO4762 M6 head height6 plus chosen0.5 recess
+          unit: mm
+        N2.relations.1.pattern_linear.count.0:
+          value: 2
+          source: chosen
+          reason: Two by two rectangular four-hole layout
+        N2.relations.1.pattern_linear.count.1:
+          value: 2
+          source: chosen
+          reason: Two by two rectangular four-hole layout
+        N2.relations.1.pattern_linear.spacing.0:
+          ref: F2.L6
+        N2.relations.1.pattern_linear.spacing.1:
+          ref: F2.L7
+        N3.params.shape.rect.l:
+          ref: F3.L10
+        N3.params.shape.rect.w:
+          ref: F3.L11
+        N3.params.depth:
+          expr:
+            op: subtract
+            args:
+            - ref: F1.L3
+            - ref: F3.L17
+        N4.params.c:
+          ref: F4.L14
+      override_defaults: {}
+  graph:
+    part: part
+    features:
+      N1:
+        op: block
+        params:
+          l: 90
+          w: 60
+          h: 12
+          ends:
+            start: square
+            end: square
+        relations: []
+      N2:
+        op: hole
+        params:
+          d: 6.6
+          head:
+            counterbore:
+              d: 11
+              depth: 6.5
+          bottom: flat
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+        - pattern_linear:
+            count:
+            - 2
+            - 2
+            spacing:
+            - 70
+            - 40
+            anchor: center
+        - through: {}
+      N3:
+        op: pocket
+        params:
+          shape:
+            rect:
+              l: 30
+              w: 20
+              r_corner: 0
+          depth: 7
+          bottom: flat
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+      N4:
+        op: chamfer
+        params:
+          c: 1
+          angle: 45
+        relations:
+        - edges:
+            selectors:
+            - between:
+              - N1.xneg
+              - N1.yneg
+            - between:
+              - N1.xneg
+              - N1.ypos
+            - between:
+              - N1.xpos
+              - N1.yneg
+            - between:
+              - N1.xpos
+              - N1.ypos
+- id: E2
+  family: turned axle
+  prompt: Axle for an idler pulley. The main body is Ø20 and 80 long. One end steps down to a Ø15 journal 25 long
+    for the bearing, with a DIN 471 circlip groove whose outer edge is 2 mm from the journal end. The other end
+    is turned down to M12 for 20 mm and threaded full length. Put two spanner flats 17 across on the body, 15 long,
+    starting at the shoulder on the threaded side. C0.5 on both ends.
+  covers:
+  - one feature by several ops
+  - coaxial steps on opposite ends
+  - on_surface station
+  - pattern_polar
+  - standard groove
+  - standard thread
+  - derived depth and station
+  - edges by boundary
+  features:
+  - id: F1
+    term: main body
+    shape: cylinder
+  - id: F2
+    term: journal
+    shape: smaller coaxial cylinder at one end
+  - id: F3
+    term: circlip groove
+    shape: external groove on the journal
+  - id: F4
+    term: threaded end
+    shape: smaller coaxial cylinder with external thread
+  - id: F5
+    term: spanner flats
+    shape: two opposite flats on the body
+  - id: F6
+    term: end chamfers
+    shape: chamfers on both end rims
+  ledger:
+    F1: &id011
+    - id: L1
+      quote: Ø20
+      kind: dimension
+      value: 20
+      unit: mm
+    - id: L2
+      quote: 80 long
+      kind: dimension
+      value: 80
+      unit: mm
+    F2: &id012
+    - id: L3
+      quote: Ø15 journal
+      kind: dimension
+      value: 15
+      unit: mm
+    - id: L4
+      quote: 25 long
+      kind: dimension
+      value: 25
+      unit: mm
+    F3: &id013
+    - id: L5
+      quote: DIN 471
+      kind: standard
+      value: DIN 471 for shaft Ø15
+      unit: null
+    - id: L6
+      quote: outer edge is 2 mm from the journal end
+      kind: dimension
+      value: 2
+      unit: mm
+    F4: &id014
+    - id: L7
+      quote: M12
+      kind: standard
+      value: M12
+      unit: null
+    - id: L8
+      quote: 20 mm
+      kind: dimension
+      value: 20
+      unit: mm
+    - id: L9
+      quote: threaded full length
+      kind: relation
+      value: thread length = L8
+      unit: null
+    F5: &id015
+    - id: L10
+      quote: two spanner flats
+      kind: count
+      value: 2
+      unit: null
+    - id: L11
+      quote: 17 across
+      kind: dimension
+      value: 17
+      unit: mm
+    - id: L12
+      quote: 15 long
+      kind: dimension
+      value: 15
+      unit: mm
+    - id: L13
+      quote: starting at the shoulder on the threaded side
+      kind: relation
+      value: flat starts at body end next to F4
+      unit: null
+    F6: &id016
+    - id: L14
+      quote: C0.5 on both ends
+      kind: dimension
+      value: 0.5
+      unit: mm
+  recall_coarse:
+    F1: &id017
+    - cylinder
+    F2: &id018
+    - cylinder
+    F3: &id019
+    - groove
+    F4: &id020
+    - cylinder
+    - thread
+    F5: &id021
+    - flat
+    F6: &id022
+    - chamfer
+  nodes: &id023
+  - id: N1
+    op: cylinder
+    implements:
+    - F1
+  - id: N2
+    op: cylinder
+    implements:
+    - F2
+  - id: N3
+    op: groove
+    implements:
+    - F3
+    variant:
+      section: rect
+  - id: N4
+    op: cylinder
+    implements:
+    - F4
+  - id: N5
+    op: thread
+    implements:
+    - F4
+  - id: N6
+    op: flat
+    implements:
+    - F5
+  - id: N7
+    op: chamfer
+    implements:
+    - F6
+  relations:
+  - node: N1
+    relation: base
+  - node: N2
+    relation: on_face
+    face: N1.bottom
+    at:
+    - 0
+    - 0
+  - node: N4
+    relation: on_face
+    face: N1.top
+    at:
+    - 0
+    - 0
+  - node: N3
+    relation: on_surface
+    face: N2.side
+    station:
+      from: N2.top
+      distance: 2.55
+  - node: N5
+    relation: on_surface
+    face: N4.side
+    station: covers full length of N4
+  - node: N6
+    relation: on_surface
+    face: N1.side
+    station:
+      from: N1.top
+      distance: 7.5
+  - node: N6
+    relation: pattern_polar
+    axis: N1.axis
+    count: 2
+  - node: N7
+    relation: edges
+    selectors:
+    - boundary N2.top
+    - boundary N4.top
+  params:
+    N1:
+      d:
+        value: 20
+        source: stated
+        ref: L1
+      h:
+        value: 80
+        source: stated
+        ref: L2
+    N2:
+      d:
+        value: 15
+        source: stated
+        ref: L3
+      h:
+        value: 25
+        source: stated
+        ref: L4
+    N3:
+      width:
+        value: 1.1
+        source: standard
+        reason: 'DIN 471 d=15: groove width m = 1.1'
+      depth:
+        value: 0.35
+        source: derived
+        expr: (L3 - 14.3) / 2
+        reason: 'DIN 471 d=15: groove diameter 14.3'
+      station:
+        value: 2.55
+        source: derived
+        expr: L6 + N3.width / 2
+        reason: station is the groove centre
+    N4:
+      d:
+        value: 12
+        source: standard
+        reason: M12 major diameter
+      h:
+        value: 20
+        source: stated
+        ref: L8
+    N5:
+      pitch:
+        value: 1.75
+        source: standard
+        reason: ISO 261 coarse pitch for M12
+      length:
+        value: 19.5
+        source: derived
+        expr: L8 - L14
+        reason: Nominal threaded step remains20; full remaining cylindrical support after specified C0.5 end lead-in
+          is19.5. Exact partial teeth on chamfer NOT_EVALUATED.
+    N6:
+      depth:
+        value: 1.5
+        source: derived
+        expr: (L1 - L11) / 2
+      length:
+        value: 15
+        source: stated
+        ref: L12
+      station:
+        value: 7.5
+        source: derived
+        expr: L12 / 2
+        reason: flat centre measured from the shoulder
+    N7:
+      c:
+        value: 0.5
+        source: stated
+        ref: L14
+  canonical:
+    DESIGN:
+      features:
+      - id: F1
+        term: main body
+        shape: cylinder
+        ledger: *id011
+      - id: F2
+        term: journal
+        shape: smaller coaxial cylinder at one end
+        ledger: *id012
+      - id: F3
+        term: circlip groove
+        shape: external groove on the journal
+        ledger: *id013
+      - id: F4
+        term: threaded end
+        shape: smaller coaxial cylinder with external thread
+        ledger: *id014
+      - id: F5
+        term: spanner flats
+        shape: two opposite flats on the body
+        ledger: *id015
+      - id: F6
+        term: end chamfers
+        shape: chamfers on both end rims
+        ledger: *id016
+    RECALL_COARSE:
+      choices:
+        F1:
+          candidates: *id017
+        F2:
+          candidates: *id018
+        F3:
+          candidates: *id019
+        F4:
+          candidates: *id020
+        F5:
+          candidates: *id021
+        F6:
+          candidates: *id022
+    RECALL_FINE:
+      nodes: *id023
+      unsupported: []
+    RELATION:
+      nodes:
+        N1:
+          relations: []
+        N2:
+          relations:
+          - on_face:
+              face: N1.bottom
+        N3:
+          relations:
+          - on_surface:
+              face: N2.side
+              station:
+                from: N2.top
+                distance: null
+        N4:
+          relations:
+          - on_face:
+              face: N1.top
+        N5:
+          relations:
+          - on_surface:
+              face: N4.side
+              station:
+                from: N4.axis
+                distance: null
+        N6:
+          relations:
+          - on_surface:
+              face: N1.side
+              station:
+                from: N1.top
+                distance: null
+          - pattern_polar:
+              axis: N1.axis
+              count:
+                ref: F5.L10
+        N7:
+          relations:
+          - edges:
+              selectors:
+              - boundary: N2.top
+              - boundary: N4.top
+    PARAM:
+      values:
+        N1.params.d:
+          ref: F1.L1
+        N1.params.h:
+          ref: F1.L2
+        N2.params.d:
+          ref: F2.L3
+        N2.params.h:
+          ref: F2.L4
+        N3.params.width:
+          value: 1.1
+          source: chosen
+          reason: DIN471 shaft15 minimum groove width1.1
+          unit: mm
+        N3.params.depth:
+          value: 0.35
+          source: chosen
+          reason: DIN471 shaft15 groove diameter14.3, radial depth(15-14.3)/2
+          unit: mm
+        N3.relations.0.on_surface.station.distance:
+          value: 2.55
+          source: chosen
+          reason: 'Groove centre: stated outer-edge2 plus half of chosen width1.1'
+          unit: mm
+        N4.params.d:
+          value: 12
+          source: chosen
+          reason: M12 nominal major diameter
+          unit: mm
+        N4.params.h:
+          ref: F4.L8
+        N5.params.pitch:
+          value: 1.75
+          source: chosen
+          reason: ISO261 M12 coarse pitch
+          unit: mm
+        N5.params.length:
+          expr:
+            op: subtract
+            args:
+            - ref: F4.L8
+            - ref: F6.L14
+        N5.relations.0.on_surface.station.distance:
+          value: 0
+          source: chosen
+          reason: Thread starts at the threaded cylinder bottom and covers its full20mm
+          unit: mm
+        N6.params.depth:
+          expr:
+            op: divide
+            args:
+            - expr:
+                op: subtract
+                args:
+                - ref: F1.L1
+                - ref: F5.L11
+            - ref: F5.L10
+        N6.params.length:
+          ref: F5.L12
+        N6.relations.0.on_surface.station.distance:
+          value: 7.5
+          source: chosen
+          reason: Flat centre is half its15mm axial length from the specified shoulder
+          unit: mm
+        N7.params.c:
+          ref: F6.L14
+      override_defaults: {}
+  graph:
+    part: part
+    features:
+      N1:
+        op: cylinder
+        params:
+          d: 20
+          h: 80
+        relations: []
+      N2:
+        op: cylinder
+        params:
+          d: 15
+          h: 25
+        relations:
+        - on_face:
+            face: N1.bottom
+            angle: 0
+            flip: false
+            symmetric: false
+      N3:
+        op: groove
+        params:
+          width: 1.1
+          depth: 0.35
+          section: rect
+        relations:
+        - on_surface:
+            face: N2.side
+            station:
+              from: N2.top
+              distance: 2.55
+            angle: 0
+      N4:
+        op: cylinder
+        params:
+          d: 12
+          h: 20
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+      N5:
+        op: thread
+        params:
+          pitch: 1.75
+          length: 19.5
+        relations:
+        - on_surface:
+            face: N4.side
+            station:
+              from: N4.axis
+              distance: 0
+            angle: 0
+      N6:
+        op: flat
+        params:
+          depth: 1.5
+          length: 15
+        relations:
+        - on_surface:
+            face: N1.side
+            station:
+              from: N1.top
+              distance: 7.5
+            angle: 0
+        - pattern_polar:
+            axis: N1.axis
+            count: 2
+            start_angle: 0
+            span: 360
+      N7:
+        op: chamfer
+        params:
+          c: 0.5
+          angle: 45
+        relations:
+        - edges:
+            selectors:
+            - boundary: N2.top
+            - boundary: N4.top
+- id: E3
+  family: flanged cover
+  prompt: 'End cover for a bearing housing. Flange Ø90 × 10, with a spigot on the underside that locates in the
+    Ø62 housing bore: make it a slide fit, 0.02 to 0.05 under the bore, and 6 long. Ø30 hole through the middle
+    for the shaft. Four countersunk holes for M5 flat-head screws, equally spaced on a Ø76 circle, the first at
+    45°. An O-ring groove around the spigot, 2.4 wide and 1.8 deep, centred on the spigot length.'
+  covers:
+  - face selection (underside)
+  - range to derived value
+  - countersink head
+  - pattern_polar with pcd and start angle
+  - groove centred by station middle
+  - through hole across two bodies
+  features:
+  - id: F1
+    term: flange
+    shape: disc
+  - id: F2
+    term: spigot
+    shape: coaxial cylinder on the underside
+  - id: F3
+    term: shaft hole
+    shape: central through hole
+  - id: F4
+    term: screw holes
+    shape: four countersunk holes on a circle
+  - id: F5
+    term: O-ring groove
+    shape: external groove on the spigot
+  ledger:
+    F1: &id024
+    - id: L1
+      quote: Ø90 × 10
+      kind: dimension
+      value: 90
+      unit: mm
+    - id: L2
+      quote: Ø90 × 10
+      kind: dimension
+      value: 10
+      unit: mm
+    F2: &id025
+    - id: L3
+      quote: on the underside
+      kind: relation
+      value: spigot on flange bottom face
+      unit: null
+    - id: L4
+      quote: Ø62 housing bore
+      kind: dimension
+      value: 62
+      unit: mm
+    - id: L5
+      quote: 0.02 to 0.05 under the bore
+      kind: range
+      value:
+        min: 0.02
+        max: 0.05
+      unit: mm
+    - id: L6
+      quote: 6 long
+      kind: dimension
+      value: 6
+      unit: mm
+    F3: &id026
+    - id: L7
+      quote: Ø30 hole through the middle
+      kind: dimension
+      value: 30
+      unit: mm
+    F4: &id027
+    - id: L8
+      quote: Four countersunk holes
+      kind: count
+      value: 4
+      unit: null
+    - id: L9
+      quote: M5 flat-head screws
+      kind: standard
+      value: M5 countersunk flat-head screw
+      unit: null
+    - id: L10
+      quote: Ø76 circle
+      kind: dimension
+      value: 76
+      unit: mm
+    - id: L11
+      quote: the first at 45°
+      kind: dimension
+      value: 45
+      unit: deg
+    F5: &id028
+    - id: L12
+      quote: 2.4 wide
+      kind: dimension
+      value: 2.4
+      unit: mm
+    - id: L13
+      quote: 1.8 deep
+      kind: dimension
+      value: 1.8
+      unit: mm
+    - id: L14
+      quote: centred on the spigot length
+      kind: relation
+      value: groove centre = spigot mid-length
+      unit: null
+  recall_coarse:
+    F1: &id029
+    - cylinder
+    F2: &id030
+    - cylinder
+    F3: &id031
+    - hole
+    F4: &id032
+    - hole
+    F5: &id033
+    - groove
+  nodes: &id034
+  - id: N1
+    op: cylinder
+    implements:
+    - F1
+  - id: N2
+    op: cylinder
+    implements:
+    - F2
+  - id: N3
+    op: hole
+    implements:
+    - F3
+    variant:
+      head: none
+      bottom: flat
+  - id: N4
+    op: hole
+    implements:
+    - F4
+    variant:
+      head:
+        countersink: {}
+      bottom: flat
+  - id: N5
+    op: groove
+    implements:
+    - F5
+    variant:
+      section: rect
+  relations:
+  - node: N1
+    relation: base
+  - node: N2
+    relation: on_face
+    face: N1.bottom
+    at:
+    - 0
+    - 0
+  - node: N3
+    relation: on_face
+    face: N1.top
+    at:
+    - 0
+    - 0
+  - node: N3
+    relation: through
+  - node: N4
+    relation: on_face
+    face: N1.top
+  - node: N4
+    relation: pattern_polar
+    axis: N1.axis
+    count: 4
+    pcd: 76
+    start_angle: 45
+  - node: N4
+    relation: through
+  - node: N5
+    relation: on_surface
+    face: N2.side
+    station: middle
+  params:
+    N1:
+      d:
+        value: 90
+        source: stated
+        ref: L1
+      h:
+        value: 10
+        source: stated
+        ref: L2
+    N2:
+      d:
+        value: 61.965
+        source: derived
+        expr: L4 - 0.035
+        reason: 0.035 chosen inside L5
+      h:
+        value: 6
+        source: stated
+        ref: L6
+    N3:
+      d:
+        value: 30
+        source: stated
+        ref: L7
+    N4:
+      d:
+        value: 5.5
+        source: standard
+        reason: ISO 273 medium clearance hole for M5
+      head.countersink.d:
+        value: 11.5
+        source: chosen
+        reason: ISO10642 M5 dk max11.2 plus chosen0.3 diametral clearance
+      head.countersink.angle:
+        value: 90
+        source: standard
+        reason: ISO 10642 head angle
+    N5:
+      width:
+        value: 2.4
+        source: stated
+        ref: L12
+      depth:
+        value: 1.8
+        source: stated
+        ref: L13
+  canonical:
+    DESIGN:
+      features:
+      - id: F1
+        term: flange
+        shape: disc
+        ledger: *id024
+      - id: F2
+        term: spigot
+        shape: coaxial cylinder on the underside
+        ledger: *id025
+      - id: F3
+        term: shaft hole
+        shape: central through hole
+        ledger: *id026
+      - id: F4
+        term: screw holes
+        shape: four countersunk holes on a circle
+        ledger: *id027
+      - id: F5
+        term: O-ring groove
+        shape: external groove on the spigot
+        ledger: *id028
+    RECALL_COARSE:
+      choices:
+        F1:
+          candidates: *id029
+        F2:
+          candidates: *id030
+        F3:
+          candidates: *id031
+        F4:
+          candidates: *id032
+        F5:
+          candidates: *id033
+    RECALL_FINE:
+      nodes: *id034
+      unsupported: []
+    RELATION:
+      nodes:
+        N1:
+          relations: []
+        N2:
+          relations:
+          - on_face:
+              face: N1.bottom
+        N3:
+          relations:
+          - on_face:
+              face: N1.top
+          - through: {}
+        N4:
+          relations:
+          - on_face:
+              face: N1.top
+          - pattern_polar:
+              axis: N1.axis
+              count:
+                ref: F4.L8
+              pcd:
+                ref: F4.L10
+              start_angle:
+                ref: F4.L11
+          - through: {}
+        N5:
+          relations:
+          - on_surface:
+              face: N2.side
+              station: middle
+    PARAM:
+      values:
+        N1.params.d:
+          ref: F1.L1
+        N1.params.h:
+          ref: F1.L2
+        N2.params.d:
+          value: 61.965
+          source: chosen
+          reason: Chosen slide fit:62-0.035, with0.035 inside the stated0.02..0.05 interval
+          unit: mm
+        N2.params.h:
+          ref: F2.L6
+        N3.params.d:
+          ref: F3.L7
+        N4.params.d:
+          value: 5.5
+          source: chosen
+          reason: ISO273 medium clearance for M5
+          unit: mm
+        N4.params.head.countersink.d:
+          value: 11.5
+          source: chosen
+          reason: ISO10642 M5 dk max11.2 plus chosen0.3 diametral clearance
+          unit: mm
+        N5.params.width:
+          ref: F5.L12
+        N5.params.depth:
+          ref: F5.L13
+      override_defaults: {}
+  graph:
+    part: part
+    features:
+      N1:
+        op: cylinder
+        params:
+          d: 90
+          h: 10
+        relations: []
+      N2:
+        op: cylinder
+        params:
+          d: 61.965
+          h: 6
+        relations:
+        - on_face:
+            face: N1.bottom
+            angle: 0
+            flip: false
+            symmetric: false
+      N3:
+        op: hole
+        params:
+          d: 30
+          head: none
+          bottom: flat
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+        - through: {}
+      N4:
+        op: hole
+        params:
+          d: 5.5
+          head:
+            countersink:
+              d: 11.5
+              angle: 90
+          bottom: flat
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+        - pattern_polar:
+            axis: N1.axis
+            count: 4
+            pcd: 76
+            start_angle: 45
+            span: 360
+        - through: {}
+      N5:
+        op: groove
+        params:
+          width: 2.4
+          depth: 1.8
+          section: rect
+        relations:
+        - on_surface:
+            face: N2.side
+            station: middle
+            angle: 0
+# E4/E5 user intents encoded under A5; native graphs, chosen decisions and corrections follow.
+- id: E4
+  family: bore internals
+  status: canonical encoded; native reference and independent material probes verified
+  prompt: 'Adapter bush for a small gear: Ø48 × 30, with a Ø20 bore all the way through and a keyway to DIN 6885
+    along the whole bore. Tap one M5 hole radially into the bore, halfway along and on the side opposite the keyway.
+    Inside the bore, starting 4 mm from the back face, cut a groove 2 wide and 1 deep for a wiper ring. 0.5 × 45°
+    on both ends of the bore.'
+  covers:
+  - keyway hosted on the bore wall
+  - radial hole on a cylindrical side
+  - internal thread hosted on a hole wall
+  - internal groove hosted on a hole wall
+  - standard keyway depth
+  - angle relative to another feature
+  - edges between an end face and a bore wall
+  features:
+  - id: F1
+    term: bush body
+    shape: cylinder
+  - id: F2
+    term: bore
+    shape: central through hole
+  - id: F3
+    term: keyway
+    shape: straight slot along the bore wall
+  - id: F4
+    term: tapped radial hole
+    shape: radial drilled passage into the central bore, internally threaded
+  - id: F5
+    term: wiper groove
+    shape: internal groove in the bore
+  - id: F6
+    term: bore chamfers
+    shape: chamfers on both bore end edges
+  ledger:
+    F1:
+    - id: L1
+      quote: Ø48 × 30
+      kind: dimension
+      value: 48
+      unit: mm
+    - id: L2
+      quote: Ø48 × 30
+      kind: dimension
+      value: 30
+      unit: mm
+    F2:
+    - id: L3
+      quote: Ø20 bore all the way through
+      kind: dimension
+      value: 20
+      unit: mm
+    F3:
+    - id: L4
+      quote: keyway to DIN 6885
+      kind: standard
+      value: DIN 6885 hub keyway for shaft Ø20
+      unit: null
+    - id: L5
+      quote: along the whole bore
+      kind: relation
+      value: keyway length = bore length
+      unit: null
+    F4:
+    - id: L6
+      quote: M5
+      kind: standard
+      value: M5
+      unit: null
+    - id: L7
+      quote: radially into the bore
+      kind: relation
+      value: hole axis radial, from outside face to bore
+      unit: null
+    - id: L8
+      quote: halfway along
+      kind: relation
+      value: station = L2 / 2
+      unit: null
+    - id: L9
+      quote: on the side opposite the keyway
+      kind: relation
+      value: angle = keyway angle + 180
+      unit: null
+    F5:
+    - id: L10
+      quote: starting 4 mm from the back face
+      kind: dimension
+      value: 4
+      unit: mm
+    - id: L11
+      quote: 2 wide
+      kind: dimension
+      value: 2
+      unit: mm
+    - id: L12
+      quote: 1 deep
+      kind: dimension
+      value: 1
+      unit: mm
+    F6:
+    - id: L13
+      quote: 0.5 × 45°
+      kind: dimension
+      value: 0.5
+      unit: mm
+    - id: L14
+      quote: both ends of the bore
+      kind: relation
+      value: both bore end edges
+      unit: null
+  recall_coarse:
+    F1:
+    - cylinder
+    F2:
+    - hole
+    F3:
+    - slot
+    F4:
+    - hole
+    - thread
+    F5:
+    - groove
+    F6:
+    - chamfer
+  nodes:
+  - id: N1
+    op: cylinder
+    implements:
+    - F1
+  - id: N2
+    op: hole
+    implements:
+    - F2
+    variant:
+      head: none
+      bottom: flat
+  - id: N3
+    op: slot
+    implements:
+    - F3
+    variant:
+      ends:
+        start: open
+        end: open
+      section: rect
+  - id: N4
+    op: hole
+    implements:
+    - F4
+    variant:
+      head: none
+      bottom: flat
+  - id: N5
+    op: thread
+    implements:
+    - F4
+  - id: N6
+    op: groove
+    implements:
+    - F5
+    variant:
+      section: rect
+  - id: N7
+    op: chamfer
+    implements:
+    - F6
+  relations:
+  - node: N1
+    relation: base
+  - node: N2
+    relation: on_face
+    face: N1.top
+    origin: center
+  - node: N2
+    relation: through
+  - node: N3
+    relation: on_surface
+    face: N2.wall
+    station: middle
+  - node: N4
+    relation: on_surface
+    face: N1.side
+    station: middle
+  - node: N5
+    relation: on_surface
+    face: N4.wall
+    from: N4.axis
+  - node: N6
+    relation: on_surface
+    face: N2.wall
+    from: N1.bottom
+  - node: N7
+    relation: edges
+    selectors:
+    - between:
+      - N1.top
+      - N2.wall
+    - between:
+      - N1.bottom
+      - N2.wall
+  params:
+    values:
+      N1.d:
+        ref: F1.L1
+      N1.h:
+        ref: F1.L2
+      N2.d:
+        ref: F2.L3
+      N3.width:
+        value: 6
+        source: chosen
+        reason: DIN6885/1 shaft20 hub keyway width6
+        unit: mm
+      N3.depth:
+        value: 2.8
+        source: chosen
+        reason: DIN6885/1 shaft20 hub depth t2=2.8; bore-to-groove-floor dimension22.8
+        unit: mm
+      N4.d:
+        value: 4.2
+        source: chosen
+        reason: Cutting tap drill for ISO M5 coarse pitch0.8
+        unit: mm
+      N4.depth:
+        value: 14.3
+        source: chosen
+        reason: Drill through the14mm radial wall plus0.3 to open the complete4.2mm profile into the curved20mm
+          bore
+        unit: mm
+      N5.pitch:
+        value: 0.8
+        source: chosen
+        reason: ISO261 M5 coarse pitch
+        unit: mm
+      N5.length:
+        value: 13.8
+        source: chosen
+        reason: 'Complete cylindrical wall only: from0.1 after outer entrance to13.9 before intersection with bore;
+          partial threads excluded'
+        unit: mm
+      N5.station:
+        value: 0.1
+        source: chosen
+        reason: Begin after curved outer entry; nominal hole axis gives persistent entry datum
+        unit: mm
+      N6.width:
+        ref: F5.L11
+      N6.depth:
+        ref: F5.L12
+      N6.station:
+        value: 5
+        source: chosen
+        reason: Groove centre:4mm from back plus half its stated2mm width
+        unit: mm
+      N7.c:
+        ref: F6.L13
+    override_defaults:
+      N4.angle:
+        value: 180
+        source: chosen
+        reason: Opposite the keyway at zero azimuth
+        unit: degree
+  canonical:
+    DESIGN:
+      features:
+      - id: F1
+        term: bush body
+        shape: cylinder
+        ledger:
+        - id: L1
+          quote: Ø48 × 30
+          kind: dimension
+          value: 48
+          unit: mm
+        - id: L2
+          quote: Ø48 × 30
+          kind: dimension
+          value: 30
+          unit: mm
+      - id: F2
+        term: bore
+        shape: central through hole
+        ledger:
+        - id: L3
+          quote: Ø20 bore all the way through
+          kind: dimension
+          value: 20
+          unit: mm
+      - id: F3
+        term: keyway
+        shape: straight slot along the bore wall
+        ledger:
+        - id: L4
+          quote: keyway to DIN 6885
+          kind: standard
+          value: DIN 6885 hub keyway for shaft Ø20
+          unit: null
+        - id: L5
+          quote: along the whole bore
+          kind: relation
+          value: keyway length = bore length
+          unit: null
+      - id: F4
+        term: tapped radial hole
+        shape: radial drilled passage into the central bore, internally threaded
+        ledger:
+        - id: L6
+          quote: M5
+          kind: standard
+          value: M5
+          unit: null
+        - id: L7
+          quote: radially into the bore
+          kind: relation
+          value: hole axis radial, from outside face to bore
+          unit: null
+        - id: L8
+          quote: halfway along
+          kind: relation
+          value: station = L2 / 2
+          unit: null
+        - id: L9
+          quote: on the side opposite the keyway
+          kind: relation
+          value: angle = keyway angle + 180
+          unit: null
+      - id: F5
+        term: wiper groove
+        shape: internal groove in the bore
+        ledger:
+        - id: L10
+          quote: starting 4 mm from the back face
+          kind: dimension
+          value: 4
+          unit: mm
+        - id: L11
+          quote: 2 wide
+          kind: dimension
+          value: 2
+          unit: mm
+        - id: L12
+          quote: 1 deep
+          kind: dimension
+          value: 1
+          unit: mm
+      - id: F6
+        term: bore chamfers
+        shape: chamfers on both bore end edges
+        ledger:
+        - id: L13
+          quote: 0.5 × 45°
+          kind: dimension
+          value: 0.5
+          unit: mm
+        - id: L14
+          quote: both ends of the bore
+          kind: relation
+          value: both bore end edges
+          unit: null
+    RECALL_COARSE:
+      choices:
+        F1:
+          candidates:
+          - cylinder
+        F2:
+          candidates:
+          - hole
+        F3:
+          candidates:
+          - slot
+        F4:
+          candidates:
+          - hole
+          - thread
+        F5:
+          candidates:
+          - groove
+        F6:
+          candidates:
+          - chamfer
+    RECALL_FINE:
+      nodes:
+      - id: N1
+        op: cylinder
+        implements:
+        - F1
+      - id: N2
+        op: hole
+        implements:
+        - F2
+        variant:
+          head: none
+          bottom: flat
+      - id: N3
+        op: slot
+        implements:
+        - F3
+        variant:
+          ends:
+            start: open
+            end: open
+          section: rect
+      - id: N4
+        op: hole
+        implements:
+        - F4
+        variant:
+          head: none
+          bottom: flat
+      - id: N5
+        op: thread
+        implements:
+        - F4
+      - id: N6
+        op: groove
+        implements:
+        - F5
+        variant:
+          section: rect
+      - id: N7
+        op: chamfer
+        implements:
+        - F6
+      unsupported: []
+    RELATION:
+      nodes:
+        N1:
+          relations: []
+        N2:
+          relations:
+          - on_face:
+              face: N1.top
+          - through: {}
+        N3:
+          relations:
+          - on_surface:
+              face: N2.wall
+              station: middle
+        N4:
+          relations:
+          - on_surface:
+              face: N1.side
+              station: middle
+              angle: null
+        N5:
+          relations:
+          - on_surface:
+              face: N4.wall
+              station:
+                from: N4.axis
+                distance: null
+        N6:
+          relations:
+          - on_surface:
+              face: N2.wall
+              station:
+                from: N1.bottom
+                distance: null
+        N7:
+          relations:
+          - edges:
+              selectors:
+              - between:
+                - N1.top
+                - N2.wall
+              - between:
+                - N1.bottom
+                - N2.wall
+    PARAM:
+      values:
+        N1.params.d:
+          ref: F1.L1
+        N1.params.h:
+          ref: F1.L2
+        N2.params.d:
+          ref: F2.L3
+        N3.params.width:
+          value: 6
+          source: chosen
+          reason: DIN6885/1 shaft20 hub keyway width6
+          unit: mm
+        N3.params.depth:
+          value: 2.8
+          source: chosen
+          reason: DIN6885/1 shaft20 hub depth t2=2.8; bore-to-groove-floor dimension22.8
+          unit: mm
+        N4.params.d:
+          value: 4.2
+          source: chosen
+          reason: Cutting tap drill for ISO M5 coarse pitch0.8
+          unit: mm
+        N4.params.depth:
+          value: 14.3
+          source: chosen
+          reason: Drill through the14mm radial wall plus0.3 to open the complete4.2mm profile into the curved20mm
+            bore
+          unit: mm
+        N5.params.pitch:
+          value: 0.8
+          source: chosen
+          reason: ISO261 M5 coarse pitch
+          unit: mm
+        N5.params.length:
+          value: 13.8
+          source: chosen
+          reason: 'Complete cylindrical wall only: from0.1 after outer entrance to13.9 before intersection with
+            bore; partial threads excluded'
+          unit: mm
+        N5.relations.0.on_surface.station.distance:
+          value: 0.1
+          source: chosen
+          reason: Begin after curved outer entry; nominal hole axis gives persistent entry datum
+          unit: mm
+        N6.params.width:
+          ref: F5.L11
+        N6.params.depth:
+          ref: F5.L12
+        N6.relations.0.on_surface.station.distance:
+          value: 5
+          source: chosen
+          reason: Groove centre:4mm from back plus half its stated2mm width
+          unit: mm
+        N7.params.c:
+          ref: F6.L13
+      override_defaults:
+        N4.relations.0.on_surface.angle:
+          value: 180
+          source: chosen
+          reason: Opposite the keyway at zero azimuth
+          unit: degree
+  graph:
+    part: part
+    features:
+      N1:
+        op: cylinder
+        params:
+          d: 48
+          h: 30
+        relations: []
+      N2:
+        op: hole
+        params:
+          d: 20
+          head: none
+          bottom: flat
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+        - through: {}
+      N3:
+        op: slot
+        params:
+          width: 6
+          depth: 2.8
+          ends:
+            start: open
+            end: open
+          section: rect
+        relations:
+        - on_surface:
+            face: N2.wall
+            station: middle
+            angle: 0
+      N4:
+        op: hole
+        params:
+          d: 4.2
+          depth: 14.3
+          head: none
+          bottom: flat
+        relations:
+        - on_surface:
+            face: N1.side
+            station: middle
+            angle: 180
+      N5:
+        op: thread
+        params:
+          pitch: 0.8
+          length: 13.8
+        relations:
+        - on_surface:
+            face: N4.wall
+            station:
+              from: N4.axis
+              distance: 0.1
+            angle: 0
+      N6:
+        op: groove
+        params:
+          width: 2
+          depth: 1
+          section: rect
+        relations:
+        - on_surface:
+            face: N2.wall
+            station:
+              from: N1.bottom
+              distance: 5
+            angle: 0
+      N7:
+        op: chamfer
+        params:
+          c: 0.5
+          angle: 45
+        relations:
+        - edges:
+            selectors:
+            - between:
+              - N1.top
+              - N2.wall
+            - between:
+              - N1.bottom
+              - N2.wall
+- id: E5
+  family: standard part from designation only
+  status: canonical encoded; native reference and independent material probes verified
+  prompt: Grub screw ISO 4026 M8 × 12, flat point.
+  covers:
+  - standard designation expanded into features
+  - values from standard knowledge with reasons
+  - socket pocket on an end face
+  - nominal full-length thread with partial lead-in teeth NOT_EVALUATED
+  - short prompt with no explicit sizes
+  features:
+  - id: F1
+    term: screw body
+    shape: cylinder at the nominal diameter
+  - id: F2
+    term: external thread
+    shape: thread over the full length
+  - id: F3
+    term: hexagon socket
+    shape: hexagonal blind pocket in one end face
+  - id: F4
+    term: end chamfers
+    shape: chamfers on both end rims (flat point)
+  ledger:
+    F1:
+    - id: L1
+      quote: ISO 4026
+      kind: standard
+      value: ISO 4026 hexagon socket set screw, flat point
+      unit: null
+    - id: L2
+      quote: M8 × 12
+      kind: dimension
+      value: 12
+      unit: mm
+    F2:
+    - id: L3
+      quote: M8
+      kind: standard
+      value: M8
+      unit: null
+    F3:
+    - id: L4
+      quote: ISO 4026
+      kind: standard
+      value: hexagon socket per ISO 4026 M8
+      unit: null
+    F4:
+    - id: L5
+      quote: flat point
+      kind: functional
+      value: flat chamfered point end
+      unit: null
+  recall_coarse:
+    F1:
+    - cylinder
+    F2:
+    - thread
+    F3:
+    - pocket
+    F4:
+    - chamfer
+  nodes:
+  - id: N1
+    op: cylinder
+    implements:
+    - F1
+  - id: N2
+    op: thread
+    implements:
+    - F2
+  - id: N3
+    op: pocket
+    implements:
+    - F3
+    variant:
+      shape:
+        polygon: {}
+      bottom: flat
+  - id: N4
+    op: chamfer
+    implements:
+    - F4
+  - id: N5
+    op: chamfer
+    implements:
+    - F4
+  relations:
+  - node: N1
+    relation: base
+  - node: N2
+    relation: on_surface
+    face: N1.side
+    from: N1.axis
+  - node: N3
+    relation: on_face
+    face: N1.top
+    origin: center
+  - node: N4
+    relation: edges
+    selectors:
+    - between:
+      - N1.top
+      - N1.side
+  - node: N5
+    relation: edges
+    selectors:
+    - boundary: N1.bottom
+  params:
+    values:
+      N1.d:
+        value: 8
+        source: chosen
+        reason: ISO4026 M8 nominal major diameter
+        unit: mm
+      N1.h:
+        ref: F1.L2
+      N2.pitch:
+        value: 1.25
+        source: chosen
+        reason: ISO261 M8 coarse pitch
+        unit: mm
+      N2.length:
+        value: 10.2
+        source: chosen
+        reason: Nominal12 less1.3 flat-point lead-in and0.5 socket-end lead-in; only full cylindrical band, partial
+          teeth NOT_EVALUATED
+        unit: mm
+      N2.station:
+        value: 1.3
+        source: chosen
+        reason: Thread begins after flat-point bevel on the body-axis datum
+        unit: mm
+      N3.shape.polygon.n:
+        value: 6
+        source: chosen
+        reason: Hexagon socket side count
+      N3.shape.polygon.s:
+        value: 4
+        source: chosen
+        reason: ISO4026 M8 hexagon socket across flats; polygon.s is incircle diameter
+        unit: mm
+      N3.depth:
+        value: 5
+        source: chosen
+        reason: ISO4026 M8 long-size minimum key engagement5;12mm length is above short-size threshold8
+        unit: mm
+      N4.c:
+        value: 0.5
+        source: chosen
+        reason: Chosen45degree socket-end external lead-in
+        unit: mm
+      N5.c:
+        value: 1.3
+        source: chosen
+        reason: Chosen45degree point lead-in gives nominal flat diameter5.4 within ISO4026 M8 range5.2..5.5
+        unit: mm
+    override_defaults: {}
+  canonical:
+    DESIGN:
+      features:
+      - id: F1
+        term: screw body
+        shape: cylinder at the nominal diameter
+        ledger:
+        - id: L1
+          quote: ISO 4026
+          kind: standard
+          value: ISO 4026 hexagon socket set screw, flat point
+          unit: null
+        - id: L2
+          quote: M8 × 12
+          kind: dimension
+          value: 12
+          unit: mm
+      - id: F2
+        term: external thread
+        shape: thread over the full length
+        ledger:
+        - id: L3
+          quote: M8
+          kind: standard
+          value: M8
+          unit: null
+      - id: F3
+        term: hexagon socket
+        shape: hexagonal blind pocket in one end face
+        ledger:
+        - id: L4
+          quote: ISO 4026
+          kind: standard
+          value: hexagon socket per ISO 4026 M8
+          unit: null
+      - id: F4
+        term: end chamfers
+        shape: chamfers on both end rims (flat point)
+        ledger:
+        - id: L5
+          quote: flat point
+          kind: functional
+          value: flat chamfered point end
+          unit: null
+    RECALL_COARSE:
+      choices:
+        F1:
+          candidates:
+          - cylinder
+        F2:
+          candidates:
+          - thread
+        F3:
+          candidates:
+          - pocket
+        F4:
+          candidates:
+          - chamfer
+    RECALL_FINE:
+      nodes:
+      - id: N1
+        op: cylinder
+        implements:
+        - F1
+      - id: N2
+        op: thread
+        implements:
+        - F2
+      - id: N3
+        op: pocket
+        implements:
+        - F3
+        variant:
+          shape:
+            polygon: {}
+          bottom: flat
+      - id: N4
+        op: chamfer
+        implements:
+        - F4
+      - id: N5
+        op: chamfer
+        implements:
+        - F4
+      unsupported: []
+    RELATION:
+      nodes:
+        N1:
+          relations: []
+        N2:
+          relations:
+          - on_surface:
+              face: N1.side
+              station:
+                from: N1.axis
+                distance: null
+        N3:
+          relations:
+          - on_face:
+              face: N1.top
+        N4:
+          relations:
+          - edges:
+              selectors:
+              - between:
+                - N1.top
+                - N1.side
+        N5:
+          relations:
+          - edges:
+              selectors:
+              - boundary: N1.bottom
+    PARAM:
+      values:
+        N1.params.d:
+          value: 8
+          source: chosen
+          reason: ISO4026 M8 nominal major diameter
+          unit: mm
+        N1.params.h:
+          ref: F1.L2
+        N2.params.pitch:
+          value: 1.25
+          source: chosen
+          reason: ISO261 M8 coarse pitch
+          unit: mm
+        N2.params.length:
+          value: 10.2
+          source: chosen
+          reason: Nominal12 less1.3 flat-point lead-in and0.5 socket-end lead-in; only full cylindrical band, partial
+            teeth NOT_EVALUATED
+          unit: mm
+        N2.relations.0.on_surface.station.distance:
+          value: 1.3
+          source: chosen
+          reason: Thread begins after flat-point bevel on the body-axis datum
+          unit: mm
+        N3.params.shape.polygon.n:
+          value: 6
+          source: chosen
+          reason: Hexagon socket side count
+        N3.params.shape.polygon.s:
+          value: 4
+          source: chosen
+          reason: ISO4026 M8 hexagon socket across flats; polygon.s is incircle diameter
+          unit: mm
+        N3.params.depth:
+          value: 5
+          source: chosen
+          reason: ISO4026 M8 long-size minimum key engagement5;12mm length is above short-size threshold8
+          unit: mm
+        N4.params.c:
+          value: 0.5
+          source: chosen
+          reason: Chosen45degree socket-end external lead-in
+          unit: mm
+        N5.params.c:
+          value: 1.3
+          source: chosen
+          reason: Chosen45degree point lead-in gives nominal flat diameter5.4 within ISO4026 M8 range5.2..5.5
+          unit: mm
+      override_defaults: {}
+  graph:
+    part: part
+    features:
+      N1:
+        op: cylinder
+        params:
+          d: 8
+          h: 12
+        relations: []
+      N2:
+        op: thread
+        params:
+          pitch: 1.25
+          length: 10.2
+        relations:
+        - on_surface:
+            face: N1.side
+            station:
+              from: N1.axis
+              distance: 1.3
+            angle: 0
+      N3:
+        op: pocket
+        params:
+          shape:
+            polygon:
+              n: 6
+              s: 4
+          depth: 5
+          bottom: flat
+        relations:
+        - on_face:
+            face: N1.top
+            angle: 0
+            flip: false
+            symmetric: false
+      N4:
+        op: chamfer
+        params:
+          c: 0.5
+          angle: 45
+        relations:
+        - edges:
+            selectors:
+            - between:
+              - N1.top
+              - N1.side
+      N5:
+        op: chamfer
+        params:
+          c: 1.3
+          angle: 45
+        relations:
+        - edges:
+            selectors:
+            - boundary: N1.bottom
+standards_verified:
+  DIN471_d15:
+    groove_diameter: 14.3
+    minimum_width: 1.1
+    radial_depth: 0.35
+    source: https://www.springmasters.com/shop/ext0150/
+  M12_coarse:
+    pitch: 1.75
+    source: https://www.norelem.co.uk/medias/Technische-Hinweise-Schrauben-Muttern-EN.pdf
+  M6_socket_head:
+    head_diameter: 10
+    head_height: 6
+    clearance: 6.6
+    counterbore_diameter: 11
+    counterbore_depth_chosen: 6.5
+    source: https://www.bossard.com/nl-en/-/media/bossard-group/website/documents/technical-resources/en/f-040-en.pdf
+  M5_ISO10642:
+    head_diameter_max: 11.2
+    clearance: 5.5
+    countersink_angle: 90
+    countersink_diameter_chosen: 11.5
+    source: https://www.wuerth-industry.my/media/downloads/pdf/dec_2025_wi_catalogues_updated_logo/technical_informations_1/Standard_Fasteners.pdf
+  DIN6885_d20_hub:
+    width: 6
+    depth_t2: 2.8
+    source: https://www.elesa-ganter.com/siteassets/technical/DIN6885_Keyways_EN.pdf
+  M5_cutting_tap:
+    pitch: 0.8
+    drill: 4.2
+    source: https://international.optimas.com/technical-resources/tapping-sizes/
+  ISO4026_M8x12:
+    socket_across_flats: 4
+    short_size_below_length: 8
+    minimum_long_socket_engagement: 5
+    point_diameter_range: [5.2, 5.5]
+    source: https://www.rcfastener.com/documents/RC_Specs/Metric_Socket_Set_Screw_Flat_Pt_ISO4026.pdf

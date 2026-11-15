@@ -1,0 +1,18 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "spring",
+      "params": {
+        "wire_d": 2.5,
+        "diameter": {
+          "mean_d": 20
+        },
+        "free_length": 40,
+        "active_coils": 6,
+        "ends": "closed_ground"
+      },
+      "relations": []
+    }
+  }
+}

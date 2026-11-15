@@ -1,0 +1,109 @@
+# GOPR-CAD
+
+**Graph-of-Operations Progressive Reasoning for CAD Generation**  
+Yitian Pang, Yifan Li, Xiaowei Yue, and Li Zheng. [Paper on arXiv](https://arxiv.org/abs/2611.11470)
+
+GOPR-CAD turns a mechanical requirement into an explicit graph of CAD operations. The language model identifies features, selects operations, assigns relations and binds parameters. A deterministic compiler builds the solid, exports STEP and checks the reimported geometry.
+
+The operation library contains **20 operators**, each with a typed specification, an agent card, a geometry kernel and a runnable example. The benchmark measures mechanical requirements on reimported STEP solids across eight check families.
+
+[Project page](https://pangyt233.github.io/GOPR-CAD/) · [Benchmark data](benchmark/)
+
+The benchmark includes 60 development prompts, 270 test prompts and 54 alternate wordings.
+
+## Build your first part
+
+The CPU build runs with Python 3.10 on Apple Silicon Macs and x86-64 Linux. On Ubuntu, install the OpenGL runtime packages `libgl1` and `libxrender1`. For macOS setup with uv, follow the [local testing guide](TESTING.md). From the repository root, install the package in a virtual environment and build the supplied spacer. These commands run on CPU.
+
+```sh
+python3.10 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+gopr build examples/spacer/graph.json --output outputs/spacer
+gopr inspect outputs/spacer/model.step examples/spacer/manifest.jsonl
+gopr score examples/spacer/manifest.jsonl --steps outputs
+```
+
+The spacer has a 30 mm outer diameter, a 12 mm through bore and a 12 mm length. The example should produce one valid STEP, three passed facts and 100% Structural Yield. The output directory contains the operation graph, STEP file and build report.
+
+## Operation catalog
+
+| Function | Operations |
+| --- | --- |
+| Bodies and added features | `block`, `cylinder`, `cone`, `sphere`, `prism`, `rib`, `rod`, `gear`, `profile`, `spring` |
+| Material removal | `hole`, `pocket`, `slot`, `groove`, `flat`, `step`, `spline`, `thread` |
+| Edge finishing | `fillet`, `chamfer` |
+
+The [operation examples](examples/operations/) contain one complete graph per operator, including any supporting features. To build the website's 24-tooth external spur gear, run:
+
+```sh
+gopr build examples/operations/gear.json --output outputs/gear
+```
+
+The [profile example](examples/operations/profile.json) joins two circular bosses into a link. The [spring example](examples/operations/spring.json) sets the wire and mean coil diameters, free length, active turns and end treatment.
+
+## Generate from text
+
+The supplied model adapter uses Qwen3.5-9B and a local vLLM Unix socket. Install the agent dependencies on a Linux CUDA machine and start vLLM on an available GPU. The example uses the same model ID for serving and tokenization.
+
+```sh
+python -m pip install '.[agent]'
+mkdir -p outputs
+vllm serve Qwen/Qwen3.5-9B --uds "$PWD/outputs/model.sock" \
+  --max-model-len 16384 --dtype bfloat16 --generation-config vllm
+```
+
+In a second shell with the same environment active, run:
+
+```sh
+gopr generate examples/spacer/prompt.txt --socket "$PWD/outputs/model.sock" --output outputs/agent
+```
+
+Replace the text file to model your own part. For local weights, supply the served name with `--model` and its tokenizer directory with `--tokenizer`. Each stage records the request, response, accepted edits and repair feedback in `trace.jsonl`. Inspect `result.json` for terminal status and, on success, `build_report.step_path` for the selected STEP. A successful export establishes geometric validity; feature compliance is evaluated separately. The structural build represents threads by their verified host surfaces and annotations. Use `gopr build --geometry exact` to request modeled thread geometry for a supplied graph.
+
+## Evaluate a collection
+
+Supply a JSON Lines manifest with one row per case. Each row declares an `id`, a STEP path relative to `--steps`, a list of `scored_facts` and the associated `checks`. A check names its predicate, arguments, role and linked fact IDs. Include a solid check with ID `c0` in each case. The [spacer manifest](examples/spacer/manifest.jsonl) illustrates how a single cylinder measurement can support separate diameter and length requirements. The [benchmark manifests](benchmark/manifests/) provide the scoring data for both splits and the alternative wordings. To score a submission, place its generated STEP files in the layout described in the [benchmark guide](benchmark/README.md).
+
+`gopr inspect` returns the measurements for one STEP. `gopr score` aggregates checks with the `fact` role over the declared scored facts. A fact passes when all its measured checks pass. A failed check fails the fact. Missing measurements and checker exceptions can leave a fact undetermined and earn zero credit. Exact helical tooth geometry is unmeasured under the structural profile. Thread-core checks measure the surviving cylindrical support.
+
+| Metric | Calculation |
+| --- | --- |
+| STEP rate | Cases with a submitted STEP file divided by all cases |
+| Structural Fidelity | Passed scored facts divided by scored facts on valid reimported B-reps |
+| Structural Yield | Passed scored facts divided by all scored facts, including missing or invalid submissions |
+| All facts passed | Cases with one valid solid, a passing solid check and every scored fact satisfied |
+
+The eight check families are **size**, **holes and patterns**, **threads**, **grooves and keyseats**, **edges**, **position**, **profiles** and **solid**. Each linked fact counts once per applicable family. Empty denominators are reported as JSON `null`.
+
+## Verify the installation
+
+For a step-by-step local review with expected outputs, see the [local testing guide](TESTING.md).
+
+```sh
+python -m pip install '.[test]'
+python -m pytest -q
+```
+
+The CPU tests build and reimport the 20 catalog examples, exercise the agent's parameter binding for gears, profiles and springs, and check scoring on valid, missing and corrupt submissions. A recorded [flange-coupling trajectory](examples/flange_coupling/actions.json) exercises stage transitions and repair, then compares the compiled graph digest with the original.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/gopr/agent/` | Agent stages, tool interface, public cards, repair, model adapter and build worker |
+| `src/gopr/oplib/` | Typed operations, relations and CadQuery/OpenCascade kernels |
+| `src/gopr/benchmark/` | Geometry predicates, structural inspection and fact-level scoring |
+| `examples/` | Catalog graphs, a worked scoring manifest and recorded agent actions |
+| `tests/` | End-to-end CPU checks |
+
+## Citation
+
+```bibtex
+@article{pang2026gopr,
+  title={GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation},
+  author={Pang, Yitian and Li, Yifan and Yue, Xiaowei and Zheng, Li},
+  journal={arXiv preprint arXiv:2611.11470},
+  year={2026}
+}
+```

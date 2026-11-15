@@ -1,0 +1,451 @@
+{
+  "prompt": "Flange coupling half: flange Ø130 × 18, hub Ø60 × 40, bore 30 H7 + keyway DIN 6885-1 (JS9 width fit). 4 holes for M10 bolts, medium clearance to ISO 273, on 100 PCD.",
+  "actions": [
+    {
+      "stage": "DESIGN",
+      "write": {
+        "features": [
+          {
+            "id": "F1",
+            "term": "flange",
+            "shape": "disc",
+            "ledger": [
+              {
+                "id": "L1",
+                "quote": "Ø130 × 18",
+                "kind": "dimension",
+                "value": 130,
+                "unit": "mm"
+              },
+              {
+                "id": "L2",
+                "quote": "Ø130 × 18",
+                "kind": "dimension",
+                "value": 18,
+                "unit": "mm"
+              }
+            ]
+          },
+          {
+            "id": "F2",
+            "term": "hub",
+            "shape": "cylinder",
+            "ledger": [
+              {
+                "id": "L3",
+                "quote": "Ø60 × 40",
+                "kind": "dimension",
+                "value": 60,
+                "unit": "mm"
+              },
+              {
+                "id": "L4",
+                "quote": "Ø60 × 40",
+                "kind": "dimension",
+                "value": 40,
+                "unit": "mm"
+              }
+            ]
+          },
+          {
+            "id": "F3",
+            "term": "bore",
+            "shape": "central through hole",
+            "ledger": [
+              {
+                "id": "L5",
+                "quote": "30 H7",
+                "kind": "dimension",
+                "value": 30,
+                "unit": "mm"
+              }
+            ]
+          },
+          {
+            "id": "F4",
+            "term": "keyway",
+            "shape": "straight slot along the bore wall",
+            "ledger": [
+              {
+                "id": "L6",
+                "quote": "keyway DIN 6885-1",
+                "kind": "standard",
+                "value": "DIN 6885-1 JS9 width fit for bore Ø30",
+                "unit": null
+              },
+              {
+                "id": "L7",
+                "quote": "along the whole bore",
+                "kind": "relation",
+                "value": "keyway length = bore length",
+                "unit": null
+              }
+            ]
+          },
+          {
+            "id": "F5",
+            "term": "bolt holes",
+            "shape": "four through holes on a circle",
+            "ledger": [
+              {
+                "id": "L8",
+                "quote": "4 holes for M10 bolts",
+                "kind": "count",
+                "value": 4,
+                "unit": null
+              },
+              {
+                "id": "L9",
+                "quote": "M10 bolts",
+                "kind": "standard",
+                "value": "M10 bolt",
+                "unit": null
+              },
+              {
+                "id": "L10",
+                "quote": "medium clearance to ISO 273",
+                "kind": "standard",
+                "value": "ISO 273 medium clearance hole for M10 bolt",
+                "unit": null
+              },
+              {
+                "id": "L11",
+                "quote": "100 PCD",
+                "kind": "dimension",
+                "value": 100,
+                "unit": "mm"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "DESIGN",
+      "write": {
+        "features": [
+          {
+            "id": "F1",
+            "term": "flange",
+            "shape": "flange disc",
+            "ledger": [
+              {
+                "id": "L1",
+                "quote": "flange Ø130 × 18",
+                "kind": "dimension",
+                "value": 130,
+                "unit": "mm"
+              },
+              {
+                "id": "L2",
+                "quote": "flange Ø130 × 18",
+                "kind": "dimension",
+                "value": 18,
+                "unit": "mm"
+              }
+            ]
+          },
+          {
+            "id": "F2",
+            "term": "hub",
+            "shape": "cylindrical hub",
+            "ledger": [
+              {
+                "id": "L3",
+                "quote": "hub Ø60 × 40",
+                "kind": "dimension",
+                "value": 60,
+                "unit": "mm"
+              },
+              {
+                "id": "L4",
+                "quote": "hub Ø60 × 40",
+                "kind": "dimension",
+                "value": 40,
+                "unit": "mm"
+              }
+            ]
+          },
+          {
+            "id": "F3",
+            "term": "bore",
+            "shape": "central through hole",
+            "ledger": [
+              {
+                "id": "L5",
+                "quote": "bore 30 H7",
+                "kind": "dimension",
+                "value": 30,
+                "unit": "mm"
+              },
+              {
+                "id": "L6",
+                "quote": "bore 30 H7",
+                "kind": "standard",
+                "value": "H7",
+                "unit": null
+              }
+            ]
+          },
+          {
+            "id": "F4",
+            "term": "keyway",
+            "shape": "keyway on the bore",
+            "ledger": [
+              {
+                "id": "L7",
+                "quote": "keyway DIN 6885-1 (JS9 width fit)",
+                "kind": "standard",
+                "value": "DIN 6885-1 JS9 width fit",
+                "unit": null
+              }
+            ]
+          },
+          {
+            "id": "F5",
+            "term": "bolt holes",
+            "shape": "four bolt holes on PCD",
+            "ledger": [
+              {
+                "id": "L8",
+                "quote": "4 holes for M10 bolts, medium clearance to ISO 273, on 100 PCD",
+                "kind": "count",
+                "value": 4,
+                "unit": null
+              },
+              {
+                "id": "L9",
+                "quote": "M10 bolts",
+                "kind": "standard",
+                "value": "M10",
+                "unit": null
+              },
+              {
+                "id": "L10",
+                "quote": "medium clearance to ISO 273",
+                "kind": "standard",
+                "value": "ISO 273 medium clearance",
+                "unit": null
+              },
+              {
+                "id": "L11",
+                "quote": "100 PCD",
+                "kind": "dimension",
+                "value": 100,
+                "unit": "mm"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "RECALL_COARSE",
+      "write": {
+        "F1": [
+          "cylinder"
+        ],
+        "F2": [
+          "cylinder"
+        ],
+        "F3": [
+          "hole"
+        ],
+        "F4": [
+          "slot"
+        ],
+        "F5": [
+          "hole"
+        ]
+      }
+    },
+    {
+      "stage": "RECALL_FINE",
+      "write": {
+        "nodes": [
+          {
+            "id": "N1",
+            "op": "cylinder",
+            "implements": [
+              "F1"
+            ]
+          },
+          {
+            "id": "N2",
+            "op": "cylinder",
+            "implements": [
+              "F2"
+            ]
+          },
+          {
+            "id": "N3",
+            "op": "hole",
+            "implements": [
+              "F3"
+            ],
+            "bottom": "flat",
+            "head": "none"
+          },
+          {
+            "id": "N4",
+            "op": "slot",
+            "implements": [
+              "F4"
+            ],
+            "ends": {
+              "start": "open",
+              "end": "open"
+            },
+            "section": "rect"
+          },
+          {
+            "id": "N5",
+            "op": "hole",
+            "implements": [
+              "F5"
+            ],
+            "bottom": "flat",
+            "head": "none"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "RELATION",
+      "write": {
+        "edges": [
+          {
+            "node": "N1",
+            "relation": "base"
+          },
+          {
+            "node": "N2",
+            "relation": "on_face",
+            "face": "N1.bottom",
+            "origin": "center"
+          },
+          {
+            "node": "N3",
+            "relation": "on_face",
+            "face": "N2.top",
+            "origin": "center"
+          },
+          {
+            "node": "N3",
+            "relation": "through"
+          },
+          {
+            "node": "N4",
+            "relation": "on_surface",
+            "face": "N3.wall",
+            "from": "N3.top"
+          },
+          {
+            "node": "N5",
+            "relation": "on_face",
+            "face": "N1.top",
+            "origin": "center"
+          },
+          {
+            "node": "N5",
+            "relation": "pattern_polar",
+            "axis": "N1.axis"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "RELATION",
+      "write": {
+        "edges": [
+          {
+            "node": "N1",
+            "relation": "base"
+          },
+          {
+            "node": "N2",
+            "relation": "on_face",
+            "face": "N1.bottom",
+            "origin": "center"
+          },
+          {
+            "node": "N2",
+            "relation": "coaxial",
+            "axis": "N1.axis"
+          },
+          {
+            "node": "N3",
+            "relation": "on_face",
+            "face": "N2.top",
+            "origin": "center"
+          },
+          {
+            "node": "N3",
+            "relation": "through"
+          },
+          {
+            "node": "N4",
+            "relation": "on_surface",
+            "face": "N3.wall",
+            "station": "middle"
+          },
+          {
+            "node": "N4",
+            "relation": "through"
+          },
+          {
+            "node": "N5",
+            "relation": "on_face",
+            "face": "N1.top",
+            "origin": "center"
+          },
+          {
+            "node": "N5",
+            "relation": "pattern_polar",
+            "axis": "N1.axis"
+          },
+          {
+            "node": "N5",
+            "relation": "through"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "PARAM",
+      "write": {
+        "values": {
+          "N1.d": 130,
+          "N1.h": 18,
+          "N2.d": 60,
+          "N2.h": 40,
+          "N3.d": 30,
+          "N4.width": 8,
+          "N4.depth": 3.3,
+          "N5.d": 11.0,
+          "N5.pattern.count": 4,
+          "N5.pattern.pcd": 100
+        },
+        "why": "Flange Ø130×18 cylinder; hub Ø60×40 coaxial cylinder; 30mm H7 bore; DIN6885-1 JS9 keyway for 30mm bore width8 depth3.3; 4×M10 medium clearance ISO273 holes on 100 PCD"
+      }
+    },
+    {
+      "stage": "PARAM",
+      "write": {
+        "values": {
+          "N1.d": 130,
+          "N1.h": 18,
+          "N2.d": 60,
+          "N2.h": 40,
+          "N3.d": 30,
+          "N4.width": 6,
+          "N5.d": 11,
+          "N5.pattern.count": 4,
+          "N5.pattern.pcd": 100
+        },
+        "why": "Flange Ø130×18, hub Ø60×40, bore 30 H7, DIN6885-1 JS9 keyway width6 for bore30, M10 medium clearance hole11 ISO273, 4 holes on 100 PCD"
+      }
+    }
+  ],
+  "expected_graph_sha256": "39d8ae9333f36c6b0ed987497b6925b9794c98f9cea8115fa28076952a1c5e77"
+}

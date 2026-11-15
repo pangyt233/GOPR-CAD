@@ -1,0 +1,456 @@
+{
+  "id": "profile",
+  "effect": "add",
+  "semantics": "Extrusion of an explicit straight/circular planar outline, the convex outer-common-tangent envelope of explicit circular bosses, or one of five structural sections. A concave boss connection must use outline. No spline or arbitrary curved outline.",
+  "params": {
+    "thickness": {
+      "type": "number",
+      "unit": "mm",
+      "exclusive_min": 0
+    },
+    "shape": {
+      "one_of": [
+        {
+          "type": "object",
+          "properties": {
+            "outline": {
+              "type": "object",
+              "properties": {
+                "vertices": {
+                  "type": "array",
+                  "min_items": 3,
+                  "items": {
+                    "one_of": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "unit": "mm"
+                        },
+                        "length": 2
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "point": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "unit": "mm"
+                            },
+                            "length": 2
+                          },
+                          "radius": {
+                            "type": "number",
+                            "unit": "mm",
+                            "min": 0
+                          }
+                        },
+                        "required": [
+                          "point"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "vertices"
+              ]
+            }
+          },
+          "required": [
+            "outline"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "link": {
+              "type": "object",
+              "properties": {
+                "bosses": {
+                  "type": "array",
+                  "min_items": 2,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "center": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "unit": "mm"
+                        },
+                        "length": 2
+                      },
+                      "d": {
+                        "type": "number",
+                        "unit": "mm",
+                        "exclusive_min": 0
+                      }
+                    },
+                    "required": [
+                      "center",
+                      "d"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "bosses"
+              ]
+            }
+          },
+          "required": [
+            "link"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "section": {
+              "one_of": [
+                {
+                  "type": "object",
+                  "required": [
+                    "box"
+                  ],
+                  "properties": {
+                    "box": {
+                      "type": "object",
+                      "required": [
+                        "width",
+                        "height",
+                        "wall"
+                      ],
+                      "properties": {
+                        "width": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "wall": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "outside_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "channel"
+                  ],
+                  "properties": {
+                    "channel": {
+                      "type": "object",
+                      "required": [
+                        "width",
+                        "height",
+                        "web",
+                        "flange"
+                      ],
+                      "properties": {
+                        "width": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "web": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "flange": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "inside_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        },
+                        "toe_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "angle"
+                  ],
+                  "properties": {
+                    "angle": {
+                      "type": "object",
+                      "required": [
+                        "width",
+                        "height",
+                        "wall"
+                      ],
+                      "properties": {
+                        "width": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "wall": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "inside_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        },
+                        "toe_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "tee"
+                  ],
+                  "properties": {
+                    "tee": {
+                      "type": "object",
+                      "required": [
+                        "width",
+                        "height",
+                        "web",
+                        "flange"
+                      ],
+                      "properties": {
+                        "width": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "web": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "flange": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "inside_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "i"
+                  ],
+                  "properties": {
+                    "i": {
+                      "type": "object",
+                      "required": [
+                        "width",
+                        "height",
+                        "web",
+                        "flange"
+                      ],
+                      "properties": {
+                        "width": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "web": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "flange": {
+                          "type": "number",
+                          "unit": "mm",
+                          "exclusive_min": 0
+                        },
+                        "inside_r": {
+                          "type": "number",
+                          "unit": "mm",
+                          "min": 0,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "section"
+          ]
+        }
+      ]
+    }
+  },
+  "derived": {},
+  "frame": "outline/link coordinates in local u/v; z=0..thickness; section centered on local origin",
+  "ports": {
+    "top": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          "thickness"
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "bottom": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    "side<i>": {
+      "type": "plane",
+      "role": "surface",
+      "geometry": {
+        "i": "zero-based straight segment ordinal",
+        "origin": "straight boundary midpoint at thickness/2",
+        "normal": "outward boundary normal",
+        "u": "straight boundary tangent",
+        "v": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "arc<i>": {
+      "type": "cylface",
+      "role": "surface",
+      "geometry": {
+        "i": "zero-based circular arc ordinal",
+        "origin": "arc center at z=0",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "radius": "explicit corner radius or boss radius",
+        "interval": [
+          0,
+          "thickness"
+        ],
+        "convex": "boundary orientation"
+      }
+    },
+    "boss<i>": {
+      "type": "axis",
+      "role": "axis",
+      "geometry": {
+        "i": "boss list index",
+        "origin": "boss center at z=0",
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      },
+      "when": "link only"
+    }
+  },
+  "placements": [
+    "on_face"
+  ],
+  "extents": {}
+}

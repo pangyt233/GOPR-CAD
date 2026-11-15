@@ -1,0 +1,42 @@
+id: on_surface
+category: placement
+host_types:
+- cylface
+- coneface
+derives:
+- radius
+- side
+- host_d
+- mode
+params:
+  face:
+    type: reference
+    port_types:
+    - cylface
+    - coneface
+    port_roles:
+    - surface
+  station:
+    one_of:
+    - type: string
+      enum:
+      - middle
+    - type: object
+      required:
+      - from
+      - distance
+      properties:
+        from:
+          type: reference
+          port_types:
+          - plane
+          - axis
+          port_roles:
+          - surface
+          - axis
+        distance:
+          type: number
+          min: 0
+  angle:
+    type: number
+    default: 0

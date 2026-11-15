@@ -1,0 +1,15 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "prism",
+      "params": {
+        "n": 6,
+        "s": 30,
+        "h": 24,
+        "corner_chamfer": "none"
+      },
+      "relations": []
+    }
+  }
+}

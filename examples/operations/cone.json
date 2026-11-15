@@ -1,0 +1,14 @@
+{
+  "part": "part",
+  "features": {
+    "N1": {
+      "op": "cone",
+      "params": {
+        "d1": 36,
+        "d2": 18,
+        "h": 30
+      },
+      "relations": []
+    }
+  }
+}

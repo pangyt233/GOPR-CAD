@@ -1,0 +1,16 @@
+id: chamfer
+effect: modify
+semantics: bevel on explicitly selected edges with a stated measurement face
+params:
+  c: {type: number, unit: mm, exclusive_min: 0}
+  angle: {type: number, unit: degree, exclusive_min: 0, exclusive_max: 90, default: 45}
+derived: {}
+frame: current part; for c+angle each resolved edge includes its reference face
+ports: {}
+placements: [edges]
+constraints:
+  - c is measured on the explicitly selected reference face perpendicular to the edge
+  - angle is the acute angle between the bevel face and that same reference face
+  - for angle=45 the equal-distance form needs no choice of reference face
+  - for other angles an edge/reference-face pair is mandatory; do not infer the face from area or order in the B-rep
+extents: {}
