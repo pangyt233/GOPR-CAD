@@ -1,0 +1,36 @@
+"""Mechanical requirement checks and fixed case parameters."""
+
+ROWS = {
+    "R119": ("splined_collar", {"G02": "index", "G03": "external_groove"}),
+    "R123": ("splined_collar", {"G02": "internal_groove", "G04": "index"}),
+    "R124": ("splined_arbor", {"G02": "sink", "G03": "chamfer", "G04": "flats"}),
+    "R128": ("spline_length_range", {"G02": "blind", "G03": "flats"}),
+    "R130": ("splined_collar", {"G02": "locating", "G03": "oil"}),
+    "R133": ("splined_arbor", {"G02": "cross", "G03": "arc"}),
+    "S394": ("splined_arbor", {"G02": "relief"}),
+    "S395": ("spline_length_range", {"G02": "blind"}),
+    "S397": ("spline_length_range", {"G02": "flats"}),
+    "S398": ("spline_length_range", {"G02": "chamfer"}),
+    "S400": ("splined_collar", {"G02": "internal_groove"}),
+    "S403": ("splined_arbor", {"G02": "flats"}),
+    "S404": ("splined_collar", {"G02": "oil"}),
+    "S406": ("spline_length_range", {"G02": "relief", "G04": "chamfer"}),
+    "S409": ("splined_arbor", {"G02": "through", "G03": "relief"}),
+    "S412": ("splined_arbor", {"G02": "relief", "G03": "arc"}),
+    "S415": ("splined_collar", {"G02": "locating", "G03": "index"}),
+    "S417": ("spline_length_range", {"G02": "relief", "G04": "blind"}),
+    "S419": ("splined_arbor", {"G02": "chamfer", "G03": "relief"}),
+    "S420": ("splined_collar", {"G02": "bore_chamfer", "G03": "external_groove"}),
+    "S426": ("splined_arbor", {"G02": "blind", "G03": "cross"}),
+    "S430": ("splined_arbor", {"G02": "sink", "G03": "relief"}),
+    "S432": ("spline_length_range", {"G02": "flats", "G03": "chamfer"}),
+    "S440": ("splined_arbor", {"G02": "blind", "G03": "flat_bore", "G04": "relief"}),
+    "S441": (
+        "splined_collar",
+        {"G02": "internal_groove", "G04": "bore_chamfer", "G05": "locating"},
+    ),
+    "S443": (
+        "spline_length_range",
+        {"G02": "relief", "G04": "blind", "G05": "chamfer"},
+    ),
+}

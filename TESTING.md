@@ -77,3 +77,21 @@ gopr run-benchmark benchmark/dev.jsonl --socket "$PWD/outputs/model.sock" \
 ```
 
 Verify that each case directory under `outputs/dev_run/runs/<prompt_id>/` contains `trace.jsonl` and `result.json`, exported STEP solids appear under `outputs/dev_run/steps/<prompt_id>/model.step`, and aggregate metrics are written to `outputs/dev_run/scores.json`.
+
+## Mechanical training and evaluation data
+
+The [mechanical collection](benchmark/mechanical/) uses the same installed commands. First check its published hashes, 810 unique design IDs, split memberships, 430 admitted SFT designs and fixed scoring registration:
+
+```sh
+python -m pytest tests/test_mechanical.py -q
+```
+
+Score an empty submission directory to verify that missing parts remain in the denominator:
+
+```sh
+mkdir -p outputs/mechanical_empty
+gopr score benchmark/mechanical/manifests/test.jsonl \
+  --steps outputs/mechanical_empty > outputs/mechanical_empty_scores.json
+```
+
+Expected: 100 cases, zero valid B-reps, zero passed facts, 378 total facts, and 0% Structural Yield. To inspect an existing prediction, pass its STEP path and the corresponding manifest row ID to `gopr inspect`. To generate predictions, follow the collection's `gopr run-benchmark` example. Generation requires a running model service; the data-integrity and scoring tests do not make model calls.

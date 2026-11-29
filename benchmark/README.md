@@ -1,6 +1,6 @@
 # MHCAD benchmark
 
-The released MHCAD evaluation expands the paper's 300 *Machinery's Handbook* prompts with 30 newly added mechanical parts, containing 330 primary natural-language requests paired with 1,747 stricter value-level B-rep checks (see the [project page comparison](https://pangyt233.github.io/GOPR-CAD/#checks)). Each JSON Lines record contains a unique `prompt_id` and the original `prompt`. Dimensions and standards are part of the request text.
+The released MHCAD evaluation expands the paper's 300 *Machinery's Handbook* prompts with 30 newly added mechanical parts, containing 330 primary natural-language requests paired with 1,743 scored facts assessed by value-level B-rep checks (see the [project page comparison](https://pangyt233.github.io/GOPR-CAD/#checks)). Each JSON Lines record contains a unique `prompt_id` and the original `prompt`. Dimensions and standards are part of the request text.
 
 | File | Records | Use |
 | --- | ---: | --- |
@@ -44,6 +44,10 @@ gopr inspect outputs/steps/mhnl-dev.bearings.l1.001/model.step benchmark/manifes
 `scored_facts` lists the fact IDs in the denominator. Each geometric check supplies a predicate, its arguments, its role and the fact IDs it measures. The scorer combines checks with the `fact` role and reports per-case outcomes and aggregate scores. Missing submissions remain in the yield denominator. For a rewrite evaluation, use the rewrite prompt IDs as output directory names and score against the alternative-wordings manifest. Each rewrite inherits the original part's checks.
 
 Use the prompt text as the input to generation. Apply the scoring manifest to the exported STEP files afterward.
+
+## Training and evaluation collection
+
+The separate [mechanical collection](mechanical/) provides supervised and reinforcement-learning candidate pools, a selection set and a test set with reproducible geometry checks. Its IDs and split definitions are independent of MHCAD.
 
 ## License
 

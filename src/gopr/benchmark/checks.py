@@ -70,6 +70,10 @@ def _thread_support(part, args):
 
 def inspect_step(path: Path, checks: list) -> dict:
     """Evaluate each supplied predicate on a single valid reimported solid."""
+    if any(check["pred"] == "mechanical" for check in checks):
+        from .mechanical.inspection import inspect_mechanical
+
+        return inspect_mechanical(Path(path), checks)
     found = path.is_file()
     part = None
     error = "Missing STEP"

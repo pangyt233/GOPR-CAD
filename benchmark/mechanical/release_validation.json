@@ -1,0 +1,290 @@
+{
+  "date": "2026-11-29",
+  "local_tests": {
+    "passed": 31,
+    "failed": 0
+  },
+  "installed_wheel_mechanical_tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "frozen_prediction_replay": {
+    "cases": 300,
+    "matched": 300,
+    "mismatches": 0,
+    "checked_metrics": [
+      "valid",
+      "facts_passed",
+      "facts_total",
+      "unknown",
+      "all_pass"
+    ]
+  },
+  "reference_and_negative_sample": {
+    "observed_completed": 100,
+    "mismatches": 0,
+    "exhaustive_replay_complete": false
+  },
+  "new_model_calls": 0,
+  "gpu_usage": 0,
+  "checker_export": {
+    "checked_definitions": 134,
+    "changed_predicate_definitions": 0,
+    "dimensional_definitions_checked": 65,
+    "changes": "Local imports and evaluator loading use the installed GOPR-CAD package. Fixed evaluation-case registration is included.",
+    "modules": {
+      "bush_family_specs.py": {
+        "source_sha256": "0f31c0d5cf82b98e2d6c63085724dc2adcd8d99a2f90898b16b90acaf8baee3e",
+        "released_sha256": "3cec57aac1841bae9b950e86920edb86a4949e5b9171e86f2f91190ab9488d3f"
+      },
+      "rod_designs.py": {
+        "source_sha256": "5a5fed7a1bea53a2e910bec8df083a594276139bf8a367f062286a0e5970fa12",
+        "released_sha256": "d5b7577b153f539bdf89117aa67e190f31f1d43d9bc8809ec02077421ca66d42"
+      },
+      "axial_admission.py": {
+        "source_sha256": "8d61f0f83707d927ad8da6fd5d3487f2c1cf523deb4afae81a3fd8290657307a",
+        "released_sha256": "7b753a6637a436e06a1bd5bd1ed1e3ca3ef5ab00d34b520b847c1ea112ab7046"
+      },
+      "cap_checks.py": {
+        "source_sha256": "905a247d0e47f794df5c9debd7a40a3d177f040159e477499a48c7d6e9717334",
+        "released_sha256": "f2cc88781172510400375f5cc573efb1dad7374020fc3664706591d4a1c2eb70"
+      },
+      "lathe_designs.py": {
+        "source_sha256": "0f64df5fa2682faa690026027a9466898d92c08ef57260ca9c7192c4b1fe596e",
+        "released_sha256": "31ea01859cb1b47296917ab4c4c73b34adfb832e4a93d31ab8354026fa402e03"
+      },
+      "opening_designs.py": {
+        "source_sha256": "a40726110105e49630fc15e51d9a030793383a8111a138629b845ca1746ff7e5",
+        "released_sha256": "3f12ea0c070f493729eae357d179e0ecea25a39f3ed1561a0dc60776c89266e1"
+      },
+      "pedestal_family_specs.py": {
+        "source_sha256": "f6af1f8a94b25c95284ccfd94b054e1e13bf81cac8d4bcf3fe4e5d9f8bd518a0",
+        "released_sha256": "05b7db23b19f264eff8d849b8cd4caa4c8e8ba6e203d0109de7ac4fb4e0b76ae"
+      },
+      "cap_designs.py": {
+        "source_sha256": "d8ef0dc7bedb6cd91a8d98a176a6965aa7f1383908d8adf27bc784fba59234dc",
+        "released_sha256": "223667a263b6c2cf8a99d588cede6de4c0a8c011345718be9acc0b8906d21626"
+      },
+      "opening_checks.py": {
+        "source_sha256": "9bfeefa72762ff856b892ff4bf3d38ba81ae0e38ac6a4734b362d5b3234a10ae",
+        "released_sha256": "5864fca7c4f1e5d7bbf75f9f1acecb6e82fe02b952f321cc7d59408b3dd9221d"
+      },
+      "thread_checks.py": {
+        "source_sha256": "f366301fa6dce9617cb09126ab184ca63800d2f6ca5a6a21da57bf8085d46fc1",
+        "released_sha256": "f2c3ed896156b5a0468a2e090193afe313fb256508b82e34b8922ae6871f2c21"
+      },
+      "bent_rod_family.py": {
+        "source_sha256": "f7a78726c6393200873058a8a2c0735bab54135b7571c78a15e2da0701b6f5e9",
+        "released_sha256": "0feb69903fa7c00dcbe9b08b3655c3fab427469046353dd68c9e52b8c896871b"
+      },
+      "rectangular_plate_family.py": {
+        "source_sha256": "dd9b97523b7d36a08ed622155ed60c788194245071e27233b5e8a3b401a57fca",
+        "released_sha256": "d37ba75ccb8f8e7d0f290fe41dfb4845e6f7f05647cd16169f012eed75488c2c"
+      },
+      "guide_bar_specs.py": {
+        "source_sha256": "a8af7278144106eef65471cd71fc4f97d89e1dd539fec49807e564a1987718f9",
+        "released_sha256": "2104e2c1f70d70ed2dcc2d2b0fa6c7f668ead3ee11bb6a8deb6b05284ca8bea0"
+      },
+      "tray_family.py": {
+        "source_sha256": "81281cabdd7cc59eebe99bc6449c72bef1cde1ef4427cb7441d736b2463203d0",
+        "released_sha256": "b0aabc9a1e94eb42cad1196bcfffc3cf50ea9f5c2df52d752073bee7b673a502"
+      },
+      "sleeve_designs.py": {
+        "source_sha256": "59356012408755ea0d637f26b21dd93530f8f0f3dd774378111a064e279658a2",
+        "released_sha256": "34f0bcfe42a4fa359f1716dc7705b829643ce0ac6f00e1138d64c82e361aaf36"
+      },
+      "spline_family_specs.py": {
+        "source_sha256": "4de98c38ee430ef2d0540a5ede86013c56b1b010021e12d0202e521f7a2817d4",
+        "released_sha256": "0c13ce6c254ff98dfc3191a2253a83602f2e7a914e712ba0187f743a2eb331ff"
+      },
+      "housing_family.py": {
+        "source_sha256": "ef4b083549037bbd0ce3ba5029d14bd3243a0d97e1b8e8b5c09dcbd1ffa02f3b",
+        "released_sha256": "5661cc229f0005b43c8ca66104424e07c4429c8cf11fde6ca5560b807a5c6b64"
+      },
+      "contact_foot_family.py": {
+        "source_sha256": "ce280f33e96c11a272b8d091c63e90bd29b0f4141615bfa4221ab133824deba2",
+        "released_sha256": "4f77ecfa7d63cced0e7f3f59a1c1cc579cc7ec101ac8330bf13e67db898affeb"
+      },
+      "angle_support_family.py": {
+        "source_sha256": "f53c2ba6457603317ed6bf9c736892bb4db1e8f9ad59f27a77c8c3c4e43e63c3",
+        "released_sha256": "de74f94e03171111d6619a536ee7d15f1da1bfc4dda90f8389535379c24866c5"
+      },
+      "rod_checks.py": {
+        "source_sha256": "302b3471891700e6a191b85bd647133b90a690bf62964de371ff24dd2930ce2b",
+        "released_sha256": "ed9c33d8633a28d229f809beacbb494a6ce1fb35289e866cbec5358fb13ec185"
+      },
+      "pedestal_family.py": {
+        "source_sha256": "61685f3c09b651f9b6749ede8a35a3fa680027aab347a5183bebec8377297e9e",
+        "released_sha256": "54fbbc1f2bf521001dccab5a945008f0c46cfc80e1833bffc403db45200eafbc"
+      },
+      "round_plate_prototypes.py": {
+        "source_sha256": "77e3164cbcff5d9e09ceb91f7ed791b8132685499c892ae690b35aece131de79",
+        "released_sha256": "703fd15ca3f2f49d3c14ac233c37e0e289703e6c0eb01b925ade6c9dde061b01"
+      },
+      "pedestal_prototypes.py": {
+        "source_sha256": "0fecbf4797163778d86cfd104d90a17157d5e720455a7978c7590023d7e966c3",
+        "released_sha256": "45d6927f485a84c89c4475b68b00dda2627873957880a3b0aa992ff9569fee7c"
+      },
+      "bracket_designs.py": {
+        "source_sha256": "472e42e36269f48838b4741dbdc2dbbbade2a76cbd3b850ef6a2f9a3dd8acd24",
+        "released_sha256": "0af107352f7ed0c0f48366610b6223c170985c5f68e96cfa7ad0981faf456317"
+      },
+      "axial_checks.py": {
+        "source_sha256": "61f55112611a9881bda6aed686bbf94793b8f2f3249bccfa2a94932dd8fdc6b0",
+        "released_sha256": "9af9fcf43c09258768364cd204a56cb58000897938ada21c25a3272008be2a07"
+      },
+      "post_pair_specs.py": {
+        "source_sha256": "fed8fdf4a1cc20d3446aad8c5b40a5a62dba3211c0a9eed78e3a8ad2a1b81874",
+        "released_sha256": "e601490845a8d5899e60c2a8218cbf43a55366860993da406d21d0753921475a"
+      },
+      "prism_designs.py": {
+        "source_sha256": "708998fe028df506efcc54e7baf9a102d7049c20206a569a3f4d14bd9aaddb4e",
+        "released_sha256": "e311023875f0c21c1fbfc0ec8e6ea4f5385f3e3dcf41a9466da7be68598a854a"
+      },
+      "sleeve_checks.py": {
+        "source_sha256": "3778b6b28fd2f8ed324586f2d64801858118ab3614da52bf17bda15630f36829",
+        "released_sha256": "8be965356de13c6621bb37f4d2e9b1645b45517e2a9270569b28ddac0335fd9d"
+      },
+      "contact_prototypes.py": {
+        "source_sha256": "2532b06017be6dfe00482670b95b0763c30ca31c878c988d9c7bb4d663be901d",
+        "released_sha256": "0341691cdfb9e9f6e52d922b94461db0a67299fde9eab5528373c8d8264e9b69"
+      },
+      "bush_family.py": {
+        "source_sha256": "a55a6e310a7d1f71c1c0138e8f71f280530087690c441f8a09f8ee009c0178c9",
+        "released_sha256": "b80c81ccbd17c0416eff98bd73dca2c753dce0953d3f8de2b043870c15067906"
+      },
+      "turned_designs.py": {
+        "source_sha256": "4b155bd38e24808cffb951b4eb9bfb1154bff45dbf3761129162aeca51b6bd91",
+        "released_sha256": "4a5983184ee249cc36211a8df2e38658de8b30924eb1b05e53c58a88f7d99e04"
+      },
+      "spline_family.py": {
+        "source_sha256": "53cc9f98fd92206378882e6cc8895a501d6f8dea681b6b273c78a5caff612100",
+        "released_sha256": "9be587784b9b303502657696f8d7e30dbea1158aff3c5590df04f22253ee9ddb"
+      },
+      "frame_checks.py": {
+        "source_sha256": "b65c15d4d6b1d7fd31964ce1bf69b06d4deff1a5741e35516e44737027e5bb37",
+        "released_sha256": "ae5338d2ca95d5fe4debf159f43f24b1a525deaf084ed219ba8a83f8746cc44d"
+      },
+      "round_rod_prototypes.py": {
+        "source_sha256": "4335f1f8f26805d4979a245b74a3a416e20ee57783ffdb8eea64d799ce42fbef",
+        "released_sha256": "e87298cc9912096393a1674b4fbfe5ce5e6838d2d3211677477cfb1f49509b8c"
+      },
+      "fit_range_family.py": {
+        "source_sha256": "7e6f2e57cfd2911ba55701ce6e2facdf1ac1d920708997415f193932cf4ec921",
+        "released_sha256": "40455567bfafafebbdce3d9052c6cbcacb0ed84b53301a6045b36afbbf047858"
+      },
+      "housing_specs.py": {
+        "source_sha256": "41ebc70677ec156bc1cd975493e0fafb3edf4edba424916ad11998548e7ceac0",
+        "released_sha256": "dd4ba0b0c211cf8ed7cca071320a8602641bee7d9ec6d0ead25c2cb5e2bd58d9"
+      },
+      "prototype_checker.py": {
+        "source_sha256": "0c3236603bc1d7b44de12ba050608f7df556dcaae16373270d712a27b80b94d9",
+        "released_sha256": "97f7f4d87c220b7b6707b46dc48e46ba185986ed03734577e2393f688d2605ec"
+      },
+      "angle_support_specs.py": {
+        "source_sha256": "5f8cf594989728417cb59535a66bdcfcea7c4a07d8a91bc09fcb6ceec9b0ff99",
+        "released_sha256": "a2e063cac61c0a6e2f7ed795b29a5b0a0e5b5004128bf034f09a245caec12350"
+      },
+      "sleeve_prototypes.py": {
+        "source_sha256": "c9430f25a224a1eaf8118c7e693ffaeb842c9be78b0fdc8615f32200109befcf",
+        "released_sha256": "b5e7fcc28cf439874b594f170bedc94145a8ef1f44aa2b3be8a829189526b5af"
+      },
+      "drive_designs.py": {
+        "source_sha256": "2c8b1affcf1aa698819eac9985a8082fc98379d44f93bac925df5378f77fd583",
+        "released_sha256": "bae0edd30a69fc4520255ff0ae70457caca0edc061ed27f3d967be7a6b044269"
+      },
+      "thread_designs.py": {
+        "source_sha256": "09a841e63a500dfc1681849841da45cad5f8ef6ae0d8cd27fc1bd602a0692a92",
+        "released_sha256": "548db8ce09f0ecd89d484d45d226988a21cd3fb1b60a83150113c38acfb30882"
+      },
+      "axial_designs.py": {
+        "source_sha256": "6c8ed79878d0952fdc70bf9aef2ba1b3f825957b7b5e22995d7b394588653099",
+        "released_sha256": "fc4d38d244b85c10327a096d2f8c89c109559715376bdf9ce9f17b8eb439134f"
+      },
+      "plate_designs.py": {
+        "source_sha256": "432caaab00467ea03acfc0359bdcfa6f6b845da164fa7b6a9a5a26cc659bea68",
+        "released_sha256": "a3c65b9133248e7f221025083f8436226eb51814a13b007c46c25df15453eae7"
+      },
+      "thread_prototypes.py": {
+        "source_sha256": "2cdf65e993d892f0f66313ba542fabc91a00edc72e284141d44239a54a5a8c42",
+        "released_sha256": "85d20f57c414edb2d90b93ecec8e51a397f0f9535e56d5ce3902b5d15d7e64a1"
+      },
+      "drive_checks.py": {
+        "source_sha256": "f73267eece62e6a9a06fd2812ab980ba6a2257531c689cd82b23bb96b0423a08",
+        "released_sha256": "2eec5e1cc99a023caa79e556f07e26de624c03b4d0f4323f09c7ee3d70c20ef3"
+      },
+      "thread_family_specs.py": {
+        "source_sha256": "6c10c4b0a0d04a8c74ae649ca76af872febb96aee9ba8fa2a49124c845703f2d",
+        "released_sha256": "3337141011d5eae2120e3623ce4d7715907359799968c781e4fc7ad6bb610612"
+      },
+      "thread_family.py": {
+        "source_sha256": "5c7fc5c8d48a5579fb8fda0151ab11debb73128436cbd6c955fcb1272364afcb",
+        "released_sha256": "540da7c6f2f6d2ff6741a567d4597a5dc8c0fa0691f0a3bcaf525ce3fc0c1277"
+      },
+      "turned_checks.py": {
+        "source_sha256": "b3b5fe81b7bbe655725c8ea9d78b22a44722226353d8263bf05fec7048cf2ec1",
+        "released_sha256": "fb66d9fa6eab23c571d23b7b001ce20bae51d28efe0088b88d00e40f7e4f618d"
+      },
+      "guide_bar_family.py": {
+        "source_sha256": "8739cc28ea80141085c44340f2e54114ddd690fe28d4d596fca9376a6de621b0",
+        "released_sha256": "67b027e25424a567c5ff770d579f8db0409a9ef188d61ab3c83baeb994a6171a"
+      },
+      "bracket_checks.py": {
+        "source_sha256": "86cb3cc06fb3323e3ee618f6959454a79d9e03da1a58d7f838d7bc320b39dce1",
+        "released_sha256": "f39cc42762089178235531de3eaebd731b9591f3d30c0b86d98d341366e304d7"
+      },
+      "shaft_family_specs.py": {
+        "source_sha256": "395eefed62eaebed69ec411a467887f211d7ca2d1912fd68b471acdc4bee67eb",
+        "released_sha256": "c947788d5eb39472b923d6c4f5e9d963c3e493bf1282e61a37b3e4cc5fe5290a"
+      },
+      "shaft_family.py": {
+        "source_sha256": "a816e3b13757977f21e14c2622c5fd4f31bb13b5b9cd6366ffb78ff397086e5f",
+        "released_sha256": "7015c7b6e435f1882b48439c7d7e2992ac8edfa5df2ab1c9ffadd3e4e86bcb46"
+      },
+      "lathe_checks.py": {
+        "source_sha256": "9c35427b6d51359443f785d7041d827693a4c876406702a31d0a80d2f90033ca",
+        "released_sha256": "9c48495e0174b0df827e7e9fb5364d7c9652db38e8e922863708074285433bc2"
+      },
+      "post_pair_family.py": {
+        "source_sha256": "785038496095f8ece0e876863e2ef03dbe977bb67117fe55cbc86b24cc5e3289",
+        "released_sha256": "a47eed889945852069ae11fda075cf0b7853c49efe7cc1b0f67e614f098f751f"
+      },
+      "plate_checks.py": {
+        "source_sha256": "7f3c33db4ae1fba01551771330aaf0e054d2f423deb5fd289fa6b145eb2456fa",
+        "released_sha256": "8a14de296ddb6b3d7d0148f900added0d81707611fb3a948443d7f3dded4850c"
+      },
+      "linear_plate_specs.py": {
+        "source_sha256": "d7475bb8f23059bb5f79c2c45f49dde0ced5a3d93b63065db79334f230391d6d",
+        "released_sha256": "c7dd79119738d0530b70d6c24ad97076a0a34f22ef107ad2223ce99ebc767ca0"
+      },
+      "cap_family_specs.py": {
+        "source_sha256": "32ed0bce2691b3b9ffef1dd02d5204d739d542fe112b48f850ca40629ed4a901",
+        "released_sha256": "149f8ac34f2e9a6a593cd18f190e1e4cff038e86f2190d03d460378bc4a8b5d9"
+      },
+      "prism_checks.py": {
+        "source_sha256": "f77e7a11a7304f93e62b28ec9b3aa9bb968ca57ece1f5ad9daabf0af2122a232",
+        "released_sha256": "a56d3a436d19ab8551c42fd380b247564fa297d6ab590217db02fce071657fe8"
+      },
+      "cap_family.py": {
+        "source_sha256": "a1218d123b83745176b89a95d8617af995792f72430dc943ed4f3e8464ce0972",
+        "released_sha256": "84115ee5946d19a42f005275c93a355b6a1b2fb80f67590839af957ba692d1d2"
+      },
+      "fit_range_specs.py": {
+        "source_sha256": "76a82764cf70ee037fde8706b12bdcd562be1af5fa80b326c491c17b66bd66f4",
+        "released_sha256": "3e7c74bf0440e581882c7b6825fb35672edf65dc52013e9d20a7f03abd2f4970"
+      },
+      "contact_foot_specs.py": {
+        "source_sha256": "2c0c768a9e84c33e020b2898d07017172224034ece68d71d475264546df12928",
+        "released_sha256": "c83e59bf125b7fda70548abefb1e4138d18afb49313426e12330d4086382e38d"
+      },
+      "disc_specs.py": {
+        "source_sha256": "56e9e4666d519e22ee3d4da7871270c2dcb53ec0df43c48cadbe4a2b4d1fbcdc",
+        "released_sha256": "efe975af42ed711572f96cfd9b9eea2d9a144cfd43acfe70fba8a46cc25a8d48"
+      },
+      "frame_designs.py": {
+        "source_sha256": "b7dec119b9810a6f3a7c632152d413a9b1479410457088fe2eb47a9021272d46",
+        "released_sha256": "5fe48adc1db4f104b5ce494e423504247506e8bb8740c2c863bde110f3e63082"
+      }
+    }
+  }
+}

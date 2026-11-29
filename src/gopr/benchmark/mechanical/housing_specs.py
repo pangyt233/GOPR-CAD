@@ -1,0 +1,32 @@
+"""Mechanical requirement checks and fixed case parameters."""
+
+ROWS = {
+    "R087": {"G02": "floor_pair", "G03": "side_port"},
+    "R092": {"G02": "floor_blind", "G03": "rim_rebate"},
+    "R097": {
+        "G02": "floor_pair",
+        "G03": "cross_ports",
+        "G04": "rim_counter",
+        "G05": "edge_round",
+    },
+    "R100": {"G02": "floor_through", "G03": "side_pair"},
+    "R105": {"G02": "side_port", "G03": "under_pocket"},
+    "S269": {"G02": "floor_pair"},
+    "S271": {"G02": "rim_rebate"},
+    "S275": {"G02": "floor_through"},
+    "S278": {"G02": "rim_counter"},
+    "S285": {"G02": "floor_blind", "G03": "rim_four"},
+    "S288": {"G02": "edge_round", "G03": "under_pocket"},
+    "S296": {"G02": "floor_blind", "G03": "side_port"},
+    "S302": {"G02": "cross_ports"},
+    "S304": {"G02": "side_pair"},
+    "S308": {"G02": "rim_rebate", "G03": "under_pocket"},
+    "S313": {"G02": "floor_pair", "G03": "rim_four"},
+    "S317": {"G02": "floor_through", "G03": "rim_counter"},
+    "S322": {"G02": "floor_through", "G03": "edge_round"},
+    "S327": {"G02": "side_port", "G03": "rim_counter"},
+    "S332": {"G02": "cross_ports", "G03": "under_pocket"},
+    "S337": {"G02": "floor_blind", "G03": "side_pair"},
+    "S342": {"G02": "side_pair", "G03": "edge_round"},
+    "S345": {"G02": "cross_ports", "G03": "rim_four"},
+}

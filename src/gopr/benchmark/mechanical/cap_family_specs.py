@@ -1,0 +1,28 @@
+"""Mechanical requirement checks and fixed case parameters."""
+
+ROWS = {
+    "R134": ("taper_contact", {"G02": "square", "G03": "gland"}),
+    "R136": ("cap_range", {"G02": "gland", "G03": "flat"}),
+    "R140": ("hex_contact", {"G02": "blind", "G03": "side_blind"}),
+    "R142": ("round_contact", {"G02": "gland", "G03": "flat"}),
+    "R144": ("taper_contact", {"G02": "counter", "G03": "gland"}),
+    "R145": ("cap_range", {"G02": "square", "G03": "flat"}),
+    "R146": ("hex_contact", {"G02": "gland", "G03": "side_blind"}),
+    "R147": ("round_contact", {"G02": "counter", "G03": "round", "G04": "flat"}),
+    "R150": ("cap_range", {"G02": "gland", "G03": "bevel"}),
+    "S448": ("taper_contact", {"G02": "counter"}),
+    "S450": ("hex_contact", {"G02": "blind"}),
+    "S452": ("taper_contact", {"G02": "gland"}),
+    "S453": ("hex_contact", {"G02": "counter"}),
+    "S456": ("cap_range", {"G02": "bevel", "G03": "flat"}),
+    "S457": ("cap_range", {"G02": "square", "G03": "gland"}),
+    "S458": ("cap_range", {"G02": "blind", "G03": "flat"}),
+    "S460": ("round_contact", {"G02": "blind", "G03": "gland"}),
+    "S463": ("hex_contact", {"G02": "square", "G03": "side_blind"}),
+    "S465": ("cap_range", {"G02": "blind", "G03": "gland"}),
+    "S467": ("round_contact", {"G02": "square", "G03": "bevel"}),
+    "S478": ("taper_contact", {"G02": "blind", "G03": "gland"}),
+    "S483": ("hex_contact", {"G02": "square", "G03": "gland"}),
+    "S484": ("cap_range", {"G02": "square", "G03": "bevel"}),
+    "S487": ("round_contact", {"G02": "blind", "G03": "flat"}),
+}

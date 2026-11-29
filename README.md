@@ -11,6 +11,32 @@ GOPR-CAD turns a written mechanical requirement into a graph of CAD operations, 
 
 **Design → Recall → Relation → Parameter → Execute** takes the part from feature selection through geometric constraints and dimensions to a compiled solid.
 
+## Experimental results
+
+The paper reports the following results on its original 300-prompt evaluation. STEP, Structural Fidelity (SF) and Structural Yield (SY) are percentages.
+
+| Method | STEP | SF | SY |
+| --- | ---: | ---: | ---: |
+| GOPR-CAD (ours) | 90.0 | 89.8 | 82.7 |
+| Text2CAD | 94.0 | 40.8 | 37.4 |
+| Text-to-CadQuery | 79.0 | 39.4 | 32.7 |
+| CADFusion | 53.0 | 64.0 | 30.7 |
+| NURBGen | 97.3 | 21.8 | 20.8 |
+| Qwen3-Coder Direct | 43.7 | 66.9 | 28.4 |
+| DeepSeek-V4 Direct | 39.0 | 66.7 | 24.6 |
+
+The expanded **MHCAD** evaluation covers **330 prompts and 1,743 scored facts**, using the released value-level geometry checks. All rows below use this common evaluation set.
+
+| Method | Backbone | Valid / 330 | Passed facts / 1,743 | SF | SY |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GOPR-CAD (ours) | Qwen3.5-9B | 290 | 615 | 39.9% | 35.3% |
+| Direct generation | Qwen3-Coder-30B | 217 | 352 | 31.2% | 20.2% |
+| Direct generation | Qwen3.5-9B | 87 | 109 | 24.7% | 6.3% |
+| Text2CAD | — | 282 | 5 | 0.3% | 0.3% |
+| CADFusion | — | 151 | 0 | 0.0% | 0.0% |
+
+SF measures passed facts among valid solids; SY includes every prompt. The two tables use their stated evaluation populations and check sets. See the [project page](https://pangyt233.github.io/GOPR-CAD/#results) for charts, generated-part comparisons and supplementary experiments.
+
 ## Build your first part
 
 Graph compilation and B-rep evaluation run with Python 3.10 on x86-64 Linux and Apple Silicon macOS. On Ubuntu, install the OpenGL runtime packages `libgl1` and `libxrender1`; for setup with `uv`, follow the [testing guide](TESTING.md) (see [`requirements-lock.txt`](requirements-lock.txt) for exact tested package versions). From the repository root, install the package in a virtual environment and build the supplied spacer:
@@ -75,7 +101,7 @@ Replace the text file to model your own part. For local weights, supply the serv
 
 ## Evaluate a collection
 
-The released [MHCAD benchmark](benchmark/) expands the paper's 300 *Machinery's Handbook* prompts with 30 newly added parts, comprising 330 primary prompts (60 development and 270 test) plus 54 alternate wordings, paired with 1,747 stricter value-level B-rep checks. The project page [illustrates the eight families of geometry checks and compares the released check set with the paper's 300-prompt evaluation](https://pangyt233.github.io/GOPR-CAD/#checks).
+The released [MHCAD benchmark](benchmark/) expands the paper's 300 *Machinery's Handbook* prompts with 30 newly added parts, comprising 330 primary prompts (60 development and 270 test) plus 54 alternate wordings, paired with 1,743 scored facts assessed by value-level B-rep checks. The project page [illustrates the eight families of geometry checks and compares the released check set with the paper's 300-prompt evaluation](https://pangyt233.github.io/GOPR-CAD/#checks).
 
 Supply a JSON Lines manifest with one row per case. Each row declares an `id`, a STEP path relative to `--steps`, a list of `scored_facts` and the associated `checks`. A check names its predicate, arguments, role and linked fact IDs. Include a solid check with ID `c0` in each case. The [spacer manifest](examples/spacer/manifest.jsonl) illustrates how a single cylinder measurement can support separate diameter and length requirements. The [benchmark manifests](benchmark/manifests/) provide the scoring data for both splits and the alternative wordings. To score a submission, place its generated STEP files in the layout described in the [benchmark guide](benchmark/README.md).
 
@@ -89,6 +115,8 @@ Supply a JSON Lines manifest with one row per case. Each row declares an `id`, a
 | All facts passed | Cases with one valid solid, a passing solid check and every scored fact satisfied |
 
 The eight check families are **size**, **holes and patterns**, **threads**, **grooves and keyseats**, **edges**, **position**, **profiles** and **solid**. Each linked fact counts once per applicable family. Empty denominators are reported as JSON `null`.
+
+The [mechanical training and evaluation collection](benchmark/mechanical/) additionally provides 500 SFT candidates, 250 RL candidates, 60 selection designs and 100 test designs, with fixed scoring manifests. The two training pools share 100 designs.
 
 ## Verify the installation
 

@@ -1,0 +1,25 @@
+"""Mechanical requirement checks and fixed case parameters."""
+
+ROWS = {
+    "R086": {"G02": "base_fix", "G03": "upright_pocket"},
+    "R090": {"G02": "base_slot", "G03": "upright_pocket"},
+    "R094": {"G02": "rib_pair", "G03": "wall_cs"},
+    "R099": {"G02": "wall_hole", "G03": "under_pocket"},
+    "R103": {"G02": "rib_pair", "G03": "upright_pocket"},
+    "S268": {"G02": "rib_pair"},
+    "S274": {"G02": "rib_center"},
+    "S279": {"G02": "base_slot"},
+    "S287": {"G02": "base_fix", "G03": "wall_cs"},
+    "S289": {"G02": "base_cs", "G03": "under_pocket"},
+    "S295": {"G02": "rib_center", "G03": "wall_hole"},
+    "S298": {"G02": "rib_pair", "G03": "wall_pair"},
+    "S300": {"G02": "upright_pocket", "G03": "under_pocket"},
+    "S310": {"G02": "base_slot", "G03": "wall_cs"},
+    "S316": {"G02": "base_fix", "G03": "wall_hole"},
+    "S319": {"G02": "rib_center", "G03": "upright_pocket"},
+    "S323": {"G02": "base_cs", "G03": "wall_pair"},
+    "S329": {"G02": "rib_pair", "G03": "base_fix", "G04": "under_pocket"},
+    "S335": {"G02": "rib_center", "G03": "base_slot", "G04": "wall_pair"},
+    "S341": {"G02": "rib_pair", "G03": "base_cs", "G04": "wall_hole"},
+    "S346": {"G02": "rib_center", "G03": "base_cs", "G04": "wall_cs"},
+}
