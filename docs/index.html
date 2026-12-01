@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GOPR-CAD Project Page</title>
-<meta name="description" content="GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation. A training-free agent pipeline that lets any language model design CAD parts feature by feature and build a verified solid.">
+<title>GOPR-CAD (AAAI 2027) — Graph-of-Operations Progressive Reasoning for CAD Generation</title>
+<meta name="description" content="[AAAI 2027] GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation. An agent pipeline that lets language models design CAD parts feature by feature and compile a verified solid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
@@ -427,8 +427,14 @@ button.gimg:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 :root{--on-heat:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on-heat:#0D1524}}
 :root[data-theme="dark"]{--on-heat:#0D1524}
-.news{display:block;margin:16px auto 0;line-height:1.6;font-size:15px;color:var(--ink);max-width:760px;text-align:center}
+.news{display:block;margin:16px auto 0;line-height:1.6;font-size:15px;color:var(--ink);max-width:780px;text-align:center}
+.news+.news{margin-top:6px}
 .news .tag{font-family:var(--cond);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--deep);color:#fff;border-radius:999px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.news .tag.acc{background:var(--ok)}
+.venue-pill{display:inline-flex;align-items:center;border-radius:999px;border:1px solid color-mix(in srgb,var(--blue) 85%,var(--surface));background:var(--tint-2);padding:3px 14px 3px 4px;gap:10px;margin-bottom:14px}
+.venue-pill .vb-main{background:var(--ours);color:var(--bg);font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:3px 11px;border-radius:999px;line-height:1.25;white-space:nowrap}
+.venue-pill .vb-sub{font-family:var(--display);font-size:13.5px;font-weight:600;color:var(--ours);letter-spacing:.005em}
+@media (max-width:560px){.venue-pill{flex-wrap:wrap;justify-content:center;border-radius:14px;padding:6px 12px;gap:6px}}
 .news a{color:var(--deep);font-weight:600}
 .ck-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:900px){.ck-grid{grid-template-columns:minmax(0,1fr)}}
@@ -625,6 +631,21 @@ table.cmpcard thead th.cur{color:var(--ours)}
 .pt-zoom{border:1px solid var(--line);border-radius:12px;padding:16px;max-width:min(90vw,850px);background:var(--surface);color:var(--ink)}.pt-zoom::backdrop{background:#07111dcc}.pt-zoom img{display:block;max-width:100%;max-height:76vh;margin:auto;object-fit:contain;background:white}.pt-zoom p{font-size:14px;margin:12px 0 0}.pt-zoom>button{display:block;margin:0 0 8px auto;border:0;background:var(--tint-2);color:var(--ink);font-size:24px;cursor:pointer;width:36px;height:36px;border-radius:50%}
 @media(max-width:640px){.pt-charts{grid-template-columns:1fr;gap:12px}.pt-chart{padding:20px}.pt-case-heading{align-items:flex-start;flex-direction:column}.pt-renders{gap:6px}.pt-renders figcaption{padding:8px 5px;font-size:11px;min-height:55px;align-content:center}.pt-missing{font-size:11px}.pt-missing span{margin:0}.pt-protocol{padding:20px}.pt-case h4{font-size:15px}.pt-case h4 span{font-size:11px}}
 
+/* ---------- pinned overview video ---------- */
+.video-band{padding-top:10px!important;padding-bottom:48px!important}
+.video-shell{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 14px;box-shadow:var(--shadow)}
+.video-box{position:relative;border-radius:12px;overflow:hidden;background:#0D1524;aspect-ratio:16/9;border:1px solid var(--line)}
+.video-box video{display:block;width:100%;height:100%;object-fit:contain;background:#0D1524}
+.video-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:11px 6px 2px}
+.video-chaps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.video-chaps .eyebrow{margin-right:4px}
+.vchap{appearance:none;border:1px solid var(--line);background:var(--tint);color:var(--ink);border-radius:999px;padding:4px 11px;font-family:var(--body);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .15s,color .15s}
+.vchap span{font-family:var(--mono);font-size:11.5px;color:var(--deep);font-weight:600}
+.vchap:hover,.vchap.on{border-color:var(--deep);background:color-mix(in srgb,var(--blue) 26%,var(--surface));color:var(--ours)}
+.video-dl{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.video-dl:hover{color:var(--deep);text-decoration:underline}
+@media (max-width:640px){.video-shell{padding:8px 8px 12px;border-radius:14px}.vchap{font-size:12px;padding:4px 9px}}
+
 </style>
 </head>
 <body>
@@ -634,6 +655,7 @@ table.cmpcard thead th.cur{color:var(--ours)}
   <div class="col wide">
     <div class="htop">
       <div class="htext">
+        <div class="venue-pill"><span class="vb-main">&#9733; AAAI 2027</span><span class="vb-sub">Accepted &middot; AAAI Conference on Artificial Intelligence</span></div>
         <h1><span class="name">GOPR-CAD</span><span class="sub">Graph-of-Operations Progressive Reasoning for CAD Generation</span></h1>
         <div class="authors">Yitian Pang<sup>*1</sup>, Yifan Li<sup>*2</sup>, Xiaowei Yue<sup>2&dagger;</sup>, Li Zheng<sup>2</sup></div>
         <div class="affil">
@@ -652,11 +674,13 @@ table.cmpcard thead th.cur{color:var(--ours)}
     <nav class="links" aria-label="Project links">
       <a class="btn" href="https://arxiv.org/abs/2611.11470"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Paper</a>
       <a class="btn" href="https://github.com/pangyt233/GOPR-CAD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Code</a>
+      <a class="btn" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>Video</a>
       <a class="btn" href="#demo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Demo</a>
       <a class="btn" href="#post-training">SFT &amp; GRPO</a>
       <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6M9 13h6M9 17h3"/></svg>BibTeX</a>
     </nav>
-    <p class="news"><span class="tag">New</span>MHCAD now scores 1,743 scored engineering facts across 330 prompts — see <a href="#checks">Stricter checks</a>.</p>
+    <p class="news"><span class="tag acc">Accepted</span><b>GOPR-CAD</b> has been accepted to <b>AAAI 2027</b>! Overview <a href="#video">video</a>, <a href="https://github.com/pangyt233/GOPR-CAD">code</a>, and benchmark are available.</p>
+    <p class="news"><span class="tag">Benchmark</span>MHCAD evaluates 1,743 deterministic engineering facts across 330 prompts — see <a href="#checks">Stricter checks</a>.</p>
     <p class="tagline">A training-free agent pipeline that lets any language model design CAD parts the way an engineer does: features first, then operators, placements, numbers, and a verified solid.</p>
     <div class="chips">
       <div class="chip"><b>290 <small>/ 330</small></b><span>valid parts</span></div>
@@ -665,6 +689,51 @@ table.cmpcard thead th.cur{color:var(--ours)}
     </div>
   </div>
 </header>
+
+<!-- 0.5 · pinned overview video -->
+<section class="band video-band" id="video" aria-label="Overview video">
+  <div class="col wide">
+    <div class="video-shell">
+      <div class="video-box">
+        <video id="goprTeaserVideo" controls playsinline preload="metadata" poster="assets/gopr_cad_poster.jpg">
+          <source src="assets/gopr_cad_teaser.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+      <div class="video-bar">
+        <div class="video-chaps" id="goprVideoChaps">
+          <span class="eyebrow">Chapters</span>
+          <button type="button" class="vchap" data-t="0"><span>0:00</span>Overview</button>
+          <button type="button" class="vchap" data-t="5.8"><span>0:06</span>Code vs. Graph</button>
+          <button type="button" class="vchap" data-t="14.3"><span>0:14</span>Case 1 · Bronze Bush</button>
+          <button type="button" class="vchap" data-t="45.3"><span>0:45</span>Case 2 · Flange Coupling</button>
+          <button type="button" class="vchap" data-t="64.3"><span>1:04</span>Method Showdown</button>
+          <button type="button" class="vchap" data-t="72.8"><span>1:13</span>MHCAD &amp; Takeaway</button>
+        </div>
+        <a class="video-dl" href="assets/gopr_cad_teaser.mp4" download="GOPR-CAD-Teaser-1080p60.mp4">&#8595; HD MP4 (1080p60)</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var v=document.getElementById('goprTeaserVideo'),box=document.getElementById('goprVideoChaps');
+  if(!v||!box)return;
+  var btns=[].slice.call(box.querySelectorAll('.vchap'));
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=parseFloat(b.getAttribute('data-t'))||0;
+      v.currentTime=t;
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
+  });
+  v.addEventListener('timeupdate',function(){
+    var ct=v.currentTime,act=0;
+    for(var i=0;i<btns.length;i++){if(ct+0.15>=parseFloat(btns[i].getAttribute('data-t')))act=i;}
+    btns.forEach(function(b,idx){b.classList.toggle('on',idx===act);});
+  });
+})();
+</script>
 
 <!-- 1 · live demo -->
 <section class="band tinted" id="demo">

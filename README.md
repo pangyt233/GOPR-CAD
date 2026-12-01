@@ -1,9 +1,13 @@
 # GOPR-CAD
 
 **Graph-of-Operations Progressive Reasoning for CAD Generation**  
-Yitian Pang, Yifan Li, Xiaowei Yue, and Li Zheng
+Yitian Pang, Yifan Li, Xiaowei Yue, and Li Zheng · *Tsinghua University*
 
-[Paper](https://arxiv.org/abs/2611.11470) · [Project Page](https://pangyt233.github.io/GOPR-CAD/) · [Benchmark](benchmark/) · [Quick Start](#build-your-first-part)
+[![AAAI 2027](https://img.shields.io/badge/AAAI_2027-Accepted-1F4E79)](https://pangyt233.github.io/GOPR-CAD/) [![arXiv](https://img.shields.io/badge/arXiv-2611.11470-b31b1b)](https://arxiv.org/abs/2611.11470) [![Project Page](https://img.shields.io/badge/Project_Page-Video_%26_Live_Demo-4874CB)](https://pangyt233.github.io/GOPR-CAD/)
+
+[Paper](https://arxiv.org/abs/2611.11470) · [Project Page & Video](https://pangyt233.github.io/GOPR-CAD/) · [Benchmark](benchmark/) · [Quick Start](#build-your-first-part)
+
+> **News:** **GOPR-CAD** has been accepted to **AAAI 2027**! Watch the HD overview video and try the interactive demo on our [Project Page](https://pangyt233.github.io/GOPR-CAD/).
 
 GOPR-CAD turns a written mechanical requirement into a graph of CAD operations, compiles it into a STEP solid and checks the reimported geometry.
 
